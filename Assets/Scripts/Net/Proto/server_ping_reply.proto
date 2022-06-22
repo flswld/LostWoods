@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package proto;
+option go_package = "./;proto";
+
+// 玩家移动 客户端 msgId=202
+
+message ServerPingReply {
+  uint64 seq = 1;
+}

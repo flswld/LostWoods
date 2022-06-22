@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package proto;
+option go_package = "./;proto";
+
+// 玩家上下线 客户端 msgId=101
+
+message ClientPlayerOnlineOffline {
+  uint32 uid = 1;
+  string token = 2;
+  // type==1:上线 type==2:下线
+  uint32 type = 3;
+  string character = 4;
+}
