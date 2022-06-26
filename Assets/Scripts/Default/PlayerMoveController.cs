@@ -10,8 +10,8 @@ public class PlayerMoveController : MonoBehaviour
     // 行走速度
     public float WalkSpeed = 1.5f;
     // 转身速度
-    public float RotateSpeed = 1000.0f;
-    public float MinAngle = 45.0f;
+    public float RotateSpeed = 300.0f;
+    public float MinAngle = 10.0f;
     // 跳跃速度
     public float JumpSpeed = 3.0f;
     // 跳跃时间
@@ -79,33 +79,41 @@ public class PlayerMoveController : MonoBehaviour
             float subEulAngY = aimEulAngY - transform.eulerAngles.y;
             float absSubEulAngY = Mathf.Abs(subEulAngY);
             bool rotateFinish = true;
-            if (absSubEulAngY > MinAngle)
+            // 第二个判断条件为解决跨0度角旋转的抖动问题
+            if (absSubEulAngY > MinAngle && absSubEulAngY < (360.0f - MinAngle))
             {
                 rotateFinish = false;
                 // 目标欧拉角和当前角色欧拉角的差值大于MinAngle时，不断旋转角色
                 // 根据目标欧拉角和当前角色欧拉角的差值，判断顺时针或逆时针旋转角色
+                float rotVecY = 0.0f;
                 if (subEulAngY > 0.0f)
                 {
                     if (absSubEulAngY <= 180.0f)
                     {
-                        transform.Rotate(new Vector3(0.0f, RotateSpeed * Time.deltaTime, 0.0f));
+                        rotVecY = RotateSpeed * Time.deltaTime;
                     }
                     else if (absSubEulAngY > 180.0f)
                     {
-                        transform.Rotate(new Vector3(0.0f, -1.0f * RotateSpeed * Time.deltaTime, 0.0f));
+                        rotVecY = -1.0f * RotateSpeed * Time.deltaTime;
                     }
                 }
                 else if (subEulAngY < 0.0f)
                 {
                     if (absSubEulAngY <= 180.0f)
                     {
-                        transform.Rotate(new Vector3(0.0f, -1.0f * RotateSpeed * Time.deltaTime, 0.0f));
+                        rotVecY = -1.0f * RotateSpeed * Time.deltaTime;
                     }
                     else if (absSubEulAngY > 180.0f)
                     {
-                        transform.Rotate(new Vector3(0.0f, RotateSpeed * Time.deltaTime, 0.0f));
+                        rotVecY = RotateSpeed * Time.deltaTime;
                     }
                 }
+                if (absSubEulAngY > 45.0f)
+                {
+                    // 旋转大角度前段加速
+                    rotVecY *= 3.0f;
+                }
+                transform.Rotate(new Vector3(0.0f, rotVecY, 0.0f));
             }
             else
             {

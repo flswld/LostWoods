@@ -9387,8 +9387,8 @@ MonoBehaviour:
   joystick: {fileID: 0}
   RunSpeed: 3
   WalkSpeed: 1.5
-  RotateSpeed: 1000
-  MinAngle: 45
+  RotateSpeed: 300
+  MinAngle: 10
   JumpSpeed: 3
   JumpTime: 0.5
   G: 8

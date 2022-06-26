@@ -12,7 +12,7 @@ public class LoginUiController : MonoBehaviour
     private string character;
     void Start()
     {
-        character = "LuoTianYiV2";
+        character = "LuoTianYiV4";
     }
     void Update()
     {
