@@ -39,8 +39,17 @@ public class Mmd4mFaceController : MonoBehaviour
         for (int i = 0; i < faceCtrlList.Length; i++)
         {
             var faceCtrlItem = faceCtrlList[i];
+            // 张嘴
+            if (faceCtrlItem.name == "あ")
+            {
+                faceCtrlItem.weight = 0.1f;
+            }
             // 脸红
             if (faceCtrlItem.name == "照れ")
+            {
+                faceCtrlItem.weight = 0.9f;
+            }
+            if (faceCtrlItem.name == "照れ2")
             {
                 faceCtrlItem.weight = 1.0f;
             }

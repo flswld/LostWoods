@@ -41,4 +41,16 @@ public class LoginUiController : MonoBehaviour
     {
         character = "LuoTianYiV2";
     }
+    public void LuoTianYiV3ToggleChange()
+    {
+        character = "LuoTianYiV3";
+    }
+    public void LuoTianYiV4ToggleChange()
+    {
+        character = "LuoTianYiV4";
+    }
+    public void LuoTianYiV5ToggleChange()
+    {
+        character = "LuoTianYiV5";
+    }
 }
