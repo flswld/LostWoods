@@ -1,14 +1,13 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-
-using Google.Protobuf;
-using Proto;
 using UnityEngine.SceneManagement;
+using Proto;
+using LostWoods.Net.Hk4e.Client;
 
 public class MainUiController : MonoBehaviour
 {
-    private ProtoEnDecode protoEnDecode;
+    private bool _loggingOut;
+
     public void LogoutButton()
     {
         Logout();
@@ -30,23 +29,32 @@ public class MainUiController : MonoBehaviour
     }
     void Logout()
     {
-        protoEnDecode = ProtoEnDecode.instance;
-        ClientPlayerOnlineOffline clientPlayerOnlineOffline = new ClientPlayerOnlineOffline();
-        clientPlayerOnlineOffline.Uid = GlobalValue.Uid;
-        clientPlayerOnlineOffline.Token = GlobalValue.Token;
-        clientPlayerOnlineOffline.Type = 2;
-        // 发送下线消息
-        protoEnDecode.EncodeClientPlayerOnlineOffline(clientPlayerOnlineOffline);
-        Destroy(GameObject.Find("NetworkController"));
+        if (_loggingOut) return;
+        _loggingOut = true;
+        StartCoroutine(LogoutSequence());
+    }
+
+    private IEnumerator LogoutSequence()
+    {
+        // Notify server so it cleans up immediately instead of waiting for KCP timeout.
+        var runner = Hk4eClientRunner.Instance;
+        if (runner != null && runner.Client != null && runner.Client.State == Hk4eClientState.EnteredScene)
+        {
+            runner.Client.Send(new PlayerForceExitReq());
+            // Give the background KCP thread a moment to flush the packet.
+            yield return new WaitForSeconds(0.1f);
+        }
+        if (runner != null)
+        {
+            runner.Client?.Shutdown();   // suppress auto-reconnect before tearing down
+            Destroy(runner.gameObject);
+        }
         SceneManager.LoadScene(0);
     }
-    void Start()
-    {
-    }
+
     void Update()
     {
-        bool isExit = Input.GetKey(KeyCode.Escape);
-        if (isExit)
+        if (!_loggingOut && Input.GetKey(KeyCode.Escape))
         {
             Logout();
         }
