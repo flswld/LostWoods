@@ -55,14 +55,41 @@ namespace LostWoods.Net.Hk4e.SceneEntity
         {
             var runner = Hk4eClientRunner.Instance;
             _client = runner.Client;
-            _client.OnMessage += OnMessage;
+            _client.OnMessage       += OnMessage;
+            _client.OnReEnterScene  += OnReEnterScene;
         }
 
         private void OnDestroy()
         {
-            if (_client != null) _client.OnMessage -= OnMessage;
+            if (_client != null)
+            {
+                _client.OnMessage      -= OnMessage;
+                _client.OnReEnterScene -= OnReEnterScene;
+            }
             foreach (var v in _entities.Values) v.Destroy();
             _entities.Clear();
+        }
+
+        // Re-entry (MP join / teleport / dungeon) reuses the BigWorld Unity scene but the server
+        // hands us a fresh world. Wipe all entity state so the incoming SceneEntityAppearNotify
+        // wave starts clean. Fire OnLocalAvatarDespawning first so camera / BigWorldMap detach
+        // from the stale local avatar before it gets destroyed.
+        private void OnReEnterScene(Proto.PlayerEnterSceneNotify notify)
+        {
+            if (_activeAvatarEntityId != 0
+                && _entities.TryGetValue(_activeAvatarEntityId, out var local)
+                && local.IsLocal)
+            {
+                CaptureLocalTransform(local);
+                try { OnLocalAvatarDespawning?.Invoke(_lastLocalPos, _lastLocalRot); }
+                catch (Exception e) { Debug.LogException(e); }
+            }
+            foreach (var v in _entities.Values) v.Destroy();
+            _entities.Clear();
+            _activeAvatarEntityId = 0;
+            _teamAvatarEntityIds.Clear();
+            _teamInfoReady = false;
+            Debug.Log($"[EntityManager] re-enter scene (sceneId={notify.SceneId}) — entity state reset");
         }
 
         private void OnMessage(ushort cmdId, IMessage message)
@@ -148,7 +175,7 @@ namespace LostWoods.Net.Hk4e.SceneEntity
         {
             if (info.EntityType != ProtEntityType.ProtEntityAvatar)
             {
-                Debug.Log($"[EntityManager] skip non-avatar entity {info.EntityId} (type={info.EntityType})");
+                // Debug.Log($"[EntityManager] skip non-avatar entity {info.EntityId} (type={info.EntityType})");
                 return;
             }
             if (_entities.ContainsKey(info.EntityId))

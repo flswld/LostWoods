@@ -75,6 +75,10 @@ namespace LostWoods.Net.Hk4e.Client
         public event Action<string> OnLoginFailed;      // human-readable reason (initial login only; reconnect retries silently)
         public event Action<int> OnReconnecting;        // fires before each reconnect attempt, arg = attempt # (1-based)
         public event Action OnReconnected;              // fires when reconnect flow lands back in EnteredScene
+        /// <summary>Fires when a PlayerEnterSceneNotify arrives while we are already in-scene
+        /// (MP join, teleport, dungeon). Listeners must wipe stale scene state — the BigWorld Unity
+        /// scene stays loaded but the server has just handed us a fresh world / sceneId.</summary>
+        public event Action<Proto.PlayerEnterSceneNotify> OnReEnterScene;
         public event Action<ushort, IMessage> OnMessage;// every decoded inbound message (for debug / feature expansion)
 
         public Hk4eClient(byte[] dispatchKey, string clientVersion = "LostWoodsDev3.2.0")
@@ -321,8 +325,12 @@ namespace LostWoods.Net.Hk4e.Client
 
         private void HandleEnterScene(Proto.PlayerEnterSceneNotify notify)
         {
+            // Capture the pre-transition state so we can tell "initial login" (first enter) apart
+            // from "re-enter" (already in scene, e.g. MP join or teleport).
+            var prev = State;
             _enterSceneToken = notify.EnterSceneToken;
             TransitionTo(Hk4eClientState.EnteredScene);
+
             if (_reconnectActive)
             {
                 var attempt = _reconnectAttempt;
@@ -334,16 +342,30 @@ namespace LostWoods.Net.Hk4e.Client
                 // No Unity scene reload on reconnect — drive the 4-packet handshake ourselves.
                 _autoDriveSceneEntry = true;
                 SendEnterSceneReady();
+                return;
             }
-            else
+
+            if (prev == Hk4eClientState.EnteredScene)
             {
-                Debug.Log($"[Hk4eClient] PlayerEnterSceneNotify received (uid={Uid}, token={_enterSceneToken}) — entering scene");
-                _autoDriveSceneEntry = false;
-                // Ready/InitFinish/Done are driven externally: login UI sends Ready before LoadScene,
-                // Hk4eClientRunner sends InitFinish on sceneLoaded and Done after the first frame.
-                try { OnLoginSucceeded?.Invoke(notify); }
+                // Re-enter: server pushed a new PlayerEnterSceneNotify while we were in-scene
+                // (JoinPlayerScene, teleport, dungeon). BigWorld Unity scene is NOT reloaded, so
+                // Hk4eClientRunner's sceneLoaded hook won't fire. Chain-drive the 4-packet
+                // handshake internally (same as reconnect) and let listeners (EntityManager, …)
+                // wipe stale world state before the fresh SceneEntityAppearNotify wave lands.
+                Debug.Log($"[Hk4eClient] PlayerEnterSceneNotify (re-enter, sceneId={notify.SceneId}, token={_enterSceneToken})");
+                try { OnReEnterScene?.Invoke(notify); }
                 catch (Exception e) { Debug.LogException(e); }
+                _autoDriveSceneEntry = true;
+                SendEnterSceneReady();
+                return;
             }
+
+            // Initial login path — external driver (login UI + Hk4eClientRunner) will send
+            // Ready before LoadScene(BigWorld), InitFinish on sceneLoaded, Done after first frame.
+            Debug.Log($"[Hk4eClient] PlayerEnterSceneNotify received (uid={Uid}, token={_enterSceneToken}) — entering scene");
+            _autoDriveSceneEntry = false;
+            try { OnLoginSucceeded?.Invoke(notify); }
+            catch (Exception e) { Debug.LogException(e); }
         }
 
         /// <summary>Send EnterSceneReadyReq. Call before Unity kicks off BigWorld scene load.</summary>
@@ -420,7 +442,10 @@ namespace LostWoods.Net.Hk4e.Client
             var head = new Proto.PacketHead { ClientSequenceId = ++_sendSeq };
             var wire = Hk4eCodec.Encode(cid, head.ToByteArray(), message.ToByteArray(), _xorKey);
             _kcp.Send(wire);
-            Debug.Log($"[Hk4eClient] >> {message.GetType().Name} (cmdId={cid}, seq={_sendSeq}, {wire.Length}B)");
+            // UnionCmdNotify is sent at high frequency (batched client cmds every tick); suppress
+            // its per-send log so other packets stay readable in the console.
+            if (!(message is Proto.UnionCmdNotify))
+                Debug.Log($"[Hk4eClient] >> {message.GetType().Name} (cmdId={cid}, seq={_sendSeq}, {wire.Length}B)");
         }
 
         private void Fail(string reason)

@@ -1,12 +1,30 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using Proto;
 using LostWoods.Net.Hk4e.Client;
+using LostWoods.UI;
 
 public class MainUiController : MonoBehaviour
 {
     private bool _loggingOut;
+    private MpDialogController _mpDialog;
+
+    private void Start()
+    {
+        // The MpButton is wired in code (not via Inspector) so the component stays
+        // self-contained — no scene hookup needed beyond the GameObject existing.
+        _mpDialog = GetComponent<MpDialogController>();
+        if (_mpDialog == null) _mpDialog = gameObject.AddComponent<MpDialogController>();
+
+        var mpBtnT = transform.Find("MpButton");
+        if (mpBtnT != null)
+        {
+            var btn = mpBtnT.GetComponent<Button>();
+            if (btn != null) btn.onClick.AddListener(MpButton);
+        }
+    }
 
     public void LogoutButton()
     {
@@ -26,6 +44,10 @@ public class MainUiController : MonoBehaviour
     {
         BigWorldMap bigWorldMap = GameObject.Find("GM").GetComponent<BigWorldMap>();
         bigWorldMap.SwitchMap();
+    }
+    public void MpButton()
+    {
+        if (_mpDialog != null) _mpDialog.Show();
     }
     void Logout()
     {
