@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using LostWoods.Net.Hk4e.SceneEntity;
 
 public class BigWorldMap : MonoBehaviour
 {
@@ -11,6 +12,8 @@ public class BigWorldMap : MonoBehaviour
     private GameObject joystick = null;
     private GameObject jumpButton = null;
     private GameObject hideButton = null;
+    private GameObject _localPlayer;
+    private EntityManager _entityManager;
     void Start()
     {
         mainCamera = GameObject.Find("MainCamera");
@@ -21,10 +24,28 @@ public class BigWorldMap : MonoBehaviour
         hideButton = GameObject.Find("HideButton");
         mapCamera.SetActive(false);
         mapTag.SetActive(false);
+
+        _entityManager = FindObjectOfType<EntityManager>();
+        if (_entityManager != null)
+        {
+            _entityManager.OnLocalAvatarSpawned    += OnLocalSpawned;
+            _entityManager.OnLocalAvatarDespawning += OnLocalDespawning;
+            if (_entityManager.LocalAvatar != null) OnLocalSpawned(_entityManager.LocalAvatar);
+        }
     }
+    void OnDestroy()
+    {
+        if (_entityManager != null)
+        {
+            _entityManager.OnLocalAvatarSpawned    -= OnLocalSpawned;
+            _entityManager.OnLocalAvatarDespawning -= OnLocalDespawning;
+        }
+    }
+    private void OnLocalSpawned(GameObject player) { _localPlayer = player; }
+    private void OnLocalDespawning(Vector3 lastPos, Quaternion lastRot) { _localPlayer = null; }
     void Update()
     {
-        mapTag.transform.position = GetPlayerPosition();
+        if (_localPlayer != null) mapTag.transform.position = GetPlayerPosition();
         if (Input.GetKeyDown(KeyCode.M))
         {
             SwitchMap();
@@ -58,7 +79,7 @@ public class BigWorldMap : MonoBehaviour
     Vector3 GetPlayerPosition()
     {
         // 获取角色位置
-        Vector3 playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position;
+        Vector3 playerPosition = _localPlayer.transform.position;
         playerPosition.Set(playerPosition.x, playerPosition.y + 50.0f, playerPosition.z);
         return playerPosition;
     }

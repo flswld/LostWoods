@@ -18,22 +18,7 @@ public class LoginOnline : MonoBehaviour
 
     void Start()
     {
-        // 加载玩家模型
-        GameObject localPlayerGameObject = null;
-        if (Application.platform == RuntimePlatform.WindowsPlayer || Application.platform == RuntimePlatform.WindowsEditor)
-        {
-            string path = "Prefabs/Local_Player_Mmd4m_" + GlobalValue.Character;
-            localPlayerGameObject = Instantiate(Resources.Load(path)) as GameObject;
-        }
-        else if (Application.platform == RuntimePlatform.Android)
-        {
-            string path = "Prefabs/Local_Player_Normal_" + GlobalValue.Character;
-            localPlayerGameObject = Instantiate(Resources.Load(path)) as GameObject;
-        }
-        var playerMoveController = localPlayerGameObject.GetComponent<PlayerMoveController>();
-        var joystick = GameObject.Find("Variable Joystick").GetComponent<Joystick>();
-        playerMoveController.joystick = joystick;
-
+        // 本地玩家现在由 EntityManager 根据服务端 SceneEntityAppearNotify 生成，不再在这里 Instantiate。
         var pingGo = GameObject.Find("Ui_BigWorld_Canvas/PingText");
         if (pingGo != null) _pingText = pingGo.GetComponent<Text>();
 

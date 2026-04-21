@@ -18,12 +18,9 @@ public class LoginUiController : MonoBehaviour
     // The field used to accept numeric uid; now carries the hk4e openId (AccountUid).
     [FormerlySerializedAs("uidInput")]
     [SerializeField] private InputField accountUidInput;
-    // Optional override "host:port" — if set, wins over the Inspector serverHost/serverPort.
-    [SerializeField] private InputField serverInput;
     [SerializeField] private Button     loginButton;
     [SerializeField] private Text       statusLabel;
 
-    private string character = "LuoTianYiV4";
     private Hk4eClient _client;
 
     public void LoginButtonClick()
@@ -42,18 +39,6 @@ public class LoginUiController : MonoBehaviour
 
         string host = serverHost;
         ushort port = serverPort;
-        if (serverInput != null && !string.IsNullOrWhiteSpace(serverInput.text))
-        {
-            if (!TryParseHostPort(serverInput.text.Trim(), out var h2, out var p2))
-            {
-                SetStatus($"服务器地址格式错误: {serverInput.text}");
-                return;
-            }
-            host = h2;
-            port = p2;
-        }
-
-        GlobalValue.Character = character;
 
         var runner = Hk4eClientRunner.Instance;
         DetachClient();
@@ -120,20 +105,4 @@ public class LoginUiController : MonoBehaviour
         Debug.Log("[Login] " + s);
         if (statusLabel != null) statusLabel.text = s;
     }
-
-    private static bool TryParseHostPort(string s, out string host, out ushort port)
-    {
-        host = null; port = 0;
-        int i = s.LastIndexOf(':');
-        if (i <= 0 || i >= s.Length - 1) return false;
-        host = s.Substring(0, i);
-        return ushort.TryParse(s.Substring(i + 1), out port);
-    }
-
-    // 角色选择
-    public void LuoTianYiV1ToggleChange() => character = "LuoTianYiV1";
-    public void LuoTianYiV2ToggleChange() => character = "LuoTianYiV2";
-    public void LuoTianYiV3ToggleChange() => character = "LuoTianYiV3";
-    public void LuoTianYiV4ToggleChange() => character = "LuoTianYiV4";
-    public void LuoTianYiV5ToggleChange() => character = "LuoTianYiV5";
 }

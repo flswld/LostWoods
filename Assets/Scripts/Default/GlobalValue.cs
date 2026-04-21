@@ -6,5 +6,4 @@ public class GlobalValue : MonoBehaviour
 {
     public static uint Uid;
     public static string Token = "abcdefg";
-    public static string Character;
 }

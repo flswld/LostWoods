@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using LostWoods.Net.Hk4e.SceneEntity;
 
 public class CameraController : MonoBehaviour
 {
@@ -12,16 +13,47 @@ public class CameraController : MonoBehaviour
     public float CharaHeight = 1.0f;
     // 相机偏移矢量(角色中心指向相机的矢量)
     private Vector3 CameOffsetVct;
+    private GameObject _localPlayer;
+    private EntityManager _entityManager;
+    private bool _initialized;
     void Start()
     {
-        // 将相机移动到角色位置
-        transform.position = GetPlayerPosition() + new Vector3(0.0f, 2.2f - CharaHeight, -2.2f);
-        transform.eulerAngles = new Vector3(20.0f, 0.0f, 0.0f);
-        // 初始相机偏移矢量
-        CameOffsetVct = transform.position - GetPlayerPosition();
+        _entityManager = FindObjectOfType<EntityManager>();
+        if (_entityManager != null)
+        {
+            _entityManager.OnLocalAvatarSpawned    += OnLocalSpawned;
+            _entityManager.OnLocalAvatarDespawning += OnLocalDespawning;
+            if (_entityManager.LocalAvatar != null) OnLocalSpawned(_entityManager.LocalAvatar);
+        }
+    }
+    void OnDestroy()
+    {
+        if (_entityManager != null)
+        {
+            _entityManager.OnLocalAvatarSpawned    -= OnLocalSpawned;
+            _entityManager.OnLocalAvatarDespawning -= OnLocalDespawning;
+        }
+    }
+    private void OnLocalSpawned(GameObject player)
+    {
+        _localPlayer = player;
+        if (!_initialized)
+        {
+            // 将相机移动到角色位置
+            transform.position = GetPlayerPosition() + new Vector3(0.0f, 2.2f - CharaHeight, -2.2f);
+            transform.eulerAngles = new Vector3(20.0f, 0.0f, 0.0f);
+            // 初始相机偏移矢量
+            CameOffsetVct = transform.position - GetPlayerPosition();
+            _initialized = true;
+        }
+    }
+    private void OnLocalDespawning(Vector3 lastPos, Quaternion lastRot)
+    {
+        _localPlayer = null;
     }
     void LateUpdate()
     {
+        if (_localPlayer == null) return;
         ScrollView();
         RotateView();
     }
@@ -160,7 +192,7 @@ public class CameraController : MonoBehaviour
     Vector3 GetPlayerPosition()
     {
         // 获取角色中心位置
-        Vector3 playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position;
+        Vector3 playerPosition = _localPlayer.transform.position;
         playerPosition.Set(playerPosition.x, playerPosition.y + CharaHeight, playerPosition.z);
         return playerPosition;
     }
