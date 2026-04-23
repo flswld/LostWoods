@@ -1,6 +1,11 @@
 // Thin MonoBehaviour that ticks a single process-wide Hk4eClient so its KCP callbacks
 // fire on the Unity main thread. Created on demand via Hk4eClientRunner.Instance.
 //
+// The client is constructed lazily by LoginUiController once the HTTP dispatch handshake
+// (DispatchHttp.Fetch) has returned an ec2b-derived xor key. The runner no longer touches
+// the filesystem — the previous StreamingAssets/ec2b.bin fallback path was Android-hostile
+// (jar://... URIs don't work with File.ReadAllBytes) and has been removed entirely.
+//
 // Also drives the realistic scene-entry handshake timing for initial login:
 //   PlayerEnterSceneNotify → (UI: SendEnterSceneReady + LoadScene)
 //   → SceneManager.sceneLoaded             → SendSceneInitFinish
@@ -9,8 +14,6 @@
 // Reconnect skips all this — Hk4eClient chain-fires internally since no scene reload happens.
 using System;
 using System.Collections;
-using System.IO;
-using LostWoods.Net.Hk4e.Crypto;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -20,7 +23,7 @@ namespace LostWoods.Net.Hk4e.Client
     {
         private static Hk4eClientRunner s_instance;
         private Hk4eClient _client;
-        private byte[] _dispatchKey;
+        private bool _overlayAttached;
         private bool _expectingSceneLoad; // armed by OnLoginSucceeded, consumed by next sceneLoaded
 
         public static Hk4eClientRunner Instance
@@ -37,30 +40,40 @@ namespace LostWoods.Net.Hk4e.Client
             }
         }
 
-        /// <summary>The shared client. Lazily constructed; requires ec2b.bin to have been loaded.</summary>
-        public Hk4eClient Client
-        {
-            get
-            {
-                if (_client == null)
-                {
-                    if (_dispatchKey == null) _dispatchKey = LoadDispatchKey();
-                    _client = new Hk4eClient(_dispatchKey);
-                    _client.OnLoginSucceeded += OnLoginSucceeded;
-                    ReconnectOverlay.AttachTo(this);
-                }
-                return _client;
-            }
-        }
+        /// <summary>The shared client. Null until <see cref="InitializeClient"/> completes.</summary>
+        public Hk4eClient Client => _client;
 
-        private static byte[] LoadDispatchKey()
+        /// <summary>
+        /// Install the Hk4eClient with an ec2b-derived xor key fetched via
+        /// <see cref="DispatchHttp.Fetch"/>. Typically called by LoginUiController after the
+        /// HTTP dispatch handshake succeeds, and before any UI subscribes to OnMessage/etc.
+        /// Idempotent only in the terminal-state case — re-calling while a live client exists
+        /// just returns the existing instance (logged at warning) so we don't tear down a
+        /// mid-session connection.
+        /// </summary>
+        public Hk4eClient InitializeClient(byte[] dispatchKey)
         {
-            var path = Path.Combine(Application.streamingAssetsPath, "ec2b.bin");
-            if (!File.Exists(path))
-                throw new FileNotFoundException($"ec2b.bin not found at {path}");
-            var blob = File.ReadAllBytes(path);
-            var ec2b = Ec2b.Load(blob);
-            return ec2b.XorKey;
+            if (_client != null)
+            {
+                if (_client.State != Hk4eClientState.Failed && _client.State != Hk4eClientState.Disconnected)
+                {
+                    Debug.LogWarning($"[Hk4eClientRunner] InitializeClient called while existing client is active (state={_client.State}); reusing");
+                    return _client;
+                }
+                // Terminal state — tear the old client down so we can rebuild with a fresh key.
+                try { _client.OnLoginSucceeded -= OnLoginSucceeded; } catch { /* best-effort */ }
+                try { _client.Dispose(); } catch { /* best-effort */ }
+                _client = null;
+            }
+
+            _client = new Hk4eClient(dispatchKey);
+            _client.OnLoginSucceeded += OnLoginSucceeded;
+            if (!_overlayAttached)
+            {
+                ReconnectOverlay.AttachTo(this);
+                _overlayAttached = true;
+            }
+            return _client;
         }
 
         private void OnEnable()

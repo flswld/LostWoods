@@ -17,7 +17,7 @@ namespace LostWoods.Net.Hk4e.Crypto
 
         private Ec2b() { }
 
-        /// <summary>Parses a raw ec2b blob (e.g. Assets/StreamingAssets/ec2b.bin).</summary>
+        /// <summary>Parses a raw ec2b blob as returned in QueryCurrRegionHttpRsp.ClientSecretKey.</summary>
         public static Ec2b Load(byte[] blob)
         {
             if (blob == null || blob.Length < 4 + 4 + 16 + 4 + 2048)
