@@ -1,4 +1,6 @@
+using System;
 using System.Collections;
+using Google.Protobuf;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -8,8 +10,21 @@ using LostWoods.UI;
 
 public class MainUiController : MonoBehaviour
 {
+    // ---- Ping HUD ----
+    // 5s cadence PingReq → on PingRsp updates Ui_BigWorld_Canvas/PingText with RTT (ms).
+    // If we send 5+ PingReqs without seeing the matching Rsp, show "Ping: 999" as a stale signal.
+    private const float PingIntervalSec = 5.0f;
+
     private bool _loggingOut;
     private MpDialogController _mpDialog;
+
+    private Hk4eClient _client;
+    private Text       _pingText;
+    private float      _pingTimer;
+    private DateTime   _pingSendTime;
+    private uint       _pingSeqSend = 1;
+    private uint       _pingSeqSendLast;
+    private uint       _pingSeqRecv;
 
     private void Start()
     {
@@ -24,6 +39,19 @@ public class MainUiController : MonoBehaviour
             var btn = mpBtnT.GetComponent<Button>();
             if (btn != null) btn.onClick.AddListener(MpButton);
         }
+
+        // Ping HUD wiring — PingText sits as a sibling under Ui_BigWorld_Canvas (this controller's GameObject).
+        var pingT = transform.Find("PingText");
+        if (pingT != null) _pingText = pingT.GetComponent<Text>();
+
+        _client = Hk4eClientRunner.Instance != null ? Hk4eClientRunner.Instance.Client : null;
+        if (_client != null) _client.OnMessage += OnHk4eMessage;
+        _pingTimer = PingIntervalSec; // fire one immediately on first Update
+    }
+
+    private void OnDestroy()
+    {
+        if (_client != null) _client.OnMessage -= OnHk4eMessage;
     }
 
     public void LogoutButton()
@@ -42,7 +70,7 @@ public class MainUiController : MonoBehaviour
     }
     public void MapButton()
     {
-        BigWorldMap bigWorldMap = GameObject.Find("GM").GetComponent<BigWorldMap>();
+        BigWorldMapController bigWorldMap = GameObject.Find("GM").GetComponent<BigWorldMapController>();
         bigWorldMap.SwitchMap();
     }
     public void MpButton()
@@ -80,5 +108,49 @@ public class MainUiController : MonoBehaviour
         {
             Logout();
         }
+
+        // Drive the ping pulse off Update instead of a coroutine — same cadence, no GC.
+        if (_client != null)
+        {
+            _pingTimer += Time.deltaTime;
+            if (_pingTimer >= PingIntervalSec)
+            {
+                _pingTimer = 0f;
+                SendPing();
+            }
+        }
+    }
+
+    private void SendPing()
+    {
+        // ClientTime: Unix seconds (uint32 rolls over in 2106, fine for hk4e).
+        var req = new PingReq
+        {
+            Seq        = _pingSeqSend,
+            ClientTime = (uint)DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
+        };
+        _client.Send(req);
+        _pingSendTime    = DateTime.Now;
+        _pingSeqSendLast = _pingSeqSend;
+        _pingSeqSend++;
+
+        // 5+ outstanding pings → show stale marker.
+        if (_pingSeqSend > _pingSeqRecv + 5 && _pingText != null)
+        {
+            _pingText.text = "Ping: 999";
+        }
+    }
+
+    private void OnHk4eMessage(ushort cmdId, IMessage message)
+    {
+        if (message is PingRsp rsp) HandlePingRsp(rsp);
+    }
+
+    private void HandlePingRsp(PingRsp rsp)
+    {
+        if (rsp.Seq != _pingSeqSendLast) return;
+        long rttMs = (long)(DateTime.Now - _pingSendTime).TotalMilliseconds;
+        if (_pingText != null) _pingText.text = "Ping: " + rttMs;
+        _pingSeqRecv = rsp.Seq;
     }
 }

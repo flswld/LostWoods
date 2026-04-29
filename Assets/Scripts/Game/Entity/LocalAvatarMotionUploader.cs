@@ -26,7 +26,7 @@ using UnityEngine;
 using LostWoods.Net.Hk4e.Client;
 using Proto;
 
-namespace LostWoods.Net.Hk4e.SceneEntity
+namespace LostWoods.Game.Entity
 {
     [RequireComponent(typeof(EntityManager))]
     public sealed class LocalAvatarMotionUploader : MonoBehaviour

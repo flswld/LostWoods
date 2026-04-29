@@ -1,9 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using LostWoods.Net.Hk4e.SceneEntity;
+using LostWoods.Game.Entity;
 
-public class BigWorldMap : MonoBehaviour
+public class BigWorldMapController : MonoBehaviour
 {
     private bool showMap = false;
     private GameObject mainCamera = null;

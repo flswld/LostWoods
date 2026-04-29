@@ -2,9 +2,7 @@
 // fire on the Unity main thread. Created on demand via Hk4eClientRunner.Instance.
 //
 // The client is constructed lazily by LoginUiController once the HTTP dispatch handshake
-// (DispatchHttp.Fetch) has returned an ec2b-derived xor key. The runner no longer touches
-// the filesystem — the previous StreamingAssets/ec2b.bin fallback path was Android-hostile
-// (jar://... URIs don't work with File.ReadAllBytes) and has been removed entirely.
+// (DispatchHttp.Fetch) has returned an ec2b-derived xor key.
 //
 // Also drives the realistic scene-entry handshake timing for initial login:
 //   PlayerEnterSceneNotify → (UI: SendEnterSceneReady + LoadScene)
@@ -16,6 +14,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using LostWoods.UI;
 
 namespace LostWoods.Net.Hk4e.Client
 {

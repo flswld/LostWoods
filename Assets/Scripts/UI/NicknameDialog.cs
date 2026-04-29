@@ -6,8 +6,9 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using LostWoods.Net.Hk4e.Client;
 
-namespace LostWoods.Net.Hk4e.Client
+namespace LostWoods.UI
 {
     public sealed class NicknameDialog : MonoBehaviour
     {

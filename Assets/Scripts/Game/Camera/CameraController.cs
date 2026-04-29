@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using LostWoods.Net.Hk4e.SceneEntity;
+using LostWoods.Game.Entity;
 
 public class CameraController : MonoBehaviour
 {

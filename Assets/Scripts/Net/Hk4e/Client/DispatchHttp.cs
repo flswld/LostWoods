@@ -1,7 +1,6 @@
 // HTTP dispatch handshake for hk4e-go.
 //
-// Replaces the old "read ec2b.bin from StreamingAssets" bootstrap. Mirrors the two-step flow
-// in hk4e-go/robot/login/http_login.go GetDispatchInfo():
+// Mirrors the two-step flow in hk4e-go/robot/login/http_login.go GetDispatchInfo():
 //   1) GET {regionListUrl}                     → text body = base64(proto QueryRegionListHttpRsp)
 //                                              → pick a RegionSimpleInfo, reuse its DispatchUrl
 //                                                as the step-2 endpoint (server-advertised).
@@ -10,13 +9,6 @@
 //                                              sign    = base64( RSA-SHA256 sign of proto plaintext )
 // For client versions >= 275 (we ship 320 via "LostWoodsDev3.2.0") the server gates step 2
 // behind a key_id; we ship all five PEM private keys under Resources/Hk4e/Keys and pick by id.
-//
-// Android note: the previous flow called File.ReadAllBytes(Application.streamingAssetsPath+"/ec2b.bin").
-// On Android StreamingAssets lives inside the APK/jar — direct File I/O fails there. This flow only
-// touches:
-//   * Resources.Load<TextAsset> (bundled, works on every platform, incl. Android)
-//   * UnityWebRequest HTTP GET  (works on every platform)
-// so there is no platform-specific filesystem concern.
 using System;
 using System.Collections;
 using System.Text;

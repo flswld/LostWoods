@@ -7,11 +7,6 @@
 //      combo token. The combo token is what gate expects; the intermediate account token never
 //      leaves this class.
 //   3) Hk4eClient.Connect to the dispatched gate address using accountUid (as openId) + comboToken.
-//
-// Previous builds read Assets/StreamingAssets/ec2b.bin off disk and used a hard-coded gate
-// ip/port + inspector-filled accountToken. All three are gone:
-//   * File I/O against StreamingAssets doesn't work on Android (the APK packs them inside a jar URI)
-//   * Account auth now flows through /hk4e_global/mdk/shield/api/login + /v2/login
 using System;
 using System.Collections;
 using UnityEngine;
@@ -19,6 +14,7 @@ using UnityEngine.Serialization;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using LostWoods.Net.Hk4e.Client;
+using LostWoods.UI;
 
 public class LoginUiController : MonoBehaviour
 {

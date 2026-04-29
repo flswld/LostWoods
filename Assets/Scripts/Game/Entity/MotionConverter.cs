@@ -1,7 +1,7 @@
 using UnityEngine;
 using Proto;
 
-namespace LostWoods.Net.Hk4e.SceneEntity
+namespace LostWoods.Game.Entity
 {
     // hk4e-go ships positions as (X, Y, Z) in meters and rotations as Euler degrees.
     public static class MotionConverter

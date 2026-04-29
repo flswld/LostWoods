@@ -1,7 +1,7 @@
 using UnityEngine;
 using Proto;
 
-namespace LostWoods.Net.Hk4e.SceneEntity
+namespace LostWoods.Game.Entity
 {
     // Thin wrapper over a spawned avatar GameObject. Avatar-only for now.
     public sealed class EntityView

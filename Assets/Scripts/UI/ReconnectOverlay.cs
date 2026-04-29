@@ -2,8 +2,9 @@
 // Attaches as a child of Hk4eClientRunner (DontDestroyOnLoad) so it survives scene changes
 // and is visible regardless of whether we're in the login or BigWorld scene.
 using UnityEngine;
+using LostWoods.Net.Hk4e.Client;
 
-namespace LostWoods.Net.Hk4e.Client
+namespace LostWoods.UI
 {
     public sealed class ReconnectOverlay : MonoBehaviour
     {

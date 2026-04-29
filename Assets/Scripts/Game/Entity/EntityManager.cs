@@ -20,7 +20,7 @@ using UnityEngine;
 using LostWoods.Net.Hk4e.Client;
 using Proto;
 
-namespace LostWoods.Net.Hk4e.SceneEntity
+namespace LostWoods.Game.Entity
 {
     public sealed class EntityManager : MonoBehaviour
     {
@@ -72,7 +72,7 @@ namespace LostWoods.Net.Hk4e.SceneEntity
 
         // Re-entry (MP join / teleport / dungeon) reuses the BigWorld Unity scene but the server
         // hands us a fresh world. Wipe all entity state so the incoming SceneEntityAppearNotify
-        // wave starts clean. Fire OnLocalAvatarDespawning first so camera / BigWorldMap detach
+        // wave starts clean. Fire OnLocalAvatarDespawning first so camera / BigWorldMapController detach
         // from the stale local avatar before it gets destroyed.
         private void OnReEnterScene(Proto.PlayerEnterSceneNotify notify)
         {

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace LostWoods.Net.Hk4e.SceneEntity
+namespace LostWoods.Game.Entity
 {
     // CSV format: avatar_id,prefab_suffix,description
     // Runtime path = "Prefabs/Local_Player_Mmd4m_<suffix>" on Windows, "Prefabs/Local_Player_Normal_<suffix>" on Android.
