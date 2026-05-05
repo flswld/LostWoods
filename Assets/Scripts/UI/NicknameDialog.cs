@@ -1,12 +1,11 @@
-// First-login nickname entry dialog, matched in style to MpDialogController.
-// Attaches itself on demand when Hk4eClient raises OnBornDataRequired, builds its own
-// Canvas (the Login scene Canvas isn't guaranteed to still be alive once we transition),
-// and auto-destroys after SubmitBornData is called.
+// 首次登录的昵称输入对话框,风格跟 MpDialog 对齐。
+// Hk4eClient 触发 OnBornDataRequired 时按需挂载,自己建一个 Canvas(因为 Login 场景的
+// Canvas 在场景切换后不一定还存在),SubmitBornData 调用后自动销毁。
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using LostWoods.Net.Hk4e.Client;
+using LostWoods.Net.Client;
 
 namespace LostWoods.UI
 {
@@ -20,7 +19,7 @@ namespace LostWoods.UI
         private Text _hintText;
         private bool _submitted;
 
-        /// <summary>Attach a dialog as a child of Hk4eClientRunner and wire it up to the client.</summary>
+        /// <summary>把对话框挂到 Hk4eClientRunner 下,并绑定到对应的 client。</summary>
         public static void AttachTo(Hk4eClientRunner runner)
         {
             var go = new GameObject("[NicknameDialog]");
@@ -68,18 +67,18 @@ namespace LostWoods.UI
             Destroy(gameObject);
         }
 
-        // ---------- UI construction ----------
+        // ---------- UI 构建 ----------
         private void BuildUi()
         {
             var font = GrabProjectFont();
             int uiLayer = LayerMask.NameToLayer("UI");
 
-            // Dedicated Canvas — NicknameDialog runs before/around the Login→BigWorld scene swap,
-            // so we can't count on an existing Canvas being alive for the whole lifetime.
+            // 专用 Canvas — NicknameDialog 跨越 Login → BigWorld 场景切换的前后都可能在跑,
+            // 所以不能依赖某个已有 Canvas 在整段生命周期里存活。
             var canvasGo = CreateChild(transform, "NicknameDialogCanvas", uiLayer);
             var canvas = canvasGo.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 5000; // above the Login UI
+            canvas.sortingOrder = 5000; // 盖在 Login UI 之上
             var scaler = canvasGo.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
@@ -87,7 +86,7 @@ namespace LostWoods.UI
             scaler.matchWidthOrHeight = 0.5f;
             canvasGo.AddComponent<GraphicRaycaster>();
 
-            // Full-screen translucent overlay
+            // 全屏半透明遮罩
             _root = CreateChild(canvasGo.transform, "NicknameDialog", uiLayer);
             var rootRt = _root.AddComponent<RectTransform>();
             Stretch(rootRt);
@@ -95,7 +94,7 @@ namespace LostWoods.UI
             overlayImg.color = new Color(0f, 0f, 0f, 0.55f);
             overlayImg.raycastTarget = true;
 
-            // Center panel
+            // 居中面板
             var panel = CreateChild(_root.transform, "Panel", uiLayer);
             var panelRt = panel.AddComponent<RectTransform>();
             panelRt.sizeDelta = new Vector2(720, 400);
@@ -105,7 +104,7 @@ namespace LostWoods.UI
             var panelImg = panel.AddComponent<Image>();
             panelImg.color = new Color(0.18f, 0.18f, 0.18f, 1f);
 
-            // Title
+            // 标题
             var title = CreateChild(panel.transform, "Title", uiLayer);
             var titleRt = title.AddComponent<RectTransform>();
             titleRt.sizeDelta = new Vector2(680, 70);
@@ -119,7 +118,7 @@ namespace LostWoods.UI
             titleText.alignment = TextAnchor.MiddleCenter;
             titleText.color = Color.white;
 
-            // Label
+            // 提示标签
             var label = CreateChild(panel.transform, "Label", uiLayer);
             var labelRt = label.AddComponent<RectTransform>();
             labelRt.sizeDelta = new Vector2(600, 40);
@@ -133,7 +132,7 @@ namespace LostWoods.UI
             labelText.alignment = TextAnchor.MiddleLeft;
             labelText.color = new Color(0.85f, 0.85f, 0.85f, 1f);
 
-            // Nickname input
+            // 昵称输入框
             var input = CreateChild(panel.transform, "NameInput", uiLayer);
             var inputRt = input.AddComponent<RectTransform>();
             inputRt.sizeDelta = new Vector2(600, 64);
@@ -173,7 +172,7 @@ namespace LostWoods.UI
             inputField.text = "Traveler";
             _nameInput = inputField;
 
-            // Hint line (error messages)
+            // 提示行(错误信息)
             var hint = CreateChild(panel.transform, "Hint", uiLayer);
             var hintRt = hint.AddComponent<RectTransform>();
             hintRt.sizeDelta = new Vector2(600, 30);
@@ -186,7 +185,7 @@ namespace LostWoods.UI
             _hintText.alignment = TextAnchor.MiddleCenter;
             _hintText.color = new Color(1f, 0.55f, 0.55f, 1f);
 
-            // OK button (centered)
+            // OK 按钮(居中)
             var okBtn = BuildButton(panel.transform, "OkButton", "确定", font,
                 new Vector2(0, 70), new Color(0.22f, 0.55f, 0.24f, 1f), uiLayer);
             okBtn.onClick.AddListener(OnOk);
@@ -242,8 +241,8 @@ namespace LostWoods.UI
             rt.offsetMax = offsetMax;
         }
 
-        // Mirror MpDialog's font-pick trick: steal the font from an existing Text in the scene so
-        // Chinese glyphs render correctly, falling back to the legacy built-in if nothing's there.
+        // 复用 MpDialog 选字体的小技巧: 从场景里已有的 Text 偷一个 font,
+        // 这样中文字形能正确渲染;如果场景里一个 Text 都没有就退回 Unity 内置字体。
         private static Font GrabProjectFont()
         {
             var sample = GameObject.Find("Ui_BigWorld_Canvas/LogoutButton/Text");
@@ -252,7 +251,7 @@ namespace LostWoods.UI
                 var t = sample.GetComponent<Text>();
                 if (t != null && t.font != null) return t.font;
             }
-            // Login scene fallback — any Text in the active scene will do.
+            // Login 场景的兜底 — 当前场景里任何一个 Text 都可以。
             foreach (var t in Resources.FindObjectsOfTypeAll<Text>())
             {
                 if (t != null && t.font != null) return t.font;
@@ -262,8 +261,8 @@ namespace LostWoods.UI
             return f;
         }
 
-        // UI clicks need an EventSystem to dispatch. The Login scene has one, but the dialog may
-        // outlive the scene transition — so guarantee it ourselves.
+        // UI 点击需要 EventSystem 才能派发。Login 场景里有一个,但对话框可能跨越场景切换,
+        // 所以自己保证有一个 EventSystem。
         private static void EnsureEventSystem()
         {
             if (EventSystem.current != null) return;

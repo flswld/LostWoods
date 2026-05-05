@@ -1,9 +1,9 @@
 using UnityEngine;
 using Proto;
 
-namespace LostWoods.Game.Entity
+namespace LostWoods.Game
 {
-    // hk4e-go ships positions as (X, Y, Z) in meters and rotations as Euler degrees.
+    // hk4e-go 的位置以 (X, Y, Z) 米为单位,旋转以欧拉角度数表示。
     public static class MotionConverter
     {
         public static Vector3 ToUnityVector3(Proto.Vector v)
@@ -25,7 +25,7 @@ namespace LostWoods.Game.Entity
             if (motion.Rot != null) t.rotation = ToUnityRotation(motion.Rot);
         }
 
-        // ---- outbound helpers (local avatar → server) ------------------------------------
+        // ---- 出站辅助方法(本地角色 → 服务端) ------------------------------------
         public static Proto.Vector FromUnityVector3(Vector3 v)
         {
             return new Proto.Vector { X = v.x, Y = v.y, Z = v.z };

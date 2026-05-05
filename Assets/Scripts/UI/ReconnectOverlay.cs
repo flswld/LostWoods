@@ -1,8 +1,8 @@
-// Minimal IMGUI banner shown while Hk4eClient is cycling through reconnect attempts.
-// Attaches as a child of Hk4eClientRunner (DontDestroyOnLoad) so it survives scene changes
-// and is visible regardless of whether we're in the login or BigWorld scene.
+// Hk4eClient 在重连过程中显示的极简 IMGUI 横幅。
+// 挂到 Hk4eClientRunner(DontDestroyOnLoad)下,所以场景切换不会丢,
+// 不论身处 login 场景还是 BigWorld 场景都能看到。
 using UnityEngine;
-using LostWoods.Net.Hk4e.Client;
+using LostWoods.Net.Client;
 
 namespace LostWoods.UI
 {

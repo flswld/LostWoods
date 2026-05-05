@@ -6,6 +6,7 @@ PluginImporter:
   iconMap: {}
   executionOrder:
     MMD4MecanimBulletPhysics: 10001
+    MMD4MecanimBulletPhysicsImpl: 100
   defineConstraints: []
   isPreloaded: 0
   isOverridable: 0

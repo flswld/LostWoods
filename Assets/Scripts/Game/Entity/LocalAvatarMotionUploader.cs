@@ -1,44 +1,42 @@
-// Drives the local avatar's outbound motion sync via a fixed-cadence "shuttle":
+// 通过固定节奏的 "班车" 机制驱动本地角色的上行运动同步:
 //
-//   - A single timer ticks every (1 / ShuttleHz) seconds (default 10Hz → 100ms).
-//   - Each tick:
-//       1. If a local avatar exists, gather its current motion as one ENTITY_MOVE
-//          CombatInvokeEntry and store it keyed by entity_id. Multiple gathers for
-//          the same entity within one tick are deduped — last-write-wins — since
-//          sending the same entity's motion twice in one packet is pure waste.
-//       2. Assemble all deduped entries into one CombatInvocationsNotify, wrap it
-//          as one UnionCmd, append to the UnionCmdNotify "shuttle bus".
-//       3. If the shuttle bus has anything on board, send; otherwise do nothing.
+//   - 单一定时器每 (1 / ShuttleHz) 秒触发一次(默认 10Hz → 100ms)。
+//   - 每次 tick:
+//       1. 如果本地角色存在,采样当前运动并打包成一个 ENTITY_MOVE CombatInvokeEntry,
+//          以 entity_id 为 key 暂存。同一 tick 内对同一实体多次采样会去重(后写入覆盖前写入),
+//          因为同一实体的运动数据放两份在同一个包里完全是浪费。
+//       2. 把所有去重后的条目打包成一个 CombatInvocationsNotify,再裹成一个 UnionCmd,
+//          追加到 UnionCmdNotify 这辆"班车"上。
+//       3. 如果班车上有东西,发出去;否则什么也不做。
 //
-// Future message types (AbilityInvocations, etc.) can contribute additional UnionCmd
-// entries to the same shuttle tick — the cadence and batching stay consistent.
+// 未来其他消息类型(AbilityInvocations 等)可以在同一 tick 里加入额外 UnionCmd 条目 —
+// 节奏和批量发送保持一致。
 //
-// Wire-level reference: hk4e-go gate/net/proto_endecode.go:156-209 recursively decodes
-// UnionCmdNotify.cmd_list entries by their embedded message_id.
+// 协议层参考: hk4e-go gate/net/proto_endecode.go:156-209 按 cmd_list 条目内嵌的 message_id
+// 递归解码 UnionCmdNotify。
 //
-// MotionState inference is velocity-based (grounded + horizontal speed band). We emit
-// MotionFallOnGround for exactly one tick on the landing transition; other transient
-// states (climb/swim/fly) are out of scope for v1.
+// MotionState 推断基于速度(是否在地面 + 水平速度区间)。落地切换的那一帧恰好发出一次
+// MotionFallOnGround;其他瞬时状态(攀爬 / 游泳 / 飞行)在 v1 不处理。
 using System;
 using System.Collections.Generic;
 using Google.Protobuf;
 using UnityEngine;
-using LostWoods.Net.Hk4e.Client;
+using LostWoods.Net.Client;
 using Proto;
 
-namespace LostWoods.Game.Entity
+namespace LostWoods.Game
 {
     [RequireComponent(typeof(EntityManager))]
     public sealed class LocalAvatarMotionUploader : MonoBehaviour
     {
-        [Tooltip("How often the shuttle runs (Hz). Each tick: gather one sample per moving entity, " +
-                 "then flush a UnionCmdNotify if anything is pending.")]
+        [Tooltip("班车节奏 (Hz)。每次 tick: 给每个移动的实体采一次样, " +
+                 "如果有待发的就 flush 一个 UnionCmdNotify。")]
         public float ShuttleHz = 10.0f;
 
-        [Tooltip("Horizontal speed (m/s) above which MotionWalk is reported.")]
+        [Tooltip("水平速度(m/s)高于此值时上报 MotionWalk。")]
         public float WalkThreshold = 0.1f;
 
-        [Tooltip("Horizontal speed (m/s) above which MotionRun is reported.")]
+        [Tooltip("水平速度(m/s)高于此值时上报 MotionRun。")]
         public float RunThreshold = 2.0f;
 
         private EntityManager _entityManager;
@@ -52,8 +50,8 @@ namespace LostWoods.Game.Entity
         private bool _wasGrounded = true;
         private ushort _combatCmdId;
 
-        // Per-tick dedupe bucket for ENTITY_MOVE entries (keyed by entity_id, last-write-wins).
-        // Cleared at the end of every shuttle tick.
+        // 每个 tick 内的 ENTITY_MOVE 去重桶(以 entity_id 为 key,后写入覆盖前写入)。
+        // 每次班车跑完都会清空。
         private readonly Dictionary<uint, CombatInvokeEntry> _pendingMoves = new Dictionary<uint, CombatInvokeEntry>(4);
 
         private void Awake()
@@ -103,8 +101,8 @@ namespace LostWoods.Game.Entity
 
         private void OnLocalDespawning(Vector3 lastPos, Quaternion lastRot)
         {
-            // Take one last sample so the server sees our final transform before the switch,
-            // then fire an unscheduled shuttle.
+            // 在角色切换前最后再采一次样,让服务端看到我们的最终 transform,
+            // 然后强制发一次班车。
             GatherMotion();
             RunShuttle();
             _localPlayer = null;
@@ -118,14 +116,14 @@ namespace LostWoods.Game.Entity
             float interval = 1.0f / Mathf.Max(ShuttleHz, 1.0f);
             _shuttleTimer += Time.deltaTime;
             if (_shuttleTimer < interval) return;
-            // Catch up cleanly even if a frame hiccup pushed us past multiple intervals.
+            // 即使一帧卡顿跨过了多个 interval,也干净地追上。
             _shuttleTimer %= interval;
 
             GatherMotion();
             RunShuttle();
         }
 
-        // Step 1: sample current motion and stash as a dedupe-keyed CombatInvokeEntry.
+        // 第 1 步: 采样当前运动,打包成 CombatInvokeEntry 放入去重桶。
         private void GatherMotion()
         {
             if (_localPlayer == null) return;
@@ -153,8 +151,8 @@ namespace LostWoods.Game.Entity
                 ReliableSeq = ++_reliableSeq,
                 IsReliable  = stateChanged,
             };
-            // Last-write-wins dedupe: if GatherMotion is called twice in one tick, only
-            // the most recent sample for this entity survives into the packet.
+            // 后写入覆盖去重: 如果同一 tick 内调了两次 GatherMotion,
+            // 只有该实体最近一次采样会进入网络包。
             _pendingMoves[entityId] = new CombatInvokeEntry
             {
                 ArgumentType = CombatTypeArgument.EntityMove,
@@ -163,8 +161,8 @@ namespace LostWoods.Game.Entity
             };
         }
 
-        // Step 2+3: wrap all pending entries into a single CombatInvocationsNotify, push
-        // that as one UnionCmd onto the shuttle bus, and fire if the bus isn't empty.
+        // 第 2+3 步: 把所有暂存条目封装成一个 CombatInvocationsNotify,
+        // 作为一个 UnionCmd 放上班车,班车非空就发出去。
         private void RunShuttle()
         {
             var union = new UnionCmdNotify();
@@ -183,8 +181,8 @@ namespace LostWoods.Game.Entity
                 });
             }
 
-            // Future: other per-tick message sources (AbilityInvocations, etc.) append
-            // additional UnionCmd entries here before the flush.
+            // 未来: 其他每帧消息源(AbilityInvocations 等)在这里追加 UnionCmd
+            // 条目,然后再 flush。
 
             if (union.CmdList.Count == 0) return;
             try { _client.Send(union); }
@@ -194,8 +192,8 @@ namespace LostWoods.Game.Entity
         private MotionState InferMotionState(Vector3 velocity)
         {
             bool grounded = _cc != null && _cc.isGrounded;
-            // One-shot landing signal: fires exactly once on the sample that sees the
-            // ground→air → ground transition.
+            // 落地一次性信号: 只在"地面→空中→地面"这次切换的那一帧
+            // 恰好触发一次。
             if (grounded && !_wasGrounded)
             {
                 _wasGrounded = true;

@@ -1,9 +1,9 @@
 using UnityEngine;
 using Proto;
 
-namespace LostWoods.Game.Entity
+namespace LostWoods.Game
 {
-    // Thin wrapper over a spawned avatar GameObject. Avatar-only for now.
+    // 已生成的角色 GameObject 的轻量包装。当前仅支持 Avatar 类型。
     public sealed class EntityView
     {
         public uint EntityId { get; }

@@ -2,8 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GlobalValue : MonoBehaviour
+namespace LostWoods.Game
 {
-    public static uint Uid;
-    public static string Token = "abcdefg";
+    public class GlobalValue : MonoBehaviour
+    {
+        public static uint Uid;
+        public static string Token = "abcdefg";
+    }
 }

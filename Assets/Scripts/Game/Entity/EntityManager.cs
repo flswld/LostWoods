@@ -1,26 +1,24 @@
-// BigWorld-scoped entity manager. Subscribes to hk4e server notifies and
-// spawns/despawns Avatar GameObjects accordingly.
+// BigWorld 场景作用域的实体管理器。订阅 hk4e 服务端的 notify,按需生成/销毁 Avatar GameObject。
 //
-// First-version scope:
-//   - Only ProtEntityAvatar is materialised. Other types are logged and skipped.
-//   - SceneTeamUpdateNotify is consumed to learn which entity_id is the active local avatar.
-//     If an Appear arrives before the first team update, the spawn is tracked as a
-//     "pending classification" and upgraded to local when the team update lands.
-//   - CombatInvocationsNotify (server → client) delivers remote-avatar motion via
-//     EntityMoveInfo entries; we hard-snap transforms (no interpolation yet).
-//     Local avatar upload is driven by LocalAvatarMotionUploader (a sibling component).
+// 当前版本范围:
+//   - 只实例化 ProtEntityAvatar 类型,其他实体类型只记录日志后跳过。
+//   - 通过 SceneTeamUpdateNotify 得知当前本地角色的 entity_id。
+//     如果 Appear 先于第一次队伍更新到达,先标记为"待分类",等队伍更新到达后再升级为 local。
+//   - CombatInvocationsNotify(服务端 → 客户端)通过 EntityMoveInfo 携带远端角色的运动数据;
+//     我们直接硬切 transform(暂未做插值)。本地角色的上行运动由同 GameObject 上的兄弟组件
+//     LocalAvatarMotionUploader 驱动。
 //
-// Camera / joystick handover during character switch:
-//   On local avatar despawn, OnLocalAvatarDespawning fires with the last-known transform so
-//   HiddenController / camera-follow can pin in place until the replacement appears.
+// 角色切换时相机 / 摇杆的交接:
+//   本地角色销毁时,OnLocalAvatarDespawning 携带最后一次已知 transform 触发,
+//   让 HiddenToggle / 相机跟随能够定格在原地,直到新角色出现。
 using System;
 using System.Collections.Generic;
 using Google.Protobuf;
 using UnityEngine;
-using LostWoods.Net.Hk4e.Client;
+using LostWoods.Net.Client;
 using Proto;
 
-namespace LostWoods.Game.Entity
+namespace LostWoods.Game
 {
     public sealed class EntityManager : MonoBehaviour
     {
@@ -30,13 +28,13 @@ namespace LostWoods.Game.Entity
         private readonly HashSet<uint> _teamAvatarEntityIds = new HashSet<uint>();
         private bool _teamInfoReady;
 
-        // Tracks the local avatar's last transform so camera/Hidden can freeze during a switch.
+        // 跟踪本地角色的最后一次 transform,角色切换瞬间相机/隐身组件可以定格在该处。
         private Vector3 _lastLocalPos;
         private Quaternion _lastLocalRot = Quaternion.identity;
 
-        /// <summary>Fires when a local-controlled avatar spawns (initial login or character switch).</summary>
+        /// <summary>本地操控的角色生成时触发(首次登录或角色切换)。</summary>
         public event Action<GameObject> OnLocalAvatarSpawned;
-        /// <summary>Fires right before the current local avatar is destroyed. Pos/Rot carry its last transform.</summary>
+        /// <summary>当前本地角色即将被销毁前触发,Pos/Rot 携带其最后一次 transform。</summary>
         public event Action<Vector3, Quaternion> OnLocalAvatarDespawning;
 
         public GameObject LocalAvatar
@@ -48,7 +46,7 @@ namespace LostWoods.Game.Entity
             }
         }
 
-        /// <summary>Entity id of the current local avatar, 0 if none.</summary>
+        /// <summary>当前本地角色的 entity id,无本地角色时为 0。</summary>
         public uint ActiveAvatarEntityId => _activeAvatarEntityId;
 
         private void Awake()
@@ -57,6 +55,9 @@ namespace LostWoods.Game.Entity
             _client = runner.Client;
             _client.OnMessage       += OnMessage;
             _client.OnReEnterScene  += OnReEnterScene;
+            // 启动 AvatarPrefabMap 异步加载。KCP 登录握手要花几秒,所以第一次 SceneEntityAppearNotify
+            // 调用 SpawnOne 时,这张表一定已经加载完毕。
+            StartCoroutine(AvatarPrefabTable.LoadAsync());
         }
 
         private void OnDestroy()
@@ -70,10 +71,9 @@ namespace LostWoods.Game.Entity
             _entities.Clear();
         }
 
-        // Re-entry (MP join / teleport / dungeon) reuses the BigWorld Unity scene but the server
-        // hands us a fresh world. Wipe all entity state so the incoming SceneEntityAppearNotify
-        // wave starts clean. Fire OnLocalAvatarDespawning first so camera / BigWorldMapController detach
-        // from the stale local avatar before it gets destroyed.
+        // 重新进入场景(多人加入 / 传送 / 副本)复用同一个 Unity BigWorld 场景,但服务端会给我们一份
+        // 全新的世界。这里把所有实体状态清掉,让接下来的 SceneEntityAppearNotify 波次从零开始。
+        // 优先触发 OnLocalAvatarDespawning,让相机 / BigWorldMap 在旧本地角色销毁前先解绑。
         private void OnReEnterScene(Proto.PlayerEnterSceneNotify notify)
         {
             if (_activeAvatarEntityId != 0
@@ -103,9 +103,9 @@ namespace LostWoods.Game.Entity
             }
         }
 
-        // Remote-avatar motion arrives as CombatInvokeEntry{ ENTITY_MOVE, combat_data=EntityMoveInfo }
-        // inside CombatInvocationsNotify. We ignore entries whose entity_id is our own local avatar
-        // (would be a server echo of our own upload).
+        // 远端角色的运动数据以 CombatInvokeEntry{ ENTITY_MOVE, combat_data=EntityMoveInfo } 的形式
+        // 装在 CombatInvocationsNotify 里下发。我们忽略 entity_id 等于自己本地角色的条目(那是服务端
+        // 把我们刚上传的运动 echo 回来的)。
         private void HandleCombatInvocations(CombatInvocationsNotify notify)
         {
             foreach (var entry in notify.InvokeList)
@@ -138,8 +138,8 @@ namespace LostWoods.Game.Entity
 
             if (newActive != _activeAvatarEntityId)
             {
-                // Promote / demote an already-spawned entity if the active id changes without
-                // us having seen a matching Appear (shouldn't normally happen — belt and braces).
+                // 如果 active id 变更但我们没看到对应的 Appear,把已存在的实体升级/降级
+                // (正常情况下不该发生 — 防御性处理)。
                 if (_activeAvatarEntityId != 0 && _entities.TryGetValue(_activeAvatarEntityId, out var oldView) && oldView.IsLocal)
                 {
                     DemoteLocal(oldView);
@@ -190,22 +190,22 @@ namespace LostWoods.Game.Entity
                 Debug.LogWarning($"[EntityManager] no prefab mapping for avatar_id={avatarId} (entity {info.EntityId})");
                 return;
             }
-            var prefab = Resources.Load(resPath);
+            var prefab = Resources.Load<GameObject>(resPath);
             if (prefab == null)
             {
                 Debug.LogError($"[EntityManager] prefab '{resPath}' not found in Resources");
                 return;
             }
 
-            var go = (GameObject)Instantiate(prefab);
+            var go = SpawnMmdAvatar(prefab);
             var view = new EntityView(info.EntityId, info.EntityType, avatarId, isLocal: false, root: go);
             view.ApplyMotion(info.MotionInfo);
             _entities[info.EntityId] = view;
 
-            // Decide whether this is the local avatar.
+            // 判定该实体是否为本地角色。
             bool shouldBeLocal = _teamInfoReady
                 ? (info.EntityId == _activeAvatarEntityId)
-                : false; // defer; team update will promote later
+                : false; // 暂缓判定;等下一次 team update 再升级。
 
             if (shouldBeLocal)
             {
@@ -213,7 +213,7 @@ namespace LostWoods.Game.Entity
             }
             else
             {
-                // Remote avatar: disable local-only control scripts if the prefab ships with them.
+                // 远端角色:如果 prefab 自带本地控制脚本,先禁用掉。
                 DisableLocalControls(go);
             }
             Debug.Log($"[EntityManager] spawned entity={info.EntityId} avatar_id={avatarId} local={shouldBeLocal}");
@@ -233,13 +233,13 @@ namespace LostWoods.Game.Entity
             view.Destroy();
         }
 
-        // Mark view as local: enable PlayerMoveController (prefab already carries it), bind joystick,
-        // tag as "Player", restore last known transform if we just switched characters.
+        // 把 view 标记为本地角色:启用 PlayerMover(prefab 自带),绑定摇杆,打 "Player" tag,
+        // 如果是刚切换的角色还要恢复最后一次已知的 transform。
         private void PromoteToLocal(EntityView view)
         {
             if (view.IsLocal) return;
 
-            // Swap in a new local view, preserving stats from the same EntityView record.
+            // 替换为一个新的 local view,保留原 EntityView 记录里的字段。
             var upgraded = new EntityView(view.EntityId, view.EntityType, view.AvatarId, isLocal: true, root: view.Root);
             _entities[view.EntityId] = upgraded;
             _activeAvatarEntityId = view.EntityId;
@@ -247,9 +247,8 @@ namespace LostWoods.Game.Entity
             var go = view.Root;
             go.tag = "Player";
 
-            // If we just despawned a previous local avatar, the server-sent pos may differ slightly
-            // from the last-known local pos; use the server pos (already applied in SpawnOne),
-            // but stash the current transform as the "last local" baseline.
+            // 如果我们刚销毁了上一个本地角色,服务端发的 pos 可能跟最后一次已知 local pos 略有差异;
+            // 这里用服务端 pos(SpawnOne 已经应用),但把当前 transform 缓存为"最后一次 local"基线。
             _lastLocalPos = go.transform.position;
             _lastLocalRot = go.transform.rotation;
 
@@ -278,7 +277,7 @@ namespace LostWoods.Game.Entity
 
         private static void EnableLocalControls(GameObject go)
         {
-            var pmc = go.GetComponent<PlayerMoveController>();
+            var pmc = go.GetComponent<PlayerMover>();
             if (pmc != null)
             {
                 pmc.enabled = true;
@@ -291,10 +290,53 @@ namespace LostWoods.Game.Entity
 
         private static void DisableLocalControls(GameObject go)
         {
-            var pmc = go.GetComponent<PlayerMoveController>();
+            var pmc = go.GetComponent<PlayerMover>();
             if (pmc != null) pmc.enabled = false;
             var cc = go.GetComponent<CharacterController>();
             if (cc != null) cc.enabled = false;
         }
+
+        // 按平台分流的 MMD 角色生成:
+        //   * 桌面端: 直接 Instantiate + 注入 MmdLocalSpacePhysics(transform 替身让物理本地空间模拟,
+        //              移动时衣服不抖)。
+        //   * Android: MMD4MecanimBulletPhysics 没提供 arm64-v8a .so,APK 走 ARM64 时 P/Invoke 会
+        //              DllNotFoundException。用 inactive Instantiate + 反射改 physicsEngine=None
+        //              让 MMD 模型的 Awake 跳过物理初始化。代价:Android 上衣服头发不飘(蒙皮还在,
+        //              只是没 cloth simulation)。
+        private static GameObject SpawnMmdAvatar(GameObject prefab)
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            bool savedActive = prefab.activeSelf;
+            prefab.SetActive(false);
+            var go = Instantiate(prefab);
+            prefab.SetActive(savedActive);
+            DisableMmdBulletPhysics(go);
+            go.SetActive(true);
+            return go;
+#else
+            var go = Instantiate(prefab);
+            if (go.GetComponent<MMD4MecanimModel>() != null && go.GetComponent<MmdLocalSpacePhysics>() == null)
+                go.AddComponent<MmdLocalSpacePhysics>();
+            return go;
+#endif
+        }
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+        // 反射缓存:MMD4MecanimModelImpl.physicsEngine 字段(嵌套 enum,None=0/BulletPhysics=1)。
+        private static System.Reflection.FieldInfo s_physicsEngineField;
+        private static void DisableMmdBulletPhysics(GameObject go)
+        {
+            var mmd = go.GetComponent<MMD4MecanimModel>();
+            if (mmd == null) return;
+            if (s_physicsEngineField == null)
+            {
+                s_physicsEngineField = typeof(MMD4MecanimModel).BaseType.GetField(
+                    "physicsEngine",
+                    System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+            }
+            if (s_physicsEngineField != null)
+                s_physicsEngineField.SetValue(mmd, System.Enum.ToObject(s_physicsEngineField.FieldType, 0));
+        }
+#endif
     }
 }
