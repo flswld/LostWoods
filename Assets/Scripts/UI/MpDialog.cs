@@ -10,6 +10,7 @@
 using System;
 using Google.Protobuf;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Proto;
 using LostWoods.Net.Client;
@@ -39,6 +40,25 @@ namespace LostWoods.UI
             _client = null;
         }
 
+        public bool IsVisible => _root != null && _root.activeSelf;
+
+        private void Update()
+        {
+            if (!IsVisible) return;
+            // Esc 关闭对话框 — 不论是否有 InputField 焦点都生效
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                Hide();
+                return;
+            }
+            // 输入框有焦点时回车 = 点确定
+            if (_uidInput == null) return;
+            var es = EventSystem.current;
+            if (es == null || es.currentSelectedGameObject != _uidInput.gameObject) return;
+            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+                OnOk();
+        }
+
         public void Show()
         {
             if (_uidInput != null) _uidInput.text = string.Empty;
@@ -50,21 +70,16 @@ namespace LostWoods.UI
         public void Hide()
         {
             if (_root != null) _root.SetActive(false);
+            // 清 selection,防止 dialog 关闭后 WASD 触发 StandaloneInputModule 的 UI 导航
+            var es = EventSystem.current;
+            if (es != null) es.SetSelectedGameObject(null);
         }
 
         private void OnOk()
         {
             var raw = _uidInput != null ? _uidInput.text.Trim() : string.Empty;
-            if (!uint.TryParse(raw, out uint targetUid) || targetUid == 0)
-            {
-                if (_hintText != null) _hintText.text = "请输入合法的 UID";
-                return;
-            }
-            if (_client == null || _client.State != Hk4eClientState.EnteredScene)
-            {
-                if (_hintText != null) _hintText.text = "当前未在场景中";
-                return;
-            }
+            if (!uint.TryParse(raw, out uint targetUid) || targetUid == 0)                { Fail("请输入合法的 UID"); return; }
+            if (_client == null || _client.State != Hk4eClientState.EnteredScene)         { Fail("当前未在场景中"); return; }
             try
             {
                 _client.Send(new PlayerApplyEnterMpReq { TargetUid = targetUid });
@@ -73,10 +88,18 @@ namespace LostWoods.UI
             catch (Exception e)
             {
                 Debug.LogException(e);
-                if (_hintText != null) _hintText.text = "发送失败，查看日志";
+                Fail("发送失败，查看日志");
                 return;
             }
             Hide();
+        }
+
+        // 验证/发送失败时:显示错误提示并把焦点拽回输入框,防止 InputField 失焦后 selection
+        // 残留在按钮上,WASD 切选中 + Space 触发 onClick 的串台行为。
+        private void Fail(string hint)
+        {
+            if (_hintText != null) _hintText.text = hint;
+            if (_uidInput != null) _uidInput.ActivateInputField();
         }
 
         private void OnClientMessage(ushort cmdId, IMessage message)

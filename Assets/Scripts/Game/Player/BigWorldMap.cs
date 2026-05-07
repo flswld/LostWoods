@@ -47,7 +47,7 @@ namespace LostWoods.Game
         void Update()
         {
             if (_localPlayer != null) mapTag.transform.position = GetPlayerPosition();
-            if (Input.GetKeyDown(KeyCode.M))
+            if (!InputGuard.IsTextInputActive && Input.GetKeyDown(KeyCode.M))
             {
                 SwitchMap();
             }

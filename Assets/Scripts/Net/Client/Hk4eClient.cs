@@ -128,6 +128,17 @@ namespace LostWoods.Net.Client
             Disconnect();
         }
 
+        /// <summary>提前标记登出 — Shutdown 之前的过渡态用。
+        /// 跟 Shutdown 的区别:不断 KCP,所以登出包(PlayerForceExitReq)还能正常发出去;
+        /// 同时 _logoutInitiated=true 让服务端响应 force exit 时主动断 KCP 触发的
+        /// OnKcpDisconnected 走"主动登出"分支(直接 Disconnected),不走"意外掉线"分支
+        /// (ScheduleReconnect)。</summary>
+        public void MarkLogoutInitiated()
+        {
+            _logoutInitiated = true;
+            _reconnectActive = false;
+        }
+
         /// <summary>OnBornDataRequired 触发后,UI 用这个方法提交昵称。</summary>
         public void SubmitBornData(string nickName, uint avatarId = 10000007)
         {

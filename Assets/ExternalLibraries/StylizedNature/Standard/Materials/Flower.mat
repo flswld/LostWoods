@@ -2,20 +2,25 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &2100000
 Material:
-  serializedVersion: 6
+  serializedVersion: 8
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Flower
   m_Shader: {fileID: 4800000, guid: 694c58b6f02901f4290b9c022ba932b9, type: 3}
-  m_ShaderKeywords: ENUM_25859456_DESABLE
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - ENUM_25859456_DESABLE
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
+  m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -83,6 +88,7 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    m_Ints: []
     m_Floats:
     - Boolean_1203FFE7: 1
     - Vector1_1904F0DA: 0.48
@@ -118,7 +124,7 @@ Material:
     - _TransShadow: 1
     - _Translucency: 18.5
     - _Translucent: 1
-    - _Translucent1: 1
+    - _Translucent1: 0.3
     - _UVSec: 0
     - _ZWrite: 1
     - __dirty: 0
@@ -131,3 +137,4 @@ Material:
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _FlowerColor: {r: 1, g: 0, b: 0.6135116, a: 0}
     - _PlantColor: {r: 0.50980395, g: 0.7647059, b: 0.3647059, a: 0}
+  m_BuildTextureStacks: []

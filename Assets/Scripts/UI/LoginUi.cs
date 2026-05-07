@@ -8,6 +8,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -44,6 +45,31 @@ namespace LostWoods.UI
         private Hk4eClient _client;
         private string    _comboTokenCache; // AccountLoginHttp 拿到后缓存 → 连 gate 时传过去 → 登录成功后写入 GlobalValue。
     
+        private void Update()
+        {
+            // Tab 在账号框焦点时跳到密码框 / Enter 在两个框任意一个有焦点时直接登录
+            // (前提是登录按钮当前可交互 — 避免登录中重复触发)
+            var es = EventSystem.current;
+            if (es == null) return;
+            var sel = es.currentSelectedGameObject;
+            bool inAccount  = accountInput  != null && sel == accountInput.gameObject;
+            bool inPassword = passwordInput != null && sel == passwordInput.gameObject;
+
+            if (Input.GetKeyDown(KeyCode.Tab) && inAccount && passwordInput != null)
+            {
+                es.SetSelectedGameObject(passwordInput.gameObject);
+                passwordInput.ActivateInputField();
+                return;
+            }
+
+            if ((Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+                && (inAccount || inPassword)
+                && loginButton != null && loginButton.interactable)
+            {
+                LoginButtonClick();
+            }
+        }
+
         public void LoginButtonClick()
         {
             if (accountInput == null || passwordInput == null)

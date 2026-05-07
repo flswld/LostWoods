@@ -96,11 +96,26 @@ namespace LostWoods.Game
         {
             switch (message)
             {
-                case SceneEntityAppearNotify appear:       HandleAppear(appear); break;
-                case SceneEntityDisappearNotify disappear: HandleDisappear(disappear); break;
-                case SceneTeamUpdateNotify team:           HandleTeamUpdate(team); break;
-                case CombatInvocationsNotify combat:       HandleCombatInvocations(combat); break;
+                case SceneEntityAppearNotify appear:                  HandleAppear(appear); break;
+                case SceneEntityDisappearNotify disappear:            HandleDisappear(disappear); break;
+                case SceneTeamUpdateNotify team:                      HandleTeamUpdate(team); break;
+                case CombatInvocationsNotify combat:                  HandleCombatInvocations(combat); break;
+                case EvtEntityRenderersChangedNotify renderersNotify: HandleRenderersChanged(renderersNotify); break;
             }
+        }
+
+        // 远端玩家隐身/显身的同步信号。显式状态(非 toggle):RendererChangedInfo.ChangedRenderers
+        // map 为空 = 显身;非空 = 隐身。即使丢包/补发也能保证两端一致,不会因 toggle 错位而反过来。
+        // 发送方用 ForwardToAllExceptCur,服务端不再 echo 给自己,但保留 _activeAvatarEntityId
+        // 检查作为最后保险。
+        private void HandleRenderersChanged(EvtEntityRenderersChangedNotify notify)
+        {
+            if (notify.EntityId == 0 || notify.EntityId == _activeAvatarEntityId) return;
+            if (!_entities.TryGetValue(notify.EntityId, out var view)) return;
+            bool wantHidden = notify.RendererChangedInfo != null
+                              && notify.RendererChangedInfo.ChangedRenderers.Count > 0;
+            view.SetVisible(!wantHidden);
+            Debug.Log($"[EntityManager] entity={notify.EntityId} renderers changed, hidden={wantHidden}");
         }
 
         // 远端角色的运动数据以 CombatInvokeEntry{ ENTITY_MOVE, combat_data=EntityMoveInfo } 的形式
@@ -215,6 +230,14 @@ namespace LostWoods.Game
             {
                 // 远端角色:如果 prefab 自带本地控制脚本,先禁用掉。
                 DisableLocalControls(go);
+                // 应用服务端 cache 的隐身状态 — 让新加入的玩家进场时直接看到对方
+                // 当前的渲染状态(EntityRendererChangedInfo.ChangedRenderers 非空 = 隐身)。
+                // 这个字段的填充依赖于发送方的 IsServerCache=true 和服务端的 cache 逻辑。
+                var rendererInfo = info.EntityAuthorityInfo?.RendererChangedInfo;
+                if (rendererInfo != null && rendererInfo.ChangedRenderers.Count > 0)
+                {
+                    view.SetVisible(false);
+                }
             }
             Debug.Log($"[EntityManager] spawned entity={info.EntityId} avatar_id={avatarId} local={shouldBeLocal}");
         }

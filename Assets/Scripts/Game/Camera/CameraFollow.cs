@@ -132,6 +132,9 @@ namespace LostWoods.Game
         }
         void RotateView()
         {
+            // 按住左 Alt 时(CursorLocker 进入"自由光标"模式)暂停视角旋转,让玩家能点 UI 按钮
+            if (CursorLocker.IsViewLocked) return;
+
             // 视角旋转
             float cameMoveX = 0.0f;
             float cameMoveY = 0.0f;

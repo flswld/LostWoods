@@ -1,4 +1,7 @@
+using System;
 using UnityEngine;
+using LostWoods.Net.Client;
+using Proto;
 
 namespace LostWoods.Game
 {
@@ -18,8 +21,13 @@ namespace LostWoods.Game
                 _entityManager.OnLocalAvatarSpawned    += OnLocalSpawned;
                 _entityManager.OnLocalAvatarDespawning += OnLocalDespawning;
             }
+            var runner = Hk4eClientRunner.Instance;
+            if (runner != null && runner.Client != null)
+            {
+                runner.Client.OnReEnterScene += OnReEnterScene;
+            }
         }
-    
+
         void OnDestroy()
         {
             if (_entityManager != null)
@@ -27,7 +35,28 @@ namespace LostWoods.Game
                 _entityManager.OnLocalAvatarSpawned    -= OnLocalSpawned;
                 _entityManager.OnLocalAvatarDespawning -= OnLocalDespawning;
             }
+            // Existing 而不是 Instance — Instance 的懒创建会在场景卸载途中 spawn
+            // 新的 [Hk4eClientRunner] GameObject,触发 Unity 报"Some objects were
+            // not cleaned up when closing the scene"。
+            var runner = Hk4eClientRunner.Existing;
+            if (runner != null && runner.Client != null)
+            {
+                runner.Client.OnReEnterScene -= OnReEnterScene;
+            }
             if (localPlayerHidden != null) Destroy(localPlayerHidden);
+        }
+
+        // 跨场景 re-enter(MP 加入他人世界 / 传送 / 副本)时强制取消隐身:
+        //   - localPlayerHidden 的 transform 还停在旧世界坐标,新角色 spawn 后会被
+        //     OnLocalSpawned 的 isHidden 分支拽到旧坐标 → 角色像没动还是隐身模型;
+        //   - 进新世界默认显身更符合直觉,玩家想隐身可以再按 H。
+        // 单纯的 avatar swap(切换队伍激活角色)走 OnLocalDespawning,不走这里,所以
+        // 不影响那条路径上的隐身保持。
+        private void OnReEnterScene(PlayerEnterSceneNotify notify)
+        {
+            if (!isHidden) return;
+            isHidden = false;
+            if (localPlayerHidden != null) localPlayerHidden.SetActive(false);
         }
     
         private void OnLocalSpawned(GameObject player)
@@ -48,7 +77,7 @@ namespace LostWoods.Game
                 // 把之前隐身替身的位姿延续到新角色上。
                 localPlayer.transform.position = localPlayerHidden.transform.position;
                 localPlayer.transform.rotation = localPlayerHidden.transform.rotation;
-                localPlayer.SetActive(false);
+                SetRealAvatarVisible(false);
                 localPlayerHidden.SetActive(true);
             }
             else
@@ -71,7 +100,7 @@ namespace LostWoods.Game
     
         void Update()
         {
-            if (Input.GetKeyDown(KeyCode.H)) HideInput();
+            if (!InputGuard.IsTextInputActive && Input.GetKeyDown(KeyCode.H)) HideInput();
             if (localPlayer == null || localPlayerHidden == null) return;
             if (isHidden)
             {
@@ -90,16 +119,65 @@ namespace LostWoods.Game
             if (localPlayer == null || localPlayerHidden == null) return;
             if (!isHidden)
             {
-                localPlayer.SetActive(false);
+                // 真实角色保持 active(MMD 物理 LateUpdate 继续跑),只关渲染 + 输入 + CC。
+                // 这样 cloth particle 在隐身期间一直跟着 transform 同步,显身瞬间不会被
+                // 物理引擎从 A 点"扯"到 B 点。
+                SetRealAvatarVisible(false);
                 localPlayerHidden.SetActive(true);
                 isHidden = true;
             }
             else
             {
-                localPlayer.SetActive(true);
+                SetRealAvatarVisible(true);
                 localPlayerHidden.SetActive(false);
                 isHidden = false;
             }
+            // 同时通知服务端转发给同场景其他玩家,让他们也 toggle 我的渲染状态
+            NotifyRenderersChanged();
+        }
+
+        // 发 EvtEntityRenderersChangedNotify 让其他玩家同步隐身/显身状态。
+        //   - ForwardToAllExceptCur: 服务端只转给同场景其他玩家,不 echo 给自己
+        //   - IsServerCache=true:    服务端缓存,新加入玩家也能看到当前状态
+        //   - RendererChangedInfo.ChangedRenderers: 用 map 是否非空表达"显式状态"
+        //     (空=显身,非空=隐身),不是 toggle — 即使丢包/重发也不会让两端状态翻转
+        private void NotifyRenderersChanged()
+        {
+            if (_entityManager == null || _entityManager.ActiveAvatarEntityId == 0) return;
+            var runner = Hk4eClientRunner.Instance;
+            if (runner == null || runner.Client == null) return;
+
+            var info = new EntityRendererChangedInfo();
+            if (isHidden) info.ChangedRenderers.Add("avatar", 0);   // 任意 entry 即可,key 不被读
+
+            var notify = new EvtEntityRenderersChangedNotify
+            {
+                EntityId            = _entityManager.ActiveAvatarEntityId,
+                ForwardType         = ForwardType.ForwardToAllExceptCur,
+                IsServerCache       = true,
+                RendererChangedInfo = info,
+            };
+            try { runner.Client.Send(notify); }
+            catch (Exception e) { Debug.LogException(e); }
+        }
+
+        // 控制真实角色的"可见 + 可控"状态。不用 GameObject.SetActive,因为那会停掉
+        // MMD 物理的 LateUpdate,让 cloth particle 状态被冻结,显身时与已经移动到新位置
+        // 的 transform 不一致 → 衣服被瞬间拉过来。
+        private void SetRealAvatarVisible(bool visible)
+        {
+            if (localPlayer == null) return;
+            // 关所有 SkinnedMeshRenderer / MeshRenderer(MMD 模型一般有多个: 身体/衣服/头发等)
+            foreach (var smr in localPlayer.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                smr.enabled = visible;
+            foreach (var mr in localPlayer.GetComponentsInChildren<MeshRenderer>(true))
+                mr.enabled = visible;
+            // 关键盘/摇杆响应,避免隐身期间真实角色还在动
+            var mover = localPlayer.GetComponent<PlayerMover>();
+            if (mover != null) mover.enabled = visible;
+            // 关 CharacterController,避免和隐身替身的 CC 互相挤
+            var cc = localPlayer.GetComponent<CharacterController>();
+            if (cc != null) cc.enabled = visible;
         }
     }
 }

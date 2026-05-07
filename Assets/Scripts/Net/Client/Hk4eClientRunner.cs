@@ -39,6 +39,12 @@ namespace LostWoods.Net.Client
             }
         }
 
+        /// <summary>已存在则返回,不存在则返回 null(不会自动创建)。
+        /// OnDestroy / 应用退出阶段必须用这个 — 此时 Instance getter 的"懒创建"会
+        /// 在场景卸载途中 spawn 新 GameObject,触发 Unity 的"Some objects were not
+        /// cleaned up when closing the scene"错误。</summary>
+        public static Hk4eClientRunner Existing => s_instance;
+
         /// <summary>共享的客户端。<see cref="InitializeClient"/> 完成前为 null。</summary>
         public Hk4eClient Client => _client;
 

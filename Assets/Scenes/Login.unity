@@ -1239,8 +1239,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7726ef53821c5304796c05dbdde6334e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  regionListUrl: http://192.168.111.233:8080/query_region_list
-  loginSdkUrl: http://192.168.111.233:8080
+  regionListUrl: http://lostwoods.flswld.com:8080/query_region_list
+  loginSdkUrl: http://lostwoods.flswld.com:8080
   clientVersion: LostWoodsDev3.2.0
   keyId: 5
   bigWorldSceneIndex: 1
