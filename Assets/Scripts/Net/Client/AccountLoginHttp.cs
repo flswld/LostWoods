@@ -1,4 +1,4 @@
-// hk4e-go 的账号密码登录握手。
+// lost-woods-go 的账号密码登录握手。
 //
 // 对应 robot/login/http_login.go AccountLogin(),但执行了 robot 参考实现刻意跳过的密码 RSA 加密
 // (robot 利用服务端的 "@@" 兜底模式)。两步:
@@ -10,7 +10,7 @@
 //        answer  = ComboTokenRsp { retcode, message, data.{ combo_id, combo_token, open_id } }
 //
 // 第 2 步回来的 combo token(加上 uid 字符串 → AccountUid/openId)就是 gate 登录包要的内容 —
-// hk4e-go gate 会用 combo_token 跟 sdk 账户的 ComboToken 字段比对(见 hk4e-go/gate/net/session.go)。
+// lost-woods-go gate 会用 combo_token 跟 sdk 账户的 ComboToken 字段比对(见 lost-woods-go/gate/net/session.go)。
 // 第 1 步那个 token 永远不要发给 gate。
 //
 // 密码加密说明:
@@ -51,7 +51,7 @@ namespace LostWoods.Net.Client
 
         /// <summary>
         /// 一个 coroutine,跑 apiLogin(密码 RSA 加密)→ v2Login(换取 combo token)。
-        /// loginSdkUrl: 不带尾斜杠的基址,例如 "http://192.168.111.233:8080"。hk4e_global 路径
+        /// loginSdkUrl: 不带尾斜杠的基址,例如 "http://192.168.111.222:8080"。hk4e_global 路径
         ///   前缀和每个 endpoint 的后缀都在内部追加。
         /// </summary>
         public static IEnumerator Login(string loginSdkUrl, string account, string password, Action<AccountLoginResult> onDone)

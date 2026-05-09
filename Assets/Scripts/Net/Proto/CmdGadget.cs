@@ -264,11 +264,26 @@ namespace Proto {
 
   }
   #region Enums
+  /// <summary>
+  /// 交互类型
+  /// </summary>
   public enum InteractType {
     [pbr::OriginalName("INTERACT_NONE")] InteractNone = 0,
+    /// <summary>
+    /// 拾取道具
+    /// </summary>
     [pbr::OriginalName("INTERACT_PICK_ITEM")] InteractPickItem = 1,
+    /// <summary>
+    /// 采集
+    /// </summary>
     [pbr::OriginalName("INTERACT_GATHER")] InteractGather = 2,
+    /// <summary>
+    /// 开宝箱
+    /// </summary>
     [pbr::OriginalName("INTERACT_OPEN_CHEST")] InteractOpenChest = 3,
+    /// <summary>
+    /// 地城领奖台领奖
+    /// </summary>
     [pbr::OriginalName("INTERACT_OPEN_STATUE")] InteractOpenStatue = 4,
     [pbr::OriginalName("INTERACT_CONSUM")] InteractConsum = 5,
     [pbr::OriginalName("INTERACT_MP_PLAY_REWARD")] InteractMpPlayReward = 6,
@@ -284,8 +299,17 @@ namespace Proto {
     [pbr::OriginalName("INTERACT_DESHRET_OBELISK")] InteractDeshretObelisk = 16,
   }
 
+  /// <summary>
+  /// 交互操作类型
+  /// </summary>
   public enum InterOpType {
+    /// <summary>
+    /// 完成交互
+    /// </summary>
     [pbr::OriginalName("INTER_OP_FINISH")] InterOpFinish = 0,
+    /// <summary>
+    /// 开始交互
+    /// </summary>
     [pbr::OriginalName("INTER_OP_START")] InterOpStart = 1,
   }
 
@@ -317,6 +341,9 @@ namespace Proto {
   #endregion
 
   #region Messages
+  /// <summary>
+  /// 物件交互
+  /// </summary>
   public sealed partial class GadgetInteractReq : pb::IMessage<GadgetInteractReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -369,6 +396,9 @@ namespace Proto {
     /// <summary>Field number for the "gadget_id" field.</summary>
     public const int GadgetIdFieldNumber = 8;
     private uint gadgetId_;
+    /// <summary>
+    /// 物件配置ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GadgetId {
@@ -393,6 +423,9 @@ namespace Proto {
     /// <summary>Field number for the "op_type" field.</summary>
     public const int OpTypeFieldNumber = 5;
     private global::Proto.InterOpType opType_ = global::Proto.InterOpType.InterOpFinish;
+    /// <summary>
+    /// 交互操作类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.InterOpType OpType {
@@ -429,6 +462,9 @@ namespace Proto {
     /// <summary>Field number for the "gadget_entity_id" field.</summary>
     public const int GadgetEntityIdFieldNumber = 4;
     private uint gadgetEntityId_;
+    /// <summary>
+    /// 物件实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GadgetEntityId {
@@ -758,6 +794,9 @@ namespace Proto {
     /// <summary>Field number for the "gadget_entity_id" field.</summary>
     public const int GadgetEntityIdFieldNumber = 10;
     private uint gadgetEntityId_;
+    /// <summary>
+    /// 物件实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GadgetEntityId {
@@ -770,6 +809,9 @@ namespace Proto {
     /// <summary>Field number for the "interact_type" field.</summary>
     public const int InteractTypeFieldNumber = 2;
     private global::Proto.InteractType interactType_ = global::Proto.InteractType.InteractNone;
+    /// <summary>
+    /// 交互类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.InteractType InteractType {
@@ -782,6 +824,9 @@ namespace Proto {
     /// <summary>Field number for the "op_type" field.</summary>
     public const int OpTypeFieldNumber = 3;
     private global::Proto.InterOpType opType_ = global::Proto.InterOpType.InterOpFinish;
+    /// <summary>
+    /// 交互操作类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.InterOpType OpType {
@@ -806,6 +851,9 @@ namespace Proto {
     /// <summary>Field number for the "gadget_id" field.</summary>
     public const int GadgetIdFieldNumber = 15;
     private uint gadgetId_;
+    /// <summary>
+    /// 物件配置ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GadgetId {
@@ -1059,6 +1107,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 物件状态通知(S->C)
+  /// </summary>
   public sealed partial class GadgetStateNotify : pb::IMessage<GadgetStateNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1108,6 +1159,9 @@ namespace Proto {
     /// <summary>Field number for the "gadget_entity_id" field.</summary>
     public const int GadgetEntityIdFieldNumber = 5;
     private uint gadgetEntityId_;
+    /// <summary>
+    /// 物件实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GadgetEntityId {
@@ -1120,6 +1174,9 @@ namespace Proto {
     /// <summary>Field number for the "gadget_state" field.</summary>
     public const int GadgetStateFieldNumber = 3;
     private uint gadgetState_;
+    /// <summary>
+    /// 物件状态(取值范围: GadgetState)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GadgetState {
@@ -1132,6 +1189,9 @@ namespace Proto {
     /// <summary>Field number for the "is_enable_interact" field.</summary>
     public const int IsEnableInteractFieldNumber = 11;
     private bool isEnableInteract_;
+    /// <summary>
+    /// 是否可交互
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsEnableInteract {
@@ -1337,6 +1397,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 操作台选项通知(改变后通知)
+  /// </summary>
   public sealed partial class WorktopOptionNotify : pb::IMessage<WorktopOptionNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1385,6 +1448,9 @@ namespace Proto {
     /// <summary>Field number for the "gadget_entity_id" field.</summary>
     public const int GadgetEntityIdFieldNumber = 11;
     private uint gadgetEntityId_;
+    /// <summary>
+    /// 物件实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GadgetEntityId {
@@ -1399,6 +1465,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_optionList_codec
         = pb::FieldCodec.ForUInt32(66);
     private readonly pbc::RepeatedField<uint> optionList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 操作台选项列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> OptionList {
@@ -1569,6 +1638,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 选择操作台选项
+  /// </summary>
   public sealed partial class SelectWorktopOptionReq : pb::IMessage<SelectWorktopOptionReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1617,6 +1689,9 @@ namespace Proto {
     /// <summary>Field number for the "gadget_entity_id" field.</summary>
     public const int GadgetEntityIdFieldNumber = 12;
     private uint gadgetEntityId_;
+    /// <summary>
+    /// 物件实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GadgetEntityId {
@@ -1629,6 +1704,9 @@ namespace Proto {
     /// <summary>Field number for the "option_id" field.</summary>
     public const int OptionIdFieldNumber = 11;
     private uint optionId_;
+    /// <summary>
+    /// 选项ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint OptionId {
@@ -1860,6 +1938,9 @@ namespace Proto {
     /// <summary>Field number for the "gadget_entity_id" field.</summary>
     public const int GadgetEntityIdFieldNumber = 13;
     private uint gadgetEntityId_;
+    /// <summary>
+    /// 物件实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GadgetEntityId {
@@ -1872,6 +1953,9 @@ namespace Proto {
     /// <summary>Field number for the "option_id" field.</summary>
     public const int OptionIdFieldNumber = 7;
     private uint optionId_;
+    /// <summary>
+    /// 选项ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint OptionId {
@@ -2139,6 +2223,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_qualifyUidList_codec
         = pb::FieldCodec.ForUInt32(10);
     private readonly pbc::RepeatedField<uint> qualifyUidList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 交互资格的uid列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> QualifyUidList {

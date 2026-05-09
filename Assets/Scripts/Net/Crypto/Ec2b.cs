@@ -1,4 +1,4 @@
-// 移植自 hk4e-go/pkg/random/hk4e_ec2b.go。
+// 移植自 lost-woods-go/pkg/random/hk4e_ec2b.go。
 // 加载一份 ec2b key blob (5172 字节: "Ec2b"|u32 keyLen=16|16B key|u32 dataLen=2048|2048B data),
 // 通过 keyScramble + MT19937_64 推导出 4096 字节的 dispatch XorKey。
 using System;

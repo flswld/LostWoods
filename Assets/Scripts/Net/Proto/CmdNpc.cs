@@ -70,6 +70,9 @@ namespace Proto {
 
   }
   #region Messages
+  /// <summary>
+  /// 与NPC对话
+  /// </summary>
   public sealed partial class NpcTalkReq : pb::IMessage<NpcTalkReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -131,6 +134,9 @@ namespace Proto {
     /// <summary>Field number for the "npc_entity_id" field.</summary>
     public const int NpcEntityIdFieldNumber = 9;
     private uint npcEntityId_;
+    /// <summary>
+    /// NPC实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint NpcEntityId {
@@ -143,6 +149,9 @@ namespace Proto {
     /// <summary>Field number for the "talk_id" field.</summary>
     public const int TalkIdFieldNumber = 7;
     private uint talkId_;
+    /// <summary>
+    /// 对话ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TalkId {
@@ -399,6 +408,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_talk_id" field.</summary>
     public const int CurTalkIdFieldNumber = 9;
     private uint curTalkId_;
+    /// <summary>
+    /// 当前对话ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CurTalkId {
@@ -411,6 +423,9 @@ namespace Proto {
     /// <summary>Field number for the "npc_entity_id" field.</summary>
     public const int NpcEntityIdFieldNumber = 6;
     private uint npcEntityId_;
+    /// <summary>
+    /// NPC实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint NpcEntityId {
@@ -664,6 +679,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 获取场景中所有NPC的位置信息
+  /// </summary>
   public sealed partial class GetSceneNpcPositionReq : pb::IMessage<GetSceneNpcPositionReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -714,6 +732,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_npcIdList_codec
         = pb::FieldCodec.ForUInt32(50);
     private readonly pbc::RepeatedField<uint> npcIdList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 请求的NpcId
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> NpcIdList {
@@ -723,6 +744,9 @@ namespace Proto {
     /// <summary>Field number for the "scene_id" field.</summary>
     public const int SceneIdFieldNumber = 8;
     private uint sceneId_;
+    /// <summary>
+    /// 场景ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SceneId {
@@ -960,6 +984,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.NpcPositionInfo> _repeated_npcInfoList_codec
         = pb::FieldCodec.ForMessage(114, global::Proto.NpcPositionInfo.Parser);
     private readonly pbc::RepeatedField<global::Proto.NpcPositionInfo> npcInfoList_ = new pbc::RepeatedField<global::Proto.NpcPositionInfo>();
+    /// <summary>
+    /// 位置信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.NpcPositionInfo> NpcInfoList {
@@ -969,6 +996,9 @@ namespace Proto {
     /// <summary>Field number for the "scene_id" field.</summary>
     public const int SceneIdFieldNumber = 4;
     private uint sceneId_;
+    /// <summary>
+    /// 场景ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SceneId {

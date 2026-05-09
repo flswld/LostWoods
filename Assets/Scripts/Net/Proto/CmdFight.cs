@@ -509,15 +509,45 @@ namespace Proto {
 
   }
   #region Enums
+  /// <summary>
+  /// 消息的转发类别
+  /// </summary>
   public enum ForwardType {
+    /// <summary>
+    /// 只是本地
+    /// </summary>
     [pbr::OriginalName("FORWARD_LOCAL")] ForwardLocal = 0,
+    /// <summary>
+    /// 发给所有的客户端
+    /// </summary>
     [pbr::OriginalName("FORWARD_TO_ALL")] ForwardToAll = 1,
+    /// <summary>
+    /// 发给除了自己的客户端
+    /// </summary>
     [pbr::OriginalName("FORWARD_TO_ALL_EXCEPT_CUR")] ForwardToAllExceptCur = 2,
+    /// <summary>
+    /// 发给主机
+    /// </summary>
     [pbr::OriginalName("FORWARD_TO_HOST")] ForwardToHost = 3,
+    /// <summary>
+    /// 发给所有的客机（除了主机）
+    /// </summary>
     [pbr::OriginalName("FORWARD_TO_ALL_GUEST")] ForwardToAllGuest = 4,
+    /// <summary>
+    /// 发给某个指定的peer，读取固定字段forward_peer
+    /// </summary>
     [pbr::OriginalName("FORWARD_TO_PEER")] ForwardToPeer = 5,
+    /// <summary>
+    /// 转发给指定的某些PeerId，读取固定字段forward_peer_list
+    /// </summary>
     [pbr::OriginalName("FORWARD_TO_PEERS")] ForwardToPeers = 6,
+    /// <summary>
+    /// 只发送给服务器的，不用转发给其他机器
+    /// </summary>
     [pbr::OriginalName("FORWARD_ONLY_SERVER")] ForwardOnlyServer = 7,
+    /// <summary>
+    /// 转发给除了当前剩下的所有有给定entityid单位的客户端
+    /// </summary>
     [pbr::OriginalName("FORWARD_TO_ALL_EXIST_EXCEPT_CUR")] ForwardToAllExistExceptCur = 8,
   }
 
@@ -553,6 +583,9 @@ namespace Proto {
   #endregion
 
   #region Messages
+  /// <summary>
+  /// Hitcollision
+  /// </summary>
   public sealed partial class HitCollision : pb::IMessage<HitCollision>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -945,6 +978,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// AttackHitEffectResult
+  /// </summary>
   public sealed partial class AttackHitEffectResult : pb::IMessage<AttackHitEffectResult>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1021,6 +1057,9 @@ namespace Proto {
     /// <summary>Field number for the "air_strength" field.</summary>
     public const int AirStrengthFieldNumber = 15;
     private float airStrength_;
+    /// <summary>
+    /// 被击飞的程度
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float AirStrength {
@@ -1033,6 +1072,9 @@ namespace Proto {
     /// <summary>Field number for the "hit_eff_level" field.</summary>
     public const int HitEffLevelFieldNumber = 2;
     private uint hitEffLevel_;
+    /// <summary>
+    /// ConfigCombat.h data::HitLevel
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint HitEffLevel {
@@ -1057,6 +1099,9 @@ namespace Proto {
     /// <summary>Field number for the "retreat_strength" field.</summary>
     public const int RetreatStrengthFieldNumber = 7;
     private float retreatStrength_;
+    /// <summary>
+    /// 被击退的程度
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float RetreatStrength {
@@ -1319,6 +1364,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 用来确定ability的，ability modifier和action的local id索引
+  /// </summary>
   public sealed partial class AbilityIdentifier : pb::IMessage<AbilityIdentifier>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1693,6 +1741,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// AttackResult，伤害的打包消息 之后Config中的东西会通过animeventid和技能的index来替换掉，减少流量消耗
+  /// </summary>
   public sealed partial class AttackResult : pb::IMessage<AttackResult>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1769,6 +1820,9 @@ namespace Proto {
     /// <summary>Field number for the "is_resist_text" field.</summary>
     public const int IsResistTextFieldNumber = 1858;
     private bool isResistText_;
+    /// <summary>
+    /// 客户端纯表现用，是否被抵抗
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsResistText {
@@ -1889,6 +1943,9 @@ namespace Proto {
     /// <summary>Field number for the "element_amplify_rate" field.</summary>
     public const int ElementAmplifyRateFieldNumber = 900;
     private float elementAmplifyRate_;
+    /// <summary>
+    /// 某些元素反应会放大本次的最终伤害
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float ElementAmplifyRate {
@@ -1913,6 +1970,9 @@ namespace Proto {
     /// <summary>Field number for the "critical_rand" field.</summary>
     public const int CriticalRandFieldNumber = 1664;
     private uint criticalRand_;
+    /// <summary>
+    /// 暴伤随机数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CriticalRand {
@@ -1961,6 +2021,9 @@ namespace Proto {
     /// <summary>Field number for the "damage_shield" field.</summary>
     public const int DamageShieldFieldNumber = 1202;
     private float damageShield_;
+    /// <summary>
+    /// 用来计算元素盾伤害，因为Damage很有可能被重置，导致元素盾不正确
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float DamageShield {
@@ -2033,6 +2096,9 @@ namespace Proto {
     /// <summary>Field number for the "use_gadget_damage_action" field.</summary>
     public const int UseGadgetDamageActionFieldNumber = 1418;
     private bool useGadgetDamageAction_;
+    /// <summary>
+    /// 直接使用gadget trigger action damagebyattackvalue
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool UseGadgetDamageAction {
@@ -2081,6 +2147,9 @@ namespace Proto {
     /// <summary>Field number for the "mute_element_hurt" field.</summary>
     public const int MuteElementHurtFieldNumber = 1530;
     private bool muteElementHurt_;
+    /// <summary>
+    /// 是否元素免伤
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool MuteElementHurt {
@@ -2117,6 +2186,9 @@ namespace Proto {
     /// <summary>Field number for the "gadget_damage_action_idx" field.</summary>
     public const int GadgetDamageActionIdxFieldNumber = 1110;
     private uint gadgetDamageActionIdx_;
+    /// <summary>
+    /// 使用的action索引
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GadgetDamageActionIdx {
@@ -2991,6 +3063,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 单位被击中的消息数据
+  /// </summary>
   public sealed partial class EvtBeingHitInfo : pb::IMessage<EvtBeingHitInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3498,6 +3573,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 单位被击中的消息，服务器负责转发到所有客户端(Server -> All Client, forward_type == FORWARD_TO_ALL)
+  /// </summary>
   public sealed partial class EvtBeingHitNotify : pb::IMessage<EvtBeingHitNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3811,6 +3889,9 @@ namespace Proto {
     /// <summary>Field number for the "is_server_cache" field.</summary>
     public const int IsServerCacheFieldNumber = 5;
     private bool isServerCache_;
+    /// <summary>
+    /// 服务器帮忙缓存动画参数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsServerCache {
@@ -3823,6 +3904,9 @@ namespace Proto {
     /// <summary>Field number for the "value" field.</summary>
     public const int ValueFieldNumber = 7;
     private global::Proto.AnimatorParameterValueInfo value_;
+    /// <summary>
+    /// 动画值信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.AnimatorParameterValueInfo Value {
@@ -3835,6 +3919,9 @@ namespace Proto {
     /// <summary>Field number for the "name_id" field.</summary>
     public const int NameIdFieldNumber = 15;
     private int nameId_;
+    /// <summary>
+    /// 动画名称ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int NameId {
@@ -4058,6 +4145,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 动画的同步消息，服务器负责转发到除了当前客户端的其他客户端(Server -> All Client Except Cur, forward_type == FORWARD_TO_ALL_EXCEPT_CUR)
+  /// </summary>
   public sealed partial class EvtAnimatorParameterNotify : pb::IMessage<EvtAnimatorParameterNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4608,6 +4698,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 主机通知
+  /// </summary>
   public sealed partial class HostPlayerNotify : pb::IMessage<HostPlayerNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4656,6 +4749,9 @@ namespace Proto {
     /// <summary>Field number for the "host_peer_id" field.</summary>
     public const int HostPeerIdFieldNumber = 13;
     private uint hostPeerId_;
+    /// <summary>
+    /// 主机PeerID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint HostPeerId {
@@ -4668,6 +4764,9 @@ namespace Proto {
     /// <summary>Field number for the "host_uid" field.</summary>
     public const int HostUidFieldNumber = 10;
     private uint hostUid_;
+    /// <summary>
+    /// 主机UID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint HostUid {
@@ -4849,6 +4948,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 单位发起主动技能消息，服务器负责转发到所有客户端(Server -> All Client Except cur, forward_type == FORWARD_TO_ALL_EXCEPT_CUR)
+  /// </summary>
   public sealed partial class EvtDoSkillSuccNotify : pb::IMessage<EvtDoSkillSuccNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4923,6 +5025,9 @@ namespace Proto {
     /// <summary>Field number for the "forward" field.</summary>
     public const int ForwardFieldNumber = 15;
     private global::Proto.Vector forward_;
+    /// <summary>
+    /// 攻击瞬间强制设置面向
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector Forward {
@@ -5174,6 +5279,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// authority创建动态gaget的请求，服务器负责转发到其他客户端
+  /// </summary>
   public sealed partial class EvtCreateGadgetNotify : pb::IMessage<EvtCreateGadgetNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -6045,6 +6153,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// authority销毁动态gaget的请求
+  /// </summary>
   public sealed partial class EvtDestroyGadgetNotify : pb::IMessage<EvtDestroyGadgetNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -6287,6 +6398,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 强制转向指定单位
+  /// </summary>
   public sealed partial class EvtFaceToEntityNotify : pb::IMessage<EvtFaceToEntityNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -6566,6 +6680,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 强制转向指定方向
+  /// </summary>
   public sealed partial class EvtFaceToDirInfo : pb::IMessage<EvtFaceToDirInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -6801,6 +6918,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 强制转向指定方向
+  /// </summary>
   public sealed partial class EvtFaceToDirNotify : pb::IMessage<EvtFaceToDirNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -7052,6 +7172,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// authority扣体力的请求
+  /// </summary>
   public sealed partial class EvtCostStaminaNotify : pb::IMessage<EvtCostStaminaNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -7557,6 +7680,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 同步切换目标
+  /// </summary>
   public sealed partial class EvtSetAttackTargetNotify : pb::IMessage<EvtSetAttackTargetNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10452,6 +10578,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 动画的同步消息，服务器负责转发到除了当前客户端的其他客户端(Server -> All Client Except Cur, forward_type == FORWARD_TO_ALL_EXCEPT_CUR)
+  /// </summary>
   public sealed partial class EvtAnimatorStateChangedNotify : pb::IMessage<EvtAnimatorStateChangedNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10757,6 +10886,9 @@ namespace Proto {
     /// <summary>Field number for the "state_name_hash" field.</summary>
     public const int StateNameHashFieldNumber = 11;
     private int stateNameHash_;
+    /// <summary>
+    /// 为了校验本次rushmove
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int StateNameHash {
@@ -10769,6 +10901,9 @@ namespace Proto {
     /// <summary>Field number for the "rush_to_pos" field.</summary>
     public const int RushToPosFieldNumber = 9;
     private global::Proto.Vector rushToPos_;
+    /// <summary>
+    /// rush to point
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector RushToPos {
@@ -10781,6 +10916,9 @@ namespace Proto {
     /// <summary>Field number for the "rush_attack_target_pos" field.</summary>
     public const int RushAttackTargetPosFieldNumber = 8;
     private global::Proto.Vector rushAttackTargetPos_;
+    /// <summary>
+    /// rush attack target pos
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector RushAttackTargetPos {
@@ -10829,6 +10967,9 @@ namespace Proto {
     /// <summary>Field number for the "pos" field.</summary>
     public const int PosFieldNumber = 2;
     private global::Proto.Vector pos_;
+    /// <summary>
+    /// entity rush move start pos
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector Pos {
@@ -10841,6 +10982,9 @@ namespace Proto {
     /// <summary>Field number for the "face_angle_compact" field.</summary>
     public const int FaceAngleCompactFieldNumber = 10;
     private int faceAngleCompact_;
+    /// <summary>
+    /// entity rush move start face angle
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int FaceAngleCompact {
@@ -12496,6 +12640,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// rushMove 同步消息
+  /// </summary>
   public sealed partial class EvtRushMoveNotify : pb::IMessage<EvtRushMoveNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -12747,6 +12894,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 子弹独有的命中的消息
+  /// </summary>
   public sealed partial class EvtBulletHitNotify : pb::IMessage<EvtBulletHitNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -13266,6 +13416,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 子弹独有的隐藏的消息
+  /// </summary>
   public sealed partial class EvtBulletDeactiveNotify : pb::IMessage<EvtBulletDeactiveNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -13554,6 +13707,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// entity开始dieend的消息，用来remote那边的startend和authority同步，否则会出现比如安伯的娃娃authority那边dieend，但是remote timer计时没到，就没有dieend，但是又做了技能的action了，看起来不同步
+  /// </summary>
   public sealed partial class EvtEntityStartDieEndNotify : pb::IMessage<EvtEntityStartDieEndNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -13870,6 +14026,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 子弹移动同步消息
+  /// </summary>
   public sealed partial class EvtBulletMoveNotify : pb::IMessage<EvtBulletMoveNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -13931,6 +14090,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_pos" field.</summary>
     public const int CurPosFieldNumber = 1;
     private global::Proto.Vector curPos_;
+    /// <summary>
+    /// 当前位置
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector CurPos {
@@ -14158,6 +14320,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 进入瞄准模式
+  /// </summary>
   public sealed partial class EvtAvatarEnterFocusNotify : pb::IMessage<EvtAvatarEnterFocusNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -14816,6 +14981,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 退出瞄准模式
+  /// </summary>
   public sealed partial class EvtAvatarExitFocusNotify : pb::IMessage<EvtAvatarExitFocusNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -15104,6 +15272,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 瞄准模式中定期更新瞄准信息，比如瞄准的单位，摇杆相关参数等
+  /// </summary>
   public sealed partial class EvtAvatarUpdateFocusNotify : pb::IMessage<EvtAvatarUpdateFocusNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -15664,6 +15835,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 实体的Authority切换通知(S->C)
+  /// </summary>
   public sealed partial class EntityAuthorityChangeNotify : pb::IMessage<EntityAuthorityChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -15857,6 +16031,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 服务器AvatarBuff添加通知
+  /// </summary>
   public sealed partial class AvatarBuffAddNotify : pb::IMessage<AvatarBuffAddNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -15905,6 +16082,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 10;
     private ulong avatarGuid_;
+    /// <summary>
+    /// Avatar Guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -15917,6 +16097,9 @@ namespace Proto {
     /// <summary>Field number for the "buff_id" field.</summary>
     public const int BuffIdFieldNumber = 6;
     private uint buffId_;
+    /// <summary>
+    /// Buff ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint BuffId {
@@ -16099,6 +16282,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 服务器AvatarBuff删除通知
+  /// </summary>
   public sealed partial class AvatarBuffDelNotify : pb::IMessage<AvatarBuffDelNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -16147,6 +16333,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 10;
     private ulong avatarGuid_;
+    /// <summary>
+    /// Avatar Guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -16159,6 +16348,9 @@ namespace Proto {
     /// <summary>Field number for the "buff_id" field.</summary>
     public const int BuffIdFieldNumber = 12;
     private uint buffId_;
+    /// <summary>
+    /// Buff ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint BuffId {
@@ -16341,6 +16533,10 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色进入或退出战斗状态上报服务器(C->S)
+  /// 怪物被杀死或角色离开场景时不用上报
+  /// </summary>
   public sealed partial class MonsterAlertChangeNotify : pb::IMessage<MonsterAlertChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -16390,6 +16586,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_entity_id" field.</summary>
     public const int AvatarEntityIdFieldNumber = 15;
     private uint avatarEntityId_;
+    /// <summary>
+    /// 角色entity_id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AvatarEntityId {
@@ -16404,6 +16603,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_monsterEntityList_codec
         = pb::FieldCodec.ForUInt32(42);
     private readonly pbc::RepeatedField<uint> monsterEntityList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 多个怪物同时入战
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> MonsterEntityList {
@@ -16413,6 +16615,9 @@ namespace Proto {
     /// <summary>Field number for the "is_alert" field.</summary>
     public const int IsAlertFieldNumber = 13;
     private uint isAlert_;
+    /// <summary>
+    /// 是否变为alert
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint IsAlert {
@@ -16611,6 +16816,10 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 服务器脚本设置客户端怪物入战或脱战（S->C）
+  /// 客户端的怪物因为这个协议而改变状态的话也需要上报服务器
+  /// </summary>
   public sealed partial class MonsterForceAlertNotify : pb::IMessage<MonsterForceAlertNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -16658,6 +16867,9 @@ namespace Proto {
     /// <summary>Field number for the "monster_entity_id" field.</summary>
     public const int MonsterEntityIdFieldNumber = 13;
     private uint monsterEntityId_;
+    /// <summary>
+    /// 怪物的entity_id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MonsterEntityId {
@@ -16815,6 +17027,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色进入元素视野上报服务器(C->S)
+  /// </summary>
   public sealed partial class AvatarEnterElementViewNotify : pb::IMessage<AvatarEnterElementViewNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -16863,6 +17078,9 @@ namespace Proto {
     /// <summary>Field number for the "is_triggerd" field.</summary>
     public const int IsTriggerdFieldNumber = 3;
     private bool isTriggerd_;
+    /// <summary>
+    /// true:开启元素视野 false:关闭元素视野
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsTriggerd {
@@ -16875,6 +17093,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_entity_id" field.</summary>
     public const int AvatarEntityIdFieldNumber = 12;
     private uint avatarEntityId_;
+    /// <summary>
+    /// 角色entity_id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AvatarEntityId {
@@ -17057,6 +17278,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 创建Gadget到equippart上(S->C)
+  /// </summary>
   public sealed partial class TriggerCreateGadgetToEquipPartNotify : pb::IMessage<TriggerCreateGadgetToEquipPartNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -17107,6 +17331,9 @@ namespace Proto {
     /// <summary>Field number for the "gadget_id" field.</summary>
     public const int GadgetIdFieldNumber = 1;
     private uint gadgetId_;
+    /// <summary>
+    /// equip的gadget_id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GadgetId {
@@ -17119,6 +17346,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 13;
     private uint entityId_;
+    /// <summary>
+    /// owner的entity_id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -17131,6 +17361,9 @@ namespace Proto {
     /// <summary>Field number for the "equip_part" field.</summary>
     public const int EquipPartFieldNumber = 14;
     private string equipPart_ = "";
+    /// <summary>
+    /// owner的equip_part
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string EquipPart {
@@ -17143,6 +17376,9 @@ namespace Proto {
     /// <summary>Field number for the "gadget_entity_id" field.</summary>
     public const int GadgetEntityIdFieldNumber = 10;
     private uint gadgetEntityId_;
+    /// <summary>
+    /// gadget的entity_id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GadgetEntityId {
@@ -17372,6 +17608,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// Entity的哪些部件(Transform)被隐藏，服务器负责转发到除了当前客户端的其他客户端(Server -> All Client Except Cur, forward_type == FORWARD_TO_ALL_EXCEPT_CUR)
+  /// </summary>
   public sealed partial class EvtEntityRenderersChangedNotify : pb::IMessage<EvtEntityRenderersChangedNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -17434,6 +17673,9 @@ namespace Proto {
     /// <summary>Field number for the "is_server_cache" field.</summary>
     public const int IsServerCacheFieldNumber = 3;
     private bool isServerCache_;
+    /// <summary>
+    /// 服务器帮忙缓存 Entity Renderers
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsServerCache {
@@ -17446,6 +17688,9 @@ namespace Proto {
     /// <summary>Field number for the "renderer_changed_info" field.</summary>
     public const int RendererChangedInfoFieldNumber = 5;
     private global::Proto.EntityRendererChangedInfo rendererChangedInfo_;
+    /// <summary>
+    /// Entity Renderers的名称列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.EntityRendererChangedInfo RendererChangedInfo {
@@ -17697,6 +17942,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// Animator的ForceSetAirMove通知，服务器负责转发到除了当前客户端的其他客户端(Server -> All Client Except Cur, forward_type == FORWARD_TO_ALL_EXCEPT_CUR)
+  /// </summary>
   public sealed partial class AnimatorForceSetAirMoveNotify : pb::IMessage<AnimatorForceSetAirMoveNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -17976,6 +18224,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// AI的CD时间
+  /// </summary>
   public sealed partial class AiSkillCdInfo : pb::IMessage<AiSkillCdInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -18026,6 +18277,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, uint>.Codec _map_skillCdMap_codec
         = new pbc::MapField<uint, uint>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForUInt32(16, 0), 90);
     private readonly pbc::MapField<uint, uint> skillCdMap_ = new pbc::MapField<uint, uint>();
+    /// <summary>
+    /// CD时间(key:skill_id)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, uint> SkillCdMap {
@@ -18180,6 +18434,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 同步AI的CD时间通知(C->S)
+  /// </summary>
   public sealed partial class EvtAiSyncSkillCdNotify : pb::IMessage<EvtAiSyncSkillCdNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -18229,6 +18486,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, global::Proto.AiSkillCdInfo>.Codec _map_aiCdMap_codec
         = new pbc::MapField<uint, global::Proto.AiSkillCdInfo>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForMessage(18, global::Proto.AiSkillCdInfo.Parser), 58);
     private readonly pbc::MapField<uint, global::Proto.AiSkillCdInfo> aiCdMap_ = new pbc::MapField<uint, global::Proto.AiSkillCdInfo>();
+    /// <summary>
+    /// AI的CD时间(key:entity_id)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, global::Proto.AiSkillCdInfo> AiCdMap {
@@ -18374,6 +18634,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// EvtBegingHit合包，服务器负责转发到所有客户端(Server -> All Client, forward_type == FORWARD_TO_ALL)
+  /// </summary>
   public sealed partial class EvtBeingHitsCombineNotify : pb::IMessage<EvtBeingHitsCombineNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -18605,6 +18868,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 同步角色坐下
+  /// </summary>
   public sealed partial class EvtAvatarSitDownNotify : pb::IMessage<EvtAvatarSitDownNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -18893,6 +19159,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 同步角色站起
+  /// </summary>
   public sealed partial class EvtAvatarStandUpNotify : pb::IMessage<EvtAvatarStandUpNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -19209,6 +19478,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 客户端发起创建MassiveEntity的请求
+  /// </summary>
   public sealed partial class CreateMassiveEntityReq : pb::IMessage<CreateMassiveEntityReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -19607,6 +19879,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 服务器创建MassiveEntity转发给所有的客户端
+  /// </summary>
   public sealed partial class CreateMassiveEntityNotify : pb::IMessage<CreateMassiveEntityNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -19800,6 +20075,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 删除MassiveEntity的通知，服务器
+  /// </summary>
   public sealed partial class DestroyMassiveEntityNotify : pb::IMessage<DestroyMassiveEntityNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -19994,6 +20272,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// MassiveEntity的元素反应状态变化同步，只在authority上做，同步给remote
+  /// </summary>
   public sealed partial class MassiveEntityStateChangedNotify : pb::IMessage<MassiveEntityStateChangedNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -20460,6 +20741,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 全量更新
+  /// </summary>
   public sealed partial class SyncTeamEntityNotify : pb::IMessage<SyncTeamEntityNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -21614,6 +21898,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// ServerBuff增减通知
+  /// </summary>
   public sealed partial class ServerBuffChangeNotify : pb::IMessage<ServerBuffChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -21665,6 +21952,9 @@ namespace Proto {
     /// <summary>Field number for the "server_buff_change_type" field.</summary>
     public const int ServerBuffChangeTypeFieldNumber = 7;
     private global::Proto.ServerBuffChangeNotify.Types.ServerBuffChangeType serverBuffChangeType_ = global::Proto.ServerBuffChangeNotify.Types.ServerBuffChangeType.AddServerBuff;
+    /// <summary>
+    /// 增加还是删除
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.ServerBuffChangeNotify.Types.ServerBuffChangeType ServerBuffChangeType {
@@ -21702,6 +21992,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<ulong> _repeated_avatarGuidList_codec
         = pb::FieldCodec.ForUInt64(98);
     private readonly pbc::RepeatedField<ulong> avatarGuidList_ = new pbc::RepeatedField<ulong>();
+    /// <summary>
+    /// 哪些avatar
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<ulong> AvatarGuidList {
@@ -21713,6 +22006,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ServerBuff> _repeated_serverBuffList_codec
         = pb::FieldCodec.ForMessage(90, global::Proto.ServerBuff.Parser);
     private readonly pbc::RepeatedField<global::Proto.ServerBuff> serverBuffList_ = new pbc::RepeatedField<global::Proto.ServerBuff>();
+    /// <summary>
+    /// 哪些server_buff
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ServerBuff> ServerBuffList {
@@ -21942,6 +22238,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 客户端同步AI仇恨
+  /// </summary>
   public sealed partial class AiThreatInfo : pb::IMessage<AiThreatInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -21991,6 +22290,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, uint>.Codec _map_aiThreatMap_codec
         = new pbc::MapField<uint, uint>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForUInt32(16, 0), 90);
     private readonly pbc::MapField<uint, uint> aiThreatMap_ = new pbc::MapField<uint, uint>();
+    /// <summary>
+    /// key:仇恨对象EntityID，value:仇恨值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, uint> AiThreatMap {
@@ -22169,6 +22471,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, global::Proto.AiThreatInfo>.Codec _map_combatThreatInfoMap_codec
         = new pbc::MapField<uint, global::Proto.AiThreatInfo>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForMessage(18, global::Proto.AiThreatInfo.Parser), 66);
     private readonly pbc::MapField<uint, global::Proto.AiThreatInfo> combatThreatInfoMap_ = new pbc::MapField<uint, global::Proto.AiThreatInfo>();
+    /// <summary>
+    /// key:AI的EntityID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, global::Proto.AiThreatInfo> CombatThreatInfoMap {

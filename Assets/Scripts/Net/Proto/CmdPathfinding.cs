@@ -838,7 +838,13 @@ namespace Proto {
 
       public enum OptionType {
         [pbr::OriginalName("OPTION_NONE")] OptionNone = 0,
+        /// <summary>
+        /// 普通查询, 给一个目标查询从起点到终点
+        /// </summary>
         [pbr::OriginalName("OPTION_NORMAL")] OptionNormal = 1,
+        /// <summary>
+        /// 尝试查询一条可行的路, 给多个目标, 依次查询, 直到找到第一个可行结果, 作为返回值
+        /// </summary>
         [pbr::OriginalName("OPTION_FIRST_CAN_GO")] OptionFirstCanGo = 2,
       }
 
@@ -1256,6 +1262,9 @@ namespace Proto {
     /// <summary>Field number for the "extents" field.</summary>
     public const int ExtentsFieldNumber = 12;
     private global::Proto.Vector3Int extents_;
+    /// <summary>
+    /// OBSTACLE_SHAPE_CAPSULE => (radius, height, radius)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector3Int Extents {
@@ -2028,6 +2037,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_activityId_codec
         = pb::FieldCodec.ForUInt32(114);
     private readonly pbc::RepeatedField<uint> activityId_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 临时方案, 后续要考虑多个活动并存的情况
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> ActivityId {
@@ -2061,6 +2073,9 @@ namespace Proto {
     /// <summary>Field number for the "is_editor" field.</summary>
     public const int IsEditorFieldNumber = 11;
     private bool isEditor_;
+    /// <summary>
+    /// 由gateserver填充
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsEditor {
@@ -2572,6 +2587,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// GMTest
+  /// </summary>
   public sealed partial class GMShowObstacleReq : pb::IMessage<GMShowObstacleReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage

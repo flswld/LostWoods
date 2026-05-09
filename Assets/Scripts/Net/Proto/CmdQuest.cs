@@ -362,14 +362,26 @@ namespace Proto {
   }
 
   public enum BargainResultType {
+    /// <summary>
+    /// 完全成功
+    /// </summary>
     [pbr::OriginalName("BARGAIN_COMPLETE_SUCC")] BargainCompleteSucc = 0,
+    /// <summary>
+    /// 单次失败
+    /// </summary>
     [pbr::OriginalName("BARGAIN_SINGLE_FAIL")] BargainSingleFail = 1,
+    /// <summary>
+    /// 完全失败
+    /// </summary>
     [pbr::OriginalName("BARGAIN_COMPLETE_FAIL")] BargainCompleteFail = 2,
   }
 
   #endregion
 
   #region Messages
+  /// <summary>
+  /// 玩家的任务通知(S->C)
+  /// </summary>
   public sealed partial class QuestListNotify : pb::IMessage<QuestListNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -419,6 +431,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.Quest> _repeated_questList_codec
         = pb::FieldCodec.ForMessage(10, global::Proto.Quest.Parser);
     private readonly pbc::RepeatedField<global::Proto.Quest> questList_ = new pbc::RepeatedField<global::Proto.Quest>();
+    /// <summary>
+    /// 任务列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.Quest> QuestList {
@@ -563,6 +578,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家的任务差量同步
+  /// </summary>
   public sealed partial class QuestListUpdateNotify : pb::IMessage<QuestListUpdateNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -612,6 +630,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.Quest> _repeated_questList_codec
         = pb::FieldCodec.ForMessage(50, global::Proto.Quest.Parser);
     private readonly pbc::RepeatedField<global::Proto.Quest> questList_ = new pbc::RepeatedField<global::Proto.Quest>();
+    /// <summary>
+    /// 任务列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.Quest> QuestList {
@@ -756,6 +777,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家的任务删除通知(S->C)
+  /// </summary>
   public sealed partial class QuestDelNotify : pb::IMessage<QuestDelNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -803,6 +827,9 @@ namespace Proto {
     /// <summary>Field number for the "quest_id" field.</summary>
     public const int QuestIdFieldNumber = 1;
     private uint questId_;
+    /// <summary>
+    /// 任务id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QuestId {
@@ -1009,6 +1036,9 @@ namespace Proto {
     /// <summary>Field number for the "quest_config_id" field.</summary>
     public const int QuestConfigIdFieldNumber = 8;
     private uint questConfigId_;
+    /// <summary>
+    /// 任务配置ID, 随机任务时读配置使用
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QuestConfigId {
@@ -2088,6 +2118,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<int> _repeated_questVar_codec
         = pb::FieldCodec.ForInt32(114);
     private readonly pbc::RepeatedField<int> questVar_ = new pbc::RepeatedField<int>();
+    /// <summary>
+    /// quest var 列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<int> QuestVar {
@@ -2108,6 +2141,9 @@ namespace Proto {
     /// <summary>Field number for the "parent_quest_state" field.</summary>
     public const int ParentQuestStateFieldNumber = 1;
     private uint parentQuestState_;
+    /// <summary>
+    /// 父任务当前状态
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ParentQuestState {
@@ -2555,6 +2591,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 已经完成的父任务通知(S->C) 全量同步
+  /// </summary>
   public sealed partial class FinishedParentQuestNotify : pb::IMessage<FinishedParentQuestNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2604,6 +2643,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ParentQuest> _repeated_parentQuestList_codec
         = pb::FieldCodec.ForMessage(18, global::Proto.ParentQuest.Parser);
     private readonly pbc::RepeatedField<global::Proto.ParentQuest> parentQuestList_ = new pbc::RepeatedField<global::Proto.ParentQuest>();
+    /// <summary>
+    /// 已完成的父任务ID列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ParentQuest> ParentQuestList {
@@ -2748,6 +2790,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 已经完成的父任务通知(S->C) 差量同步
+  /// </summary>
   public sealed partial class FinishedParentQuestUpdateNotify : pb::IMessage<FinishedParentQuestUpdateNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2797,6 +2842,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ParentQuest> _repeated_parentQuestList_codec
         = pb::FieldCodec.ForMessage(74, global::Proto.ParentQuest.Parser);
     private readonly pbc::RepeatedField<global::Proto.ParentQuest> parentQuestList_ = new pbc::RepeatedField<global::Proto.ParentQuest>();
+    /// <summary>
+    /// 已完成的父任务ID列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ParentQuest> ParentQuestList {
@@ -2941,6 +2989,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 添加任务内容进度请求(C->S)
+  /// </summary>
   public sealed partial class AddQuestContentProgressReq : pb::IMessage<AddQuestContentProgressReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2990,6 +3041,9 @@ namespace Proto {
     /// <summary>Field number for the "content_type" field.</summary>
     public const int ContentTypeFieldNumber = 6;
     private uint contentType_;
+    /// <summary>
+    /// 内容类型(取值范围：QuestContentType)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ContentType {
@@ -3002,6 +3056,9 @@ namespace Proto {
     /// <summary>Field number for the "param" field.</summary>
     public const int ParamFieldNumber = 12;
     private uint param_;
+    /// <summary>
+    /// 内容参数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Param {
@@ -3014,6 +3071,9 @@ namespace Proto {
     /// <summary>Field number for the "add_progress" field.</summary>
     public const int AddProgressFieldNumber = 15;
     private uint addProgress_;
+    /// <summary>
+    /// 添加的进度
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AddProgress {
@@ -3280,6 +3340,9 @@ namespace Proto {
     /// <summary>Field number for the "content_type" field.</summary>
     public const int ContentTypeFieldNumber = 4;
     private uint contentType_;
+    /// <summary>
+    /// 内容类型(取值范围：QuestContentType)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ContentType {
@@ -3508,6 +3571,9 @@ namespace Proto {
     /// <summary>Field number for the "parent_quest_id" field.</summary>
     public const int ParentQuestIdFieldNumber = 6;
     private uint parentQuestId_;
+    /// <summary>
+    /// 父任务ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ParentQuestId {
@@ -3726,6 +3792,9 @@ namespace Proto {
     /// <summary>Field number for the "parent_quest_id" field.</summary>
     public const int ParentQuestIdFieldNumber = 7;
     private uint parentQuestId_;
+    /// <summary>
+    /// 父任务ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ParentQuestId {
@@ -3935,6 +4004,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 在地图上创建实体
+  /// </summary>
   public sealed partial class QuestCreateEntityReq : pb::IMessage<QuestCreateEntityReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3985,6 +4057,9 @@ namespace Proto {
     /// <summary>Field number for the "parent_quest_id" field.</summary>
     public const int ParentQuestIdFieldNumber = 9;
     private uint parentQuestId_;
+    /// <summary>
+    /// 创建该实体的parent_quest_id，和quest_id存在一个即可
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ParentQuestId {
@@ -3997,6 +4072,9 @@ namespace Proto {
     /// <summary>Field number for the "is_rewind" field.</summary>
     public const int IsRewindFieldNumber = 3;
     private bool isRewind_;
+    /// <summary>
+    /// 是否因为回滚
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsRewind {
@@ -4009,6 +4087,9 @@ namespace Proto {
     /// <summary>Field number for the "quest_id" field.</summary>
     public const int QuestIdFieldNumber = 2;
     private uint questId_;
+    /// <summary>
+    /// 创建该实体的quest_id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QuestId {
@@ -4021,6 +4102,9 @@ namespace Proto {
     /// <summary>Field number for the "entity" field.</summary>
     public const int EntityFieldNumber = 13;
     private global::Proto.CreateEntityInfo entity_;
+    /// <summary>
+    /// 要创建的实体
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.CreateEntityInfo Entity {
@@ -4312,6 +4396,9 @@ namespace Proto {
     /// <summary>Field number for the "quest_id" field.</summary>
     public const int QuestIdFieldNumber = 13;
     private uint questId_;
+    /// <summary>
+    /// 创建该实体的quest_id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QuestId {
@@ -4336,6 +4423,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 7;
     private uint entityId_;
+    /// <summary>
+    /// 创建的实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -4348,6 +4438,9 @@ namespace Proto {
     /// <summary>Field number for the "entity" field.</summary>
     public const int EntityFieldNumber = 11;
     private global::Proto.CreateEntityInfo entity_;
+    /// <summary>
+    /// 实体信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.CreateEntityInfo Entity {
@@ -4360,6 +4453,9 @@ namespace Proto {
     /// <summary>Field number for the "parent_quest_id" field.</summary>
     public const int ParentQuestIdFieldNumber = 1;
     private uint parentQuestId_;
+    /// <summary>
+    /// 创建该实体的parent_quest_id，和quest_id存在一个即可
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ParentQuestId {
@@ -4372,6 +4468,9 @@ namespace Proto {
     /// <summary>Field number for the "is_rewind" field.</summary>
     public const int IsRewindFieldNumber = 14;
     private bool isRewind_;
+    /// <summary>
+    /// 是否因为回滚
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsRewind {
@@ -4658,6 +4757,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 在地图上销毁实体
+  /// </summary>
   public sealed partial class QuestDestroyEntityReq : pb::IMessage<QuestDestroyEntityReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4707,6 +4809,9 @@ namespace Proto {
     /// <summary>Field number for the "scene_id" field.</summary>
     public const int SceneIdFieldNumber = 2;
     private uint sceneId_;
+    /// <summary>
+    /// 场景ID, 为0时表示使用当前场景
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SceneId {
@@ -4719,6 +4824,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 9;
     private uint entityId_;
+    /// <summary>
+    /// 删除的实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -4731,6 +4839,9 @@ namespace Proto {
     /// <summary>Field number for the "quest_id" field.</summary>
     public const int QuestIdFieldNumber = 8;
     private uint questId_;
+    /// <summary>
+    /// 删除该实体的任务ID(只能销毁同一父任务创建出来的实体)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QuestId {
@@ -4987,6 +5098,9 @@ namespace Proto {
     /// <summary>Field number for the "quest_id" field.</summary>
     public const int QuestIdFieldNumber = 14;
     private uint questId_;
+    /// <summary>
+    /// 删除该实体的任务ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QuestId {
@@ -5011,6 +5125,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 12;
     private uint entityId_;
+    /// <summary>
+    /// 删除的实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -5252,6 +5369,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 章节状态通知(S->C)
+  /// </summary>
   public sealed partial class ChapterStateNotify : pb::IMessage<ChapterStateNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -5628,6 +5748,9 @@ namespace Proto {
         /// <summary>Field number for the "is_limit" field.</summary>
         public const int IsLimitFieldNumber = 2;
         private bool isLimit_;
+        /// <summary>
+        /// 是否被等级限制
+        /// </summary>
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public bool IsLimit {
@@ -5640,6 +5763,9 @@ namespace Proto {
         /// <summary>Field number for the "config_need_player_level" field.</summary>
         public const int ConfigNeedPlayerLevelFieldNumber = 11;
         private uint configNeedPlayerLevel_;
+        /// <summary>
+        /// 限制的冒险等阶
+        /// </summary>
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public uint ConfigNeedPlayerLevel {
@@ -5854,6 +5980,9 @@ namespace Proto {
         /// <summary>Field number for the "config_need_begin_time" field.</summary>
         public const int ConfigNeedBeginTimeFieldNumber = 3;
         private uint configNeedBeginTime_;
+        /// <summary>
+        /// 限制的开始时间
+        /// </summary>
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public uint ConfigNeedBeginTime {
@@ -5866,6 +5995,9 @@ namespace Proto {
         /// <summary>Field number for the "is_limit" field.</summary>
         public const int IsLimitFieldNumber = 7;
         private bool isLimit_;
+        /// <summary>
+        /// 是否被开始时间限制
+        /// </summary>
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
         [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
         public bool IsLimit {
@@ -6037,6 +6169,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 任务进度通知
+  /// </summary>
   public sealed partial class QuestProgressUpdateNotify : pb::IMessage<QuestProgressUpdateNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -6370,6 +6505,9 @@ namespace Proto {
     /// <summary>Field number for the "is_add" field.</summary>
     public const int IsAddFieldNumber = 6;
     private bool isAdd_;
+    /// <summary>
+    /// 修改的方式：add方式 还是set方式
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsAdd {
@@ -6560,6 +6698,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 在地图上销毁实体
+  /// </summary>
   public sealed partial class QuestUpdateQuestVarReq : pb::IMessage<QuestUpdateQuestVarReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -6610,6 +6751,9 @@ namespace Proto {
     /// <summary>Field number for the "parent_quest_id" field.</summary>
     public const int ParentQuestIdFieldNumber = 9;
     private uint parentQuestId_;
+    /// <summary>
+    /// 父任务id和子任务id 传递一个即可，尽量传递子任务id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ParentQuestId {
@@ -6633,6 +6777,9 @@ namespace Proto {
     /// <summary>Field number for the "quest_id" field.</summary>
     public const int QuestIdFieldNumber = 11;
     private uint questId_;
+    /// <summary>
+    /// 子任务id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QuestId {
@@ -7180,6 +7327,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 任务进度通知
+  /// </summary>
   public sealed partial class QuestUpdateQuestVarNotify : pb::IMessage<QuestUpdateQuestVarNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -7497,6 +7647,9 @@ namespace Proto {
     /// <summary>Field number for the "npc_id" field.</summary>
     public const int NpcIdFieldNumber = 1;
     private uint npcId_;
+    /// <summary>
+    /// NPC ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint NpcId {
@@ -7509,6 +7662,9 @@ namespace Proto {
     /// <summary>Field number for the "parent_quest_id" field.</summary>
     public const int ParentQuestIdFieldNumber = 12;
     private uint parentQuestId_;
+    /// <summary>
+    /// 相关的parent_quest_id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ParentQuestId {
@@ -8269,6 +8425,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 讲价开启
+  /// </summary>
   public sealed partial class BargainStartNotify : pb::IMessage<BargainStartNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -8519,6 +8678,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 出价
+  /// </summary>
   public sealed partial class BargainOfferPriceReq : pb::IMessage<BargainOfferPriceReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -8579,6 +8741,9 @@ namespace Proto {
     /// <summary>Field number for the "price" field.</summary>
     public const int PriceFieldNumber = 6;
     private uint price_;
+    /// <summary>
+    /// 出价值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Price {
@@ -8823,6 +8988,9 @@ namespace Proto {
     /// <summary>Field number for the "result_param" field.</summary>
     public const int ResultParamFieldNumber = 13;
     private uint resultParam_;
+    /// <summary>
+    /// 结果参数(用于区分talk)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ResultParam {
@@ -8835,6 +9003,9 @@ namespace Proto {
     /// <summary>Field number for the "bargain_result" field.</summary>
     public const int BargainResultFieldNumber = 14;
     private global::Proto.BargainResultType bargainResult_ = global::Proto.BargainResultType.BargainCompleteSucc;
+    /// <summary>
+    /// 讲价结果
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.BargainResultType BargainResult {
@@ -8847,6 +9018,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_mood" field.</summary>
     public const int CurMoodFieldNumber = 6;
     private int curMood_;
+    /// <summary>
+    /// 当前心情值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CurMood {
@@ -9076,6 +9250,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 讲价关闭
+  /// </summary>
   public sealed partial class BargainTerminateNotify : pb::IMessage<BargainTerminateNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage

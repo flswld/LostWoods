@@ -1,6 +1,6 @@
-// hk4e-go dispatch 流程的 RSA 辅助方法。
+// lost-woods-go dispatch 流程的 RSA 辅助方法。
 //
-// 服务端 (hk4e-go/dispatch/controller/dispatch_controller.go) 对 client version >= 2.8
+// 服务端 (lost-woods-go/dispatch/controller/dispatch_controller.go) 对 client version >= 2.8
 // 会把 QueryCurRegionHttpRsp protobuf 包装成:
 //   content = base64( concat( 每 245B 块都 RsaPkcs1Encrypt(chunkOf245Bytes) ) )   // 2048 位密钥 → 每块密文 256B
 //   sign    = base64( 对明文 proto 做 RsaPkcs1-SHA256 签名 )

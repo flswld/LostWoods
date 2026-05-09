@@ -1,6 +1,6 @@
-// hk4e-go 的 HTTP dispatch 握手。
+// lost-woods-go 的 HTTP dispatch 握手。
 //
-// 对应 hk4e-go/robot/login/http_login.go GetDispatchInfo() 的两步流程:
+// 对应 lost-woods-go/robot/login/http_login.go GetDispatchInfo() 的两步流程:
 //   1) GET {regionListUrl}                     → 文本响应 = base64(proto QueryRegionListHttpRsp)
 //                                              → 选一个 RegionSimpleInfo,把它的 DispatchUrl
 //                                                作为第 2 步的 endpoint(服务端下发的)。

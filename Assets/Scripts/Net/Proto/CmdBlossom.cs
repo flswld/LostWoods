@@ -83,16 +83,34 @@ namespace Proto {
 
   }
   #region Enums
+  /// <summary>
+  /// 循环营地进度状态
+  /// </summary>
   public enum BlossomScheduleState {
+    /// <summary>
+    /// 机关未生成，临时状态
+    /// </summary>
     [pbr::OriginalName("BLOSSOM_SCHEDULE_NONE")] BlossomScheduleNone = 0,
+    /// <summary>
+    /// 机关未开启
+    /// </summary>
     [pbr::OriginalName("BLOSSOM_SCHEDULE_INIT")] BlossomScheduleInit = 1,
+    /// <summary>
+    /// 机关开启，玩法进行中
+    /// </summary>
     [pbr::OriginalName("BLOSSOM_SCHEDULE_IN_PROGRESS")] BlossomScheduleInProgress = 2,
+    /// <summary>
+    /// 玩法结束，领奖状态
+    /// </summary>
     [pbr::OriginalName("BLOSSOM_SCHEDULE_REWARD")] BlossomScheduleReward = 3,
   }
 
   #endregion
 
   #region Messages
+  /// <summary>
+  /// 循环营地简要信息
+  /// </summary>
   public sealed partial class BlossomBriefInfo : pb::IMessage<BlossomBriefInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -149,6 +167,9 @@ namespace Proto {
     /// <summary>Field number for the "refresh_id" field.</summary>
     public const int RefreshIdFieldNumber = 13;
     private uint refreshId_;
+    /// <summary>
+    /// 刷新ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint RefreshId {
@@ -161,6 +182,9 @@ namespace Proto {
     /// <summary>Field number for the "reward_id" field.</summary>
     public const int RewardIdFieldNumber = 5;
     private uint rewardId_;
+    /// <summary>
+    /// 用于客户端展示
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint RewardId {
@@ -173,6 +197,9 @@ namespace Proto {
     /// <summary>Field number for the "city_id" field.</summary>
     public const int CityIdFieldNumber = 10;
     private uint cityId_;
+    /// <summary>
+    /// 城市ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CityId {
@@ -221,6 +248,9 @@ namespace Proto {
     /// <summary>Field number for the "monster_level" field.</summary>
     public const int MonsterLevelFieldNumber = 8;
     private uint monsterLevel_;
+    /// <summary>
+    /// 怪物等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MonsterLevel {
@@ -233,6 +263,9 @@ namespace Proto {
     /// <summary>Field number for the "circle_camp_id" field.</summary>
     public const int CircleCampIdFieldNumber = 15;
     private uint circleCampId_;
+    /// <summary>
+    /// 营地ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CircleCampId {
@@ -245,6 +278,9 @@ namespace Proto {
     /// <summary>Field number for the "pos" field.</summary>
     public const int PosFieldNumber = 12;
     private global::Proto.Vector pos_;
+    /// <summary>
+    /// 坐标
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector Pos {
@@ -673,6 +709,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_cityIdList_codec
         = pb::FieldCodec.ForUInt32(34);
     private readonly pbc::RepeatedField<uint> cityIdList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// city_id列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> CityIdList {
@@ -1439,6 +1478,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 循环营地进度信息
+  /// </summary>
   public sealed partial class BlossomScheduleInfo : pb::IMessage<BlossomScheduleInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage

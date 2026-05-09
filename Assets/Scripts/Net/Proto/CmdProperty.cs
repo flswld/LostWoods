@@ -127,18 +127,54 @@ namespace Proto {
 
   }
   #region Enums
+  /// <summary>
+  /// 属性改变原因
+  /// </summary>
   public enum PropChangeReason {
     [pbr::OriginalName("PROP_CHANGE_NONE")] PropChangeNone = 0,
+    /// <summary>
+    /// 女神像回复
+    /// </summary>
     [pbr::OriginalName("PROP_CHANGE_STATUE_RECOVER")] PropChangeStatueRecover = 1,
+    /// <summary>
+    /// 吃能量球
+    /// </summary>
     [pbr::OriginalName("PROP_CHANGE_ENERGY_BALL")] PropChangeEnergyBall = 2,
+    /// <summary>
+    /// 技能改变
+    /// </summary>
     [pbr::OriginalName("PROP_CHANGE_ABILITY")] PropChangeAbility = 3,
+    /// <summary>
+    /// 升级
+    /// </summary>
     [pbr::OriginalName("PROP_CHANGE_LEVELUP")] PropChangeLevelup = 4,
+    /// <summary>
+    /// 使用道具
+    /// </summary>
     [pbr::OriginalName("PROP_CHANGE_ITEM")] PropChangeItem = 5,
+    /// <summary>
+    /// 角色卡转换
+    /// </summary>
     [pbr::OriginalName("PROP_CHANGE_AVATAR_CARD")] PropChangeAvatarCard = 6,
+    /// <summary>
+    /// 城市升级
+    /// </summary>
     [pbr::OriginalName("PROP_CHANGE_CITY_LEVELUP")] PropChangeCityLevelup = 7,
+    /// <summary>
+    /// 角色升级
+    /// </summary>
     [pbr::OriginalName("PROP_CHANGE_AVATAR_UPGRADE")] PropChangeAvatarUpgrade = 8,
+    /// <summary>
+    /// 角色突破
+    /// </summary>
     [pbr::OriginalName("PROP_CHANGE_AVATAR_PROMOTE")] PropChangeAvatarPromote = 9,
+    /// <summary>
+    /// 增加玩家经验
+    /// </summary>
     [pbr::OriginalName("PROP_CHANGE_PLAYER_ADD_EXP")] PropChangePlayerAddExp = 10,
+    /// <summary>
+    /// 完成任务触发
+    /// </summary>
     [pbr::OriginalName("PROP_CHANGE_FINISH_QUEST")] PropChangeFinishQuest = 11,
     [pbr::OriginalName("PROP_CHANGE_GM")] PropChangeGm = 12,
     [pbr::OriginalName("PROP_CHANGE_MANUAL_ADJUST_WORLD_LEVEL")] PropChangeManualAdjustWorldLevel = 13,
@@ -149,15 +185,27 @@ namespace Proto {
     [pbr::OriginalName("CHANGE_ENERGY_SKILL_START")] ChangeEnergySkillStart = 1,
   }
 
+  /// <summary>
+  /// 展示用的“新”标记
+  /// </summary>
   public enum MarkNewType {
     [pbr::OriginalName("MARK_NEW_TYPE_NONE")] None = 0,
+    /// <summary>
+    /// 合成系统
+    /// </summary>
     [pbr::OriginalName("MARK_NEW_TYPE_COMBINE")] Combine = 1,
+    /// <summary>
+    /// 锻造系统
+    /// </summary>
     [pbr::OriginalName("MARK_NEW_TYPE_FORGE")] Forge = 2,
   }
 
   #endregion
 
   #region Messages
+  /// <summary>
+  /// 实体属性通知(S->C改变后通知)
+  /// </summary>
   public sealed partial class EntityPropNotify : pb::IMessage<EntityPropNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -208,6 +256,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, global::Proto.PropValue>.Codec _map_propMap_codec
         = new pbc::MapField<uint, global::Proto.PropValue>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForMessage(18, global::Proto.PropValue.Parser), 10);
     private readonly pbc::MapField<uint, global::Proto.PropValue> propMap_ = new pbc::MapField<uint, global::Proto.PropValue>();
+    /// <summary>
+    /// 属性列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, global::Proto.PropValue> PropMap {
@@ -217,6 +268,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 14;
     private uint entityId_;
+    /// <summary>
+    /// 实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -388,6 +442,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 实体生命状态改变通知(S->C)
+  /// </summary>
   public sealed partial class LifeStateChangeNotify : pb::IMessage<LifeStateChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -464,6 +521,9 @@ namespace Proto {
     /// <summary>Field number for the "attack_tag" field.</summary>
     public const int AttackTagFieldNumber = 7;
     private string attackTag_ = "";
+    /// <summary>
+    /// AttackResult中的标记
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AttackTag {
@@ -476,6 +536,9 @@ namespace Proto {
     /// <summary>Field number for the "move_reliable_seq" field.</summary>
     public const int MoveReliableSeqFieldNumber = 15;
     private uint moveReliableSeq_;
+    /// <summary>
+    /// 移动的可靠包的序列号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MoveReliableSeq {
@@ -488,6 +551,9 @@ namespace Proto {
     /// <summary>Field number for the "die_type" field.</summary>
     public const int DieTypeFieldNumber = 14;
     private global::Proto.PlayerDieType dieType_ = global::Proto.PlayerDieType.PlayerDieNone;
+    /// <summary>
+    /// 死亡原因(仅在死亡状态时有效)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.PlayerDieType DieType {
@@ -500,6 +566,9 @@ namespace Proto {
     /// <summary>Field number for the "life_state" field.</summary>
     public const int LifeStateFieldNumber = 5;
     private uint lifeState_;
+    /// <summary>
+    /// 生命状态(取值范围：LifeState)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint LifeState {
@@ -512,6 +581,9 @@ namespace Proto {
     /// <summary>Field number for the "source_entity_id" field.</summary>
     public const int SourceEntityIdFieldNumber = 1;
     private uint sourceEntityId_;
+    /// <summary>
+    /// 源实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SourceEntityId {
@@ -803,6 +875,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 战斗属性全量同步协议
+  /// </summary>
   public sealed partial class EntityFightPropNotify : pb::IMessage<EntityFightPropNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -851,6 +926,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 4;
     private uint entityId_;
+    /// <summary>
+    /// 实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -1033,6 +1111,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 战斗属性差量同步
+  /// </summary>
   public sealed partial class EntityFightPropUpdateNotify : pb::IMessage<EntityFightPropUpdateNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1092,6 +1173,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 13;
     private uint entityId_;
+    /// <summary>
+    /// 实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -1263,6 +1347,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色战斗属性全量同步
+  /// </summary>
   public sealed partial class AvatarFightPropNotify : pb::IMessage<AvatarFightPropNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1322,6 +1409,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 4;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -1493,6 +1583,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色战斗属性差量同步
+  /// </summary>
   public sealed partial class AvatarFightPropUpdateNotify : pb::IMessage<AvatarFightPropUpdateNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1552,6 +1645,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 13;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -1723,6 +1819,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 战斗属性改变原因通知
+  /// </summary>
   public sealed partial class EntityFightPropChangeReasonNotify : pb::IMessage<EntityFightPropChangeReasonNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1778,6 +1877,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_paramList_codec
         = pb::FieldCodec.ForUInt32(82);
     private readonly pbc::RepeatedField<uint> paramList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 改变参数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> ParamList {
@@ -1787,6 +1889,9 @@ namespace Proto {
     /// <summary>Field number for the "prop_delta" field.</summary>
     public const int PropDeltaFieldNumber = 1;
     private float propDelta_;
+    /// <summary>
+    /// 属性改变
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float PropDelta {
@@ -1811,6 +1916,9 @@ namespace Proto {
     /// <summary>Field number for the "reason" field.</summary>
     public const int ReasonFieldNumber = 6;
     private global::Proto.PropChangeReason reason_ = global::Proto.PropChangeReason.PropChangeNone;
+    /// <summary>
+    /// 改变原因
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.PropChangeReason Reason {
@@ -1823,6 +1931,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 5;
     private uint entityId_;
+    /// <summary>
+    /// 实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -1847,6 +1958,9 @@ namespace Proto {
     /// <summary>Field number for the "prop_type" field.</summary>
     public const int PropTypeFieldNumber = 13;
     private uint propType_;
+    /// <summary>
+    /// 属性类型(取值范围：FightPropType)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PropType {
@@ -2140,6 +2254,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 实体生命状态改变通知(S->C)
+  /// </summary>
   public sealed partial class AvatarLifeStateChangeNotify : pb::IMessage<AvatarLifeStateChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2193,6 +2310,9 @@ namespace Proto {
     /// <summary>Field number for the "life_state" field.</summary>
     public const int LifeStateFieldNumber = 13;
     private uint lifeState_;
+    /// <summary>
+    /// 生命状态(取值范围：LifeState)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint LifeState {
@@ -2205,6 +2325,9 @@ namespace Proto {
     /// <summary>Field number for the "attack_tag" field.</summary>
     public const int AttackTagFieldNumber = 10;
     private string attackTag_ = "";
+    /// <summary>
+    /// AttackResult中的标记
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AttackTag {
@@ -2217,6 +2340,9 @@ namespace Proto {
     /// <summary>Field number for the "die_type" field.</summary>
     public const int DieTypeFieldNumber = 2;
     private global::Proto.PlayerDieType dieType_ = global::Proto.PlayerDieType.PlayerDieNone;
+    /// <summary>
+    /// 死亡原因(仅在死亡状态时有效)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.PlayerDieType DieType {
@@ -2240,6 +2366,9 @@ namespace Proto {
     /// <summary>Field number for the "move_reliable_seq" field.</summary>
     public const int MoveReliableSeqFieldNumber = 5;
     private uint moveReliableSeq_;
+    /// <summary>
+    /// 移动的可靠包的序列号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MoveReliableSeq {
@@ -2252,6 +2381,9 @@ namespace Proto {
     /// <summary>Field number for the "source_entity_id" field.</summary>
     public const int SourceEntityIdFieldNumber = 3;
     private uint sourceEntityId_;
+    /// <summary>
+    /// 源实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SourceEntityId {
@@ -2555,6 +2687,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色属性变化(S->C)
+  /// </summary>
   public sealed partial class AvatarPropChangeReasonNotify : pb::IMessage<AvatarPropChangeReasonNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2907,6 +3042,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家属性变化(S->C)
+  /// </summary>
   public sealed partial class PlayerPropChangeReasonNotify : pb::IMessage<PlayerPropChangeReasonNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3222,6 +3360,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 通知角色属性全量更新，不表现(S->C改变后通知)
+  /// </summary>
   public sealed partial class AvatarPropNotify : pb::IMessage<AvatarPropNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3272,6 +3413,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, long>.Codec _map_propMap_codec
         = new pbc::MapField<uint, long>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForInt64(16, 0L), 114);
     private readonly pbc::MapField<uint, long> propMap_ = new pbc::MapField<uint, long>();
+    /// <summary>
+    /// 属性列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, long> PropMap {
@@ -3281,6 +3425,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 15;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -3452,6 +3599,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 通知客户端需要标新的地方
+  /// </summary>
   public sealed partial class MarkNewNotify : pb::IMessage<MarkNewNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3502,6 +3652,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_idList_codec
         = pb::FieldCodec.ForUInt32(58);
     private readonly pbc::RepeatedField<uint> idList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// ID列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> IdList {
@@ -3511,6 +3664,9 @@ namespace Proto {
     /// <summary>Field number for the "mark_new_type" field.</summary>
     public const int MarkNewTypeFieldNumber = 11;
     private uint markNewType_;
+    /// <summary>
+    /// 标新系统
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MarkNewType {

@@ -1,4 +1,4 @@
-// 移植自 hk4e-go/pkg/random/hk4e_mt19937.go (MT19937_64)。
+// 移植自 lost-woods-go/pkg/random/hk4e_mt19937.go (MT19937_64)。
 // 对相同的 seed,产生与 Go 源码逐位一致的 Uint64 序列。
 namespace LostWoods.Net.Crypto
 {

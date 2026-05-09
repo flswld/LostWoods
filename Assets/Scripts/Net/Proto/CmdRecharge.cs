@@ -94,6 +94,9 @@ namespace Proto {
 
   }
   #region Messages
+  /// <summary>
+  /// 客户端点击product后发送RechargeReq给服务端
+  /// </summary>
   public sealed partial class RechargeReq : pb::IMessage<RechargeReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -446,6 +449,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 客户端接到RechargeRsp才能唤起SDK支付
+  /// </summary>
   public sealed partial class RechargeRsp : pb::IMessage<RechargeRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -724,6 +730,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 服务端发货成功通知客户端
+  /// </summary>
   public sealed partial class OrderFinishNotify : pb::IMessage<OrderFinishNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage

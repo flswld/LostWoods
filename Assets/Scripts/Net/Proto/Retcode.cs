@@ -994,32 +994,111 @@ namespace Proto {
 
   }
   #region Enums
+  /// <summary>
+  /// 注意，增加枚举后，别忘记在TextMapData.xlsx中添加对应的字符串，用于UI显示
+  /// </summary>
   public enum Retcode {
+    /// <summary>
+    /// 成功
+    /// </summary>
     [pbr::OriginalName("RET_SUCC")] RetSucc = 0,
+    /// <summary>
+    /// 失败
+    /// </summary>
     [pbr::OriginalName("RET_FAIL")] RetFail = -1,
+    /// <summary>
+    /// 服务器内部错误
+    /// </summary>
     [pbr::OriginalName("RET_SVR_ERROR")] RetSvrError = 1,
+    /// <summary>
+    /// 未知错误
+    /// </summary>
     [pbr::OriginalName("RET_UNKNOWN_ERROR")] RetUnknownError = 2,
+    /// <summary>
+    /// 请求过于频繁
+    /// </summary>
     [pbr::OriginalName("RET_FREQUENT")] RetFrequent = 3,
+    /// <summary>
+    /// node转发失败
+    /// </summary>
     [pbr::OriginalName("RET_NODE_FORWARD_ERROR")] RetNodeForwardError = 4,
+    /// <summary>
+    /// 找不到对应配置表信息（通用）
+    /// </summary>
     [pbr::OriginalName("RET_NOT_FOUND_CONFIG")] RetNotFoundConfig = 5,
+    /// <summary>
+    /// 系统繁忙稍等重试
+    /// </summary>
     [pbr::OriginalName("RET_SYSTEM_BUSY")] RetSystemBusy = 6,
+    /// <summary>
+    /// 账号被运营人员免密登入
+    /// </summary>
     [pbr::OriginalName("RET_GM_UID_BIND")] RetGmUidBind = 7,
     [pbr::OriginalName("RET_FORBIDDEN")] RetForbidden = 8,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// 登录错误码 10 -100
+    /// </summary>
     [pbr::OriginalName("RET_STOP_REGISTER")] RetStopRegister = 10,
+    /// <summary>
+    /// 停服维护中
+    /// </summary>
     [pbr::OriginalName("RET_STOP_SERVER")] RetStopServer = 11,
+    /// <summary>
+    /// 账号验证失败
+    /// </summary>
     [pbr::OriginalName("RET_ACCOUNT_VEIRFY_ERROR")] RetAccountVeirfyError = 12,
+    /// <summary>
+    /// 账号冻结
+    /// </summary>
     [pbr::OriginalName("RET_ACCOUNT_FREEZE")] RetAccountFreeze = 13,
+    /// <summary>
+    /// 重复登陆
+    /// </summary>
     [pbr::OriginalName("RET_REPEAT_LOGIN")] RetRepeatLogin = 14,
+    /// <summary>
+    /// 客户端版本号错误
+    /// </summary>
     [pbr::OriginalName("RET_CLIENT_VERSION_ERROR")] RetClientVersionError = 15,
+    /// <summary>
+    /// token错误
+    /// </summary>
     [pbr::OriginalName("RET_TOKEN_ERROR")] RetTokenError = 16,
+    /// <summary>
+    /// 账号不存在(指定uid登录时)
+    /// </summary>
     [pbr::OriginalName("RET_ACCOUNT_NOT_EXIST")] RetAccountNotExist = 17,
+    /// <summary>
+    /// 等待其他设备完成登入
+    /// </summary>
     [pbr::OriginalName("RET_WAIT_OTHER_LOGIN")] RetWaitOtherLogin = 18,
+    /// <summary>
+    /// 被其他登入流程打断
+    /// </summary>
     [pbr::OriginalName("RET_ANOTHER_LOGIN")] RetAnotherLogin = 19,
+    /// <summary>
+    /// 客户端版本太低需要强更
+    /// </summary>
     [pbr::OriginalName("RET_CLIENT_FORCE_UPDATE")] RetClientForceUpdate = 20,
+    /// <summary>
+    /// uid在黑名单列表中
+    /// </summary>
     [pbr::OriginalName("RET_BLACK_UID")] RetBlackUid = 21,
+    /// <summary>
+    /// 数据库读取失败
+    /// </summary>
     [pbr::OriginalName("RET_LOGIN_DB_FAIL")] RetLoginDbFail = 22,
+    /// <summary>
+    /// 初始化数据失败
+    /// </summary>
     [pbr::OriginalName("RET_LOGIN_INIT_FAIL")] RetLoginInitFail = 23,
+    /// <summary>
+    /// DB中重复的记录
+    /// </summary>
     [pbr::OriginalName("RET_MYSQL_DUPLICATE")] RetMysqlDuplicate = 24,
+    /// <summary>
+    /// 达到同时在线上限
+    /// </summary>
     [pbr::OriginalName("RET_MAX_PLAYER")] RetMaxPlayer = 25,
     [pbr::OriginalName("RET_ANTI_ADDICT")] RetAntiAddict = 26,
     [pbr::OriginalName("RET_PS_PLAYER_WITHOUT_ONLINE_ID")] RetPsPlayerWithoutOnlineId = 27,
@@ -1038,53 +1117,180 @@ namespace Proto {
     [pbr::OriginalName("RET_CHECK_CLIENT_VERSION_HASH_FAIL")] RetCheckClientVersionHashFail = 40,
     [pbr::OriginalName("RET_MINOR_REGISTER_FOBIDDEN")] RetMinorRegisterFobidden = 41,
     [pbr::OriginalName("RET_SECURITY_LIBRARY_ERROR")] RetSecurityLibraryError = 42,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// Player错误码 101 - 200
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_IN_CD")] RetAvatarInCd = 101,
+    /// <summary>
+    /// 角色不是活着状态
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_NOT_ALIVE")] RetAvatarNotAlive = 102,
+    /// <summary>
+    /// 角色不在场景上
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_NOT_ON_SCENE")] RetAvatarNotOnScene = 103,
+    /// <summary>
+    /// 找不到角色
+    /// </summary>
     [pbr::OriginalName("RET_CAN_NOT_FIND_AVATAR")] RetCanNotFindAvatar = 104,
+    /// <summary>
+    /// 不能删除当前的角色
+    /// </summary>
     [pbr::OriginalName("RET_CAN_NOT_DEL_CUR_AVATAR")] RetCanNotDelCurAvatar = 105,
+    /// <summary>
+    /// 角色重复
+    /// </summary>
     [pbr::OriginalName("RET_DUPLICATE_AVATAR")] RetDuplicateAvatar = 106,
+    /// <summary>
+    /// 目标角色与当前角色相同
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_IS_SAME_ONE")] RetAvatarIsSameOne = 107,
+    /// <summary>
+    /// 角色等级不够
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_LEVEL_LESS_THAN")] RetAvatarLevelLessThan = 108,
+    /// <summary>
+    /// 角色不能改变元素类型
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_CAN_NOT_CHANGE_ELEMENT")] RetAvatarCanNotChangeElement = 109,
+    /// <summary>
+    /// 角色突破等级不够
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_BREAK_LEVEL_LESS_THAN")] RetAvatarBreakLevelLessThan = 110,
+    /// <summary>
+    /// 角色已经在最大突破等级
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_ON_MAX_BREAK_LEVEL")] RetAvatarOnMaxBreakLevel = 111,
+    /// <summary>
+    /// 相同ID的角色已存在
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_ID_ALREADY_EXIST")] RetAvatarIdAlreadyExist = 112,
+    /// <summary>
+    /// 角色不是死亡状态
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_NOT_DEAD")] RetAvatarNotDead = 113,
+    /// <summary>
+    /// 角色在复活中
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_IS_REVIVING")] RetAvatarIsReviving = 114,
+    /// <summary>
+    /// 角色ID出错
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_ID_ERROR")] RetAvatarIdError = 115,
+    /// <summary>
+    /// 重复设置玩家出生数据
+    /// </summary>
     [pbr::OriginalName("RET_REPEAT_SET_PLAYER_BORN_DATA")] RetRepeatSetPlayerBornData = 116,
+    /// <summary>
+    /// 玩家等级不足
+    /// </summary>
     [pbr::OriginalName("RET_PLAYER_LEVEL_LESS_THAN")] RetPlayerLevelLessThan = 117,
+    /// <summary>
+    /// 不满足avatar的等级要求(队伍中至少需要一名x级角色)
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_LIMIT_LEVEL_ERROR")] RetAvatarLimitLevelError = 118,
+    /// <summary>
+    /// 当前角色不是活着的状态，不能换上场
+    /// </summary>
     [pbr::OriginalName("RET_CUR_AVATAR_NOT_ALIVE")] RetCurAvatarNotAlive = 119,
+    /// <summary>
+    /// 找不到队伍
+    /// </summary>
     [pbr::OriginalName("RET_CAN_NOT_FIND_TEAM")] RetCanNotFindTeam = 120,
+    /// <summary>
+    /// 找不到当前的队伍
+    /// </summary>
     [pbr::OriginalName("RET_CAN_NOT_FIND_CUR_TEAM")] RetCanNotFindCurTeam = 121,
+    /// <summary>
+    /// 角色不在当前队伍中
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_NOT_EXIST_IN_TEAM")] RetAvatarNotExistInTeam = 122,
+    /// <summary>
+    /// 不能将当前的角色从队伍中删除
+    /// </summary>
     [pbr::OriginalName("RET_CAN_NOT_REMOVE_CUR_AVATAR_FROM_TEAM")] RetCanNotRemoveCurAvatarFromTeam = 123,
+    /// <summary>
+    /// 不能对出战角色使用复活道具
+    /// </summary>
     [pbr::OriginalName("RET_CAN_NOT_USE_REVIVE_ITEM_FOR_CUR_AVATAR")] RetCanNotUseReviveItemForCurAvatar = 124,
+    /// <summary>
+    /// 队伍COST超过上限
+    /// </summary>
     [pbr::OriginalName("RET_TEAM_COST_EXCEED_LIMIT")] RetTeamCostExceedLimit = 125,
+    /// <summary>
+    /// 角色在探索中
+    /// </summary>
     [pbr::OriginalName("RET_TEAM_AVATAR_IN_EXPEDITION")] RetTeamAvatarInExpedition = 126,
+    /// <summary>
+    /// 没有可以替换使用得角色
+    /// </summary>
     [pbr::OriginalName("RET_TEAM_CAN_NOT_CHOSE_REPLACE_USE")] RetTeamCanNotChoseReplaceUse = 127,
     [pbr::OriginalName("RET_AVATAR_IN_COMBAT")] RetAvatarInCombat = 128,
+    /// <summary>
+    /// 昵称不是有效的utf8字符串
+    /// </summary>
     [pbr::OriginalName("RET_NICKNAME_UTF8_ERROR")] RetNicknameUtf8Error = 130,
+    /// <summary>
+    /// 昵称太长
+    /// </summary>
     [pbr::OriginalName("RET_NICKNAME_TOO_LONG")] RetNicknameTooLong = 131,
+    /// <summary>
+    /// 昵称含有非法单词
+    /// </summary>
     [pbr::OriginalName("RET_NICKNAME_WORD_ILLEGAL")] RetNicknameWordIllegal = 132,
     [pbr::OriginalName("RET_NICKNAME_TOO_MANY_DIGITS")] RetNicknameTooManyDigits = 133,
     [pbr::OriginalName("RET_NICKNAME_IS_EMPTY")] RetNicknameIsEmpty = 134,
     [pbr::OriginalName("RET_NICKNAME_MONTHLY_LIMIT")] RetNicknameMonthlyLimit = 135,
     [pbr::OriginalName("RET_NICKNAME_NOT_CHANGED")] RetNicknameNotChanged = 136,
+    /// <summary>
+    /// 玩家不在线
+    /// </summary>
     [pbr::OriginalName("RET_PLAYER_NOT_ONLINE")] RetPlayerNotOnline = 140,
+    /// <summary>
+    /// 功能暂未开放
+    /// </summary>
     [pbr::OriginalName("RET_OPEN_STATE_NOT_OPEN")] RetOpenStateNotOpen = 141,
     [pbr::OriginalName("RET_FEATURE_CLOSED")] RetFeatureClosed = 142,
+    /// <summary>
+    /// 角色死亡不能探索
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_EXPEDITION_AVATAR_DIE")] RetAvatarExpeditionAvatarDie = 152,
+    /// <summary>
+    /// 探索数量到达上限
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_EXPEDITION_COUNT_LIMIT")] RetAvatarExpeditionCountLimit = 153,
+    /// <summary>
+    /// 探索主角禁止
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_EXPEDITION_MAIN_FORBID")] RetAvatarExpeditionMainForbid = 154,
+    /// <summary>
+    /// 探索试用角色禁止
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_EXPEDITION_TRIAL_FORBID")] RetAvatarExpeditionTrialForbid = 155,
+    /// <summary>
+    /// 角色队伍名称不合法
+    /// </summary>
     [pbr::OriginalName("RET_TEAM_NAME_ILLEGAL")] RetTeamNameIllegal = 156,
+    /// <summary>
+    /// 不处于standby状态
+    /// </summary>
     [pbr::OriginalName("RET_IS_NOT_IN_STANDBY")] RetIsNotInStandby = 157,
+    /// <summary>
+    /// 正处于地城中
+    /// </summary>
     [pbr::OriginalName("RET_IS_IN_DUNGEON")] RetIsInDungeon = 158,
+    /// <summary>
+    /// 正处于锁特定角色的任务中
+    /// </summary>
     [pbr::OriginalName("RET_IS_IN_LOCK_AVATAR_QUEST")] RetIsInLockAvatarQuest = 159,
+    /// <summary>
+    /// 正在使用试用角色
+    /// </summary>
     [pbr::OriginalName("RET_IS_USING_TRIAL_AVATAR")] RetIsUsingTrialAvatar = 160,
+    /// <summary>
+    /// 正在使用临时角色
+    /// </summary>
     [pbr::OriginalName("RET_IS_USING_TEMP_AVATAR")] RetIsUsingTempAvatar = 161,
     [pbr::OriginalName("RET_NOT_HAS_FLYCLOAK")] RetNotHasFlycloak = 162,
     [pbr::OriginalName("RET_FETTER_REWARD_ALREADY_GOT")] RetFetterRewardAlreadyGot = 163,
@@ -1103,38 +1309,134 @@ namespace Proto {
     [pbr::OriginalName("RET_AVATAR_RENAME_IN_AUDIT")] RetAvatarRenameInAudit = 176,
     [pbr::OriginalName("RET_AVATAR_RENAME_IN_IP_BLACK_LIST")] RetAvatarRenameInIpBlackList = 177,
     [pbr::OriginalName("RET_FLOAT_ERROR")] RetFloatError = 201,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// NPC错误码 301 - 400
+    /// </summary>
     [pbr::OriginalName("RET_NPC_NOT_EXIST")] RetNpcNotExist = 301,
+    /// <summary>
+    /// NPC太远
+    /// </summary>
     [pbr::OriginalName("RET_NPC_TOO_FAR")] RetNpcTooFar = 302,
+    /// <summary>
+    /// 不是当前对话
+    /// </summary>
     [pbr::OriginalName("RET_NOT_CURRENT_TALK")] RetNotCurrentTalk = 303,
+    /// <summary>
+    /// NPC移动失败
+    /// </summary>
     [pbr::OriginalName("RET_NPC_CREATE_FAIL")] RetNpcCreateFail = 304,
+    /// <summary>
+    /// NPC创建失败
+    /// </summary>
     [pbr::OriginalName("RET_NPC_MOVE_FAIL")] RetNpcMoveFail = 305,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// 任务错误码 401 - 500
+    /// </summary>
     [pbr::OriginalName("RET_QUEST_NOT_EXIST")] RetQuestNotExist = 401,
+    /// <summary>
+    /// 任务已失败
+    /// </summary>
     [pbr::OriginalName("RET_QUEST_IS_FAIL")] RetQuestIsFail = 402,
+    /// <summary>
+    /// 任务内容错误
+    /// </summary>
     [pbr::OriginalName("RET_QUEST_CONTENT_ERROR")] RetQuestContentError = 403,
+    /// <summary>
+    /// 讲价没有被激活
+    /// </summary>
     [pbr::OriginalName("RET_BARGAIN_NOT_ACTIVATED")] RetBargainNotActivated = 404,
+    /// <summary>
+    /// 讲价已结束
+    /// </summary>
     [pbr::OriginalName("RET_BARGAIN_FINISHED")] RetBargainFinished = 405,
     [pbr::OriginalName("RET_INFERENCE_ASSOCIATE_WORD_ERROR")] RetInferenceAssociateWordError = 406,
     [pbr::OriginalName("RET_INFERENCE_SUBMIT_WORD_NO_CONCLUSION")] RetInferenceSubmitWordNoConclusion = 407,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// 场景错误码 501 - 600
+    /// </summary>
     [pbr::OriginalName("RET_POINT_NOT_UNLOCKED")] RetPointNotUnlocked = 501,
+    /// <summary>
+    /// 传送点太远
+    /// </summary>
     [pbr::OriginalName("RET_POINT_TOO_FAR")] RetPointTooFar = 502,
+    /// <summary>
+    /// 传送点已解锁
+    /// </summary>
     [pbr::OriginalName("RET_POINT_ALREAY_UNLOCKED")] RetPointAlreayUnlocked = 503,
+    /// <summary>
+    /// 场景上的实体不存在
+    /// </summary>
     [pbr::OriginalName("RET_ENTITY_NOT_EXIST")] RetEntityNotExist = 504,
+    /// <summary>
+    /// 进入场景失败
+    /// </summary>
     [pbr::OriginalName("RET_ENTER_SCENE_FAIL")] RetEnterSceneFail = 505,
+    /// <summary>
+    /// 正在进入场景中
+    /// </summary>
     [pbr::OriginalName("RET_PLAYER_IS_ENTER_SCENE")] RetPlayerIsEnterScene = 506,
+    /// <summary>
+    /// area已经到达最高等级
+    /// </summary>
     [pbr::OriginalName("RET_CITY_MAX_LEVEL")] RetCityMaxLevel = 507,
+    /// <summary>
+    /// area尚未解锁
+    /// </summary>
     [pbr::OriginalName("RET_AREA_LOCKED")] RetAreaLocked = 508,
+    /// <summary>
+    /// 客户端等待加入别人的场景
+    /// </summary>
     [pbr::OriginalName("RET_JOIN_OTHER_WAIT")] RetJoinOtherWait = 509,
+    /// <summary>
+    /// 找不到天气物件
+    /// </summary>
     [pbr::OriginalName("RET_WEATHER_AREA_NOT_FOUND")] RetWeatherAreaNotFound = 510,
+    /// <summary>
+    /// 天气状态被锁定
+    /// </summary>
     [pbr::OriginalName("RET_WEATHER_IS_LOCKED")] RetWeatherIsLocked = 511,
+    /// <summary>
+    /// 不在自己的场景中
+    /// </summary>
     [pbr::OriginalName("RET_NOT_IN_SELF_SCENE")] RetNotInSelfScene = 512,
+    /// <summary>
+    /// group不存在
+    /// </summary>
     [pbr::OriginalName("RET_GROUP_NOT_EXIST")] RetGroupNotExist = 513,
+    /// <summary>
+    /// 标记名称含有非法单词
+    /// </summary>
     [pbr::OriginalName("RET_MARK_NAME_ILLEGAL")] RetMarkNameIllegal = 514,
+    /// <summary>
+    /// 标记已经存在
+    /// </summary>
     [pbr::OriginalName("RET_MARK_ALREADY_EXISTS")] RetMarkAlreadyExists = 515,
+    /// <summary>
+    /// 标记数量超出上限
+    /// </summary>
     [pbr::OriginalName("RET_MARK_OVERFLOW")] RetMarkOverflow = 516,
+    /// <summary>
+    /// 标记不存在
+    /// </summary>
     [pbr::OriginalName("RET_MARK_NOT_EXISTS")] RetMarkNotExists = 517,
+    /// <summary>
+    /// 未知标记类型
+    /// </summary>
     [pbr::OriginalName("RET_MARK_UNKNOWN_TYPE")] RetMarkUnknownType = 518,
+    /// <summary>
+    /// 标记名太长
+    /// </summary>
     [pbr::OriginalName("RET_MARK_NAME_TOO_LONG")] RetMarkNameTooLong = 519,
+    /// <summary>
+    /// 距离太远，无法完成操作
+    /// </summary>
     [pbr::OriginalName("RET_DISTANCE_LONG")] RetDistanceLong = 520,
+    /// <summary>
+    /// 进场token不匹配
+    /// </summary>
     [pbr::OriginalName("RET_ENTER_SCENE_TOKEN_INVALID")] RetEnterSceneTokenInvalid = 521,
     [pbr::OriginalName("RET_NOT_IN_WORLD_SCENE")] RetNotInWorldScene = 522,
     [pbr::OriginalName("RET_ANY_GALLERY_STARTED")] RetAnyGalleryStarted = 523,
@@ -1161,65 +1463,237 @@ namespace Proto {
     [pbr::OriginalName("RET_LEVEL_TAG_SWITCH_IN_CD")] RetLevelTagSwitchInCd = 563,
     [pbr::OriginalName("RET_LEVEL_TAG_ALREADY_EXIST")] RetLevelTagAlreadyExist = 564,
     [pbr::OriginalName("RET_INVALID_AREA_ID")] RetInvalidAreaId = 565,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// 道具错误码 601 - 700
+    /// </summary>
     [pbr::OriginalName("RET_ITEM_NOT_EXIST")] RetItemNotExist = 601,
+    /// <summary>
+    /// 背包超出最大重量
+    /// </summary>
     [pbr::OriginalName("RET_PACK_EXCEED_MAX_WEIGHT")] RetPackExceedMaxWeight = 602,
+    /// <summary>
+    /// 道具不可丢弃
+    /// </summary>
     [pbr::OriginalName("RET_ITEM_NOT_DROPABLE")] RetItemNotDropable = 603,
+    /// <summary>
+    /// 道具不可使用
+    /// </summary>
     [pbr::OriginalName("RET_ITEM_NOT_USABLE")] RetItemNotUsable = 604,
+    /// <summary>
+    /// 道具使用数量非法
+    /// </summary>
     [pbr::OriginalName("RET_ITEM_INVALID_USE_COUNT")] RetItemInvalidUseCount = 605,
+    /// <summary>
+    /// 道具丢弃数量非法
+    /// </summary>
     [pbr::OriginalName("RET_ITEM_INVALID_DROP_COUNT")] RetItemInvalidDropCount = 606,
+    /// <summary>
+    /// 道具已经存在
+    /// </summary>
     [pbr::OriginalName("RET_ITEM_ALREADY_EXIST")] RetItemAlreadyExist = 607,
+    /// <summary>
+    /// 道具在冷却中
+    /// </summary>
     [pbr::OriginalName("RET_ITEM_IN_COOLDOWN")] RetItemInCooldown = 608,
+    /// <summary>
+    /// 道具数量不够
+    /// </summary>
     [pbr::OriginalName("RET_ITEM_COUNT_NOT_ENOUGH")] RetItemCountNotEnough = 609,
+    /// <summary>
+    /// 目标不合法
+    /// </summary>
     [pbr::OriginalName("RET_ITEM_INVALID_TARGET")] RetItemInvalidTarget = 610,
+    /// <summary>
+    /// 食谱不存在
+    /// </summary>
     [pbr::OriginalName("RET_RECIPE_NOT_EXIST")] RetRecipeNotExist = 611,
+    /// <summary>
+    /// 食谱尚未解锁
+    /// </summary>
     [pbr::OriginalName("RET_RECIPE_LOCKED")] RetRecipeLocked = 612,
+    /// <summary>
+    /// 食谱已经解锁
+    /// </summary>
     [pbr::OriginalName("RET_RECIPE_UNLOCKED")] RetRecipeUnlocked = 613,
+    /// <summary>
+    /// 超出队列上限
+    /// </summary>
     [pbr::OriginalName("RET_COMPOUND_QUEUE_FULL")] RetCompoundQueueFull = 614,
+    /// <summary>
+    /// 合成尚未完成
+    /// </summary>
     [pbr::OriginalName("RET_COMPOUND_NOT_FINISH")] RetCompoundNotFinish = 615,
+    /// <summary>
+    /// 邮件附件未领取
+    /// </summary>
     [pbr::OriginalName("RET_MAIL_ITEM_NOT_GET")] RetMailItemNotGet = 616,
+    /// <summary>
+    /// 道具数量超上限
+    /// </summary>
     [pbr::OriginalName("RET_ITEM_EXCEED_LIMIT")] RetItemExceedLimit = 617,
+    /// <summary>
+    /// 该角色不能使用此道具
+    /// </summary>
     [pbr::OriginalName("RET_AVATAR_CAN_NOT_USE")] RetAvatarCanNotUse = 618,
+    /// <summary>
+    /// 玩家等级不足不能使用
+    /// </summary>
     [pbr::OriginalName("RET_ITEM_NEED_PLAYER_LEVEL")] RetItemNeedPlayerLevel = 619,
+    /// <summary>
+    /// 食谱还不能自动QTE，未达到熟练度上限
+    /// </summary>
     [pbr::OriginalName("RET_RECIPE_NOT_AUTO_QTE")] RetRecipeNotAutoQte = 620,
+    /// <summary>
+    /// 合成系统没有空闲的生产线
+    /// </summary>
     [pbr::OriginalName("RET_COMPOUND_BUSY_QUEUE")] RetCompoundBusyQueue = 621,
+    /// <summary>
+    /// 金币不足
+    /// </summary>
     [pbr::OriginalName("RET_NEED_MORE_SCOIN")] RetNeedMoreScoin = 622,
+    /// <summary>
+    /// 找不到技能库
+    /// </summary>
     [pbr::OriginalName("RET_SKILL_DEPOT_NOT_FOUND")] RetSkillDepotNotFound = 623,
+    /// <summary>
+    /// 原石不足
+    /// </summary>
     [pbr::OriginalName("RET_HCOIN_NOT_ENOUGH")] RetHcoinNotEnough = 624,
+    /// <summary>
+    /// 摩拉不足
+    /// </summary>
     [pbr::OriginalName("RET_SCOIN_NOT_ENOUGH")] RetScoinNotEnough = 625,
+    /// <summary>
+    /// 原石超过最大数量
+    /// </summary>
     [pbr::OriginalName("RET_HCOIN_EXCEED_LIMIT")] RetHcoinExceedLimit = 626,
+    /// <summary>
+    /// 摩拉超过最大数量
+    /// </summary>
     [pbr::OriginalName("RET_SCOIN_EXCEED_LIMIT")] RetScoinExceedLimit = 627,
+    /// <summary>
+    /// 邮件已过期
+    /// </summary>
     [pbr::OriginalName("RET_MAIL_EXPIRED")] RetMailExpired = 628,
+    /// <summary>
+    /// 奖励已经领取过
+    /// </summary>
     [pbr::OriginalName("RET_REWARD_HAS_TAKEN")] RetRewardHasTaken = 629,
+    /// <summary>
+    /// 合成次数太多
+    /// </summary>
     [pbr::OriginalName("RET_COMBINE_COUNT_TOO_LARGE")] RetCombineCountTooLarge = 630,
+    /// <summary>
+    /// 交付的道具不对
+    /// </summary>
     [pbr::OriginalName("RET_GIVING_ITEM_WRONG")] RetGivingItemWrong = 631,
+    /// <summary>
+    /// 交付已完成
+    /// </summary>
     [pbr::OriginalName("RET_GIVING_IS_FINISHED")] RetGivingIsFinished = 632,
+    /// <summary>
+    /// 交付未激活
+    /// </summary>
     [pbr::OriginalName("RET_GIVING_NOT_ACTIVED")] RetGivingNotActived = 633,
+    /// <summary>
+    /// 锻造队列已满
+    /// </summary>
     [pbr::OriginalName("RET_FORGE_QUEUE_FULL")] RetForgeQueueFull = 634,
+    /// <summary>
+    /// 超过锻造队列容量上限
+    /// </summary>
     [pbr::OriginalName("RET_FORGE_QUEUE_CAPACITY")] RetForgeQueueCapacity = 635,
+    /// <summary>
+    /// 找不到锻造队列
+    /// </summary>
     [pbr::OriginalName("RET_FORGE_QUEUE_NOT_FOUND")] RetForgeQueueNotFound = 636,
+    /// <summary>
+    /// 锻造队列没有产出
+    /// </summary>
     [pbr::OriginalName("RET_FORGE_QUEUE_EMPTY")] RetForgeQueueEmpty = 637,
+    /// <summary>
+    /// 不支持该类物品
+    /// </summary>
     [pbr::OriginalName("RET_NOT_SUPPORT_ITEM")] RetNotSupportItem = 638,
+    /// <summary>
+    /// 材料为空
+    /// </summary>
     [pbr::OriginalName("RET_ITEM_EMPTY")] RetItemEmpty = 639,
+    /// <summary>
+    /// 虚拟道具数量超过限制
+    /// </summary>
     [pbr::OriginalName("RET_VIRTUAL_EXCEED_LIMIT")] RetVirtualExceedLimit = 640,
+    /// <summary>
+    /// 材料数量超过限制
+    /// </summary>
     [pbr::OriginalName("RET_MATERIAL_EXCEED_LIMIT")] RetMaterialExceedLimit = 641,
+    /// <summary>
+    /// 装备数量超过限制
+    /// </summary>
     [pbr::OriginalName("RET_EQUIP_EXCEED_LIMIT")] RetEquipExceedLimit = 642,
+    /// <summary>
+    /// 道具不应该有等级或突破等级
+    /// </summary>
     [pbr::OriginalName("RET_ITEM_SHOULD_HAVE_NO_LEVEL")] RetItemShouldHaveNoLevel = 643,
+    /// <summary>
+    /// 武器的突破等级超过了上限
+    /// </summary>
     [pbr::OriginalName("RET_WEAPON_PROMOTE_LEVEL_EXCEED_LIMIT")] RetWeaponPromoteLevelExceedLimit = 644,
+    /// <summary>
+    /// 武器等级和突破等级不一致
+    /// </summary>
     [pbr::OriginalName("RET_WEAPON_LEVEL_INVALID")] RetWeaponLevelInvalid = 645,
+    /// <summary>
+    /// 道具类型未知
+    /// </summary>
     [pbr::OriginalName("RET_UNKNOW_ITEM_TYPE")] RetUnknowItemType = 646,
+    /// <summary>
+    /// 道具数量为0
+    /// </summary>
     [pbr::OriginalName("RET_ITEM_COUNT_IS_ZERO")] RetItemCountIsZero = 647,
+    /// <summary>
+    /// 道具已过期
+    /// </summary>
     [pbr::OriginalName("RET_ITEM_IS_EXPIRED")] RetItemIsExpired = 648,
     [pbr::OriginalName("RET_ITEM_EXCEED_OUTPUT_LIMIT")] RetItemExceedOutputLimit = 649,
+    /// <summary>
+    /// 装备的等级比角色高
+    /// </summary>
     [pbr::OriginalName("RET_EQUIP_LEVEL_HIGHER")] RetEquipLevelHigher = 650,
+    /// <summary>
+    /// 不能脱下武器
+    /// </summary>
     [pbr::OriginalName("RET_EQUIP_CAN_NOT_WAKE_OFF_WEAPON")] RetEquipCanNotWakeOffWeapon = 651,
+    /// <summary>
+    /// 装备已经被穿戴
+    /// </summary>
     [pbr::OriginalName("RET_EQUIP_HAS_BEEN_WEARED")] RetEquipHasBeenWeared = 652,
+    /// <summary>
+    /// 装备中无法丢弃
+    /// </summary>
     [pbr::OriginalName("RET_EQUIP_WEARED_CANNOT_DROP")] RetEquipWearedCannotDrop = 653,
+    /// <summary>
+    /// 已到觉醒最大等级
+    /// </summary>
     [pbr::OriginalName("RET_AWAKEN_LEVEL_MAX")] RetAwakenLevelMax = 654,
     [pbr::OriginalName("RET_MCOIN_NOT_ENOUGH")] RetMcoinNotEnough = 655,
     [pbr::OriginalName("RET_MCOIN_EXCEED_LIMIT")] RetMcoinExceedLimit = 656,
+    /// <summary>
+    /// 树脂不足
+    /// </summary>
     [pbr::OriginalName("RET_RESIN_NOT_ENOUGH")] RetResinNotEnough = 660,
+    /// <summary>
+    /// 树脂超过最大数量
+    /// </summary>
     [pbr::OriginalName("RET_RESIN_EXCEED_LIMIT")] RetResinExceedLimit = 661,
+    /// <summary>
+    /// 树脂openstate关闭
+    /// </summary>
     [pbr::OriginalName("RET_RESIN_OPENSTATE_OFF")] RetResinOpenstateOff = 662,
+    /// <summary>
+    /// 树脂达到每日购买上限
+    /// </summary>
     [pbr::OriginalName("RET_RESIN_BOUGHT_COUNT_EXCEEDED")] RetResinBoughtCountExceeded = 663,
     [pbr::OriginalName("RET_RESIN_CARD_DAILY_REWARD_HAS_TAKEN")] RetResinCardDailyRewardHasTaken = 664,
     [pbr::OriginalName("RET_RESIN_CARD_EXPIRED")] RetResinCardExpired = 665,
@@ -1227,6 +1701,9 @@ namespace Proto {
     [pbr::OriginalName("RET_ATTACH_AVATAR_CD")] RetAttachAvatarCd = 667,
     [pbr::OriginalName("RET_AUTO_RECOVER_OPENSTATE_OFF")] RetAutoRecoverOpenstateOff = 668,
     [pbr::OriginalName("RET_AUTO_RECOVER_BOUGHT_COUNT_EXCEEDED")] RetAutoRecoverBoughtCountExceeded = 669,
+    /// <summary>
+    /// 使用道具加树脂时失败
+    /// </summary>
     [pbr::OriginalName("RET_RESIN_GAIN_FAILED")] RetResinGainFailed = 670,
     [pbr::OriginalName("RET_WIDGET_ORNAMENTS_TYPE_ERROR")] RetWidgetOrnamentsTypeError = 671,
     [pbr::OriginalName("RET_ALL_TARGET_SATIATION_FULL")] RetAllTargetSatiationFull = 672,
@@ -1258,34 +1735,111 @@ namespace Proto {
     [pbr::OriginalName("RET_BONUS_COUNT_EXCEED_DOUBLE_LIMIT")] RetBonusCountExceedDoubleLimit = 698,
     [pbr::OriginalName("RET_RELIQUARY_DECOMPOSE_PARAM_ERROR")] RetReliquaryDecomposeParamError = 699,
     [pbr::OriginalName("RET_ITEM_COMBINE_COUNT_NOT_ENOUGH")] RetItemCombineCountNotEnough = 700,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// 商店错误码 701 - 800
+    /// </summary>
     [pbr::OriginalName("RET_GOODS_NOT_EXIST")] RetGoodsNotExist = 701,
+    /// <summary>
+    /// 消耗材料不足
+    /// </summary>
     [pbr::OriginalName("RET_GOODS_MATERIAL_NOT_ENOUGH")] RetGoodsMaterialNotEnough = 702,
+    /// <summary>
+    /// 商品不在购买时间内
+    /// </summary>
     [pbr::OriginalName("RET_GOODS_NOT_IN_TIME")] RetGoodsNotInTime = 703,
+    /// <summary>
+    /// 商品购买次数不足
+    /// </summary>
     [pbr::OriginalName("RET_GOODS_BUY_NUM_NOT_ENOUGH")] RetGoodsBuyNumNotEnough = 704,
+    /// <summary>
+    /// 商品购买次数错误
+    /// </summary>
     [pbr::OriginalName("RET_GOODS_BUY_NUM_ERROR")] RetGoodsBuyNumError = 705,
+    /// <summary>
+    /// 商店未开放
+    /// </summary>
     [pbr::OriginalName("RET_SHOP_NOT_OPEN")] RetShopNotOpen = 706,
     [pbr::OriginalName("RET_SHOP_CONTENT_NOT_MATCH")] RetShopContentNotMatch = 707,
     [pbr::OriginalName("RET_SHOP_BATCH_BUY_SHOP_LIMIT")] RetShopBatchBuyShopLimit = 708,
     [pbr::OriginalName("RET_SHOP_BATCH_BUY_COUNT_LIMIT")] RetShopBatchBuyCountLimit = 709,
     [pbr::OriginalName("RET_CHAT_FORBIDDEN")] RetChatForbidden = 798,
+    /// <summary>
+    /// 聊天处于冷却中
+    /// </summary>
     [pbr::OriginalName("RET_CHAT_CD")] RetChatCd = 799,
+    /// <summary>
+    /// 聊天过于频繁
+    /// </summary>
     [pbr::OriginalName("RET_CHAT_FREQUENTLY")] RetChatFrequently = 800,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// 物件错误码 801 - 900
+    /// </summary>
     [pbr::OriginalName("RET_GADGET_NOT_EXIST")] RetGadgetNotExist = 801,
+    /// <summary>
+    /// 物件不可交互
+    /// </summary>
     [pbr::OriginalName("RET_GADGET_NOT_INTERACTIVE")] RetGadgetNotInteractive = 802,
+    /// <summary>
+    /// 物件不可采集
+    /// </summary>
     [pbr::OriginalName("RET_GADGET_NOT_GATHERABLE")] RetGadgetNotGatherable = 803,
+    /// <summary>
+    /// 宝箱被锁住
+    /// </summary>
     [pbr::OriginalName("RET_CHEST_IS_LOCKED")] RetChestIsLocked = 804,
+    /// <summary>
+    /// 物件创建失败
+    /// </summary>
     [pbr::OriginalName("RET_GADGET_CREATE_FAIL")] RetGadgetCreateFail = 805,
+    /// <summary>
+    /// 操作台选项不存在
+    /// </summary>
     [pbr::OriginalName("RET_WORKTOP_OPTION_NOT_EXIST")] RetWorktopOptionNotExist = 806,
+    /// <summary>
+    /// 领奖台未激活
+    /// </summary>
     [pbr::OriginalName("RET_GADGET_STATUE_NOT_ACTIVE")] RetGadgetStatueNotActive = 807,
+    /// <summary>
+    /// 已经领取过了
+    /// </summary>
     [pbr::OriginalName("RET_GADGET_STATUE_OPENED")] RetGadgetStatueOpened = 808,
+    /// <summary>
+    /// 玩家无资格打开BOSS宝箱(大世界boss宝箱记录boss死亡时周边的玩家列表)
+    /// </summary>
     [pbr::OriginalName("RET_BOSS_CHEST_NO_QUALIFICATION")] RetBossChestNoQualification = 809,
+    /// <summary>
+    /// boss宝箱生命期结束
+    /// </summary>
     [pbr::OriginalName("RET_BOSS_CHEST_LIFE_TIME_OVER")] RetBossChestLifeTimeOver = 810,
+    /// <summary>
+    /// boss宝箱本周领取数量已达上限
+    /// </summary>
     [pbr::OriginalName("RET_BOSS_CHEST_WEEK_NUM_LIMIT")] RetBossChestWeekNumLimit = 811,
+    /// <summary>
+    /// boss宝箱客机大世界等级小于主机大世界等级
+    /// </summary>
     [pbr::OriginalName("RET_BOSS_CHEST_GUEST_WORLD_LEVEL")] RetBossChestGuestWorldLevel = 812,
+    /// <summary>
+    /// 已经领取过该宝箱
+    /// </summary>
     [pbr::OriginalName("RET_BOSS_CHEST_HAS_TAKEN")] RetBossChestHasTaken = 813,
+    /// <summary>
+    /// 玩家无资格领取地脉之花宝箱
+    /// </summary>
     [pbr::OriginalName("RET_BLOSSOM_CHEST_NO_QUALIFICATION")] RetBlossomChestNoQualification = 814,
+    /// <summary>
+    /// 地脉之花宝箱生命期结束
+    /// </summary>
     [pbr::OriginalName("RET_BLOSSOM_CHEST_LIFE_TIME_OVER")] RetBlossomChestLifeTimeOver = 815,
+    /// <summary>
+    /// 地脉之花宝箱已领取
+    /// </summary>
     [pbr::OriginalName("RET_BLOSSOM_CHEST_HAS_TAKEN")] RetBlossomChestHasTaken = 816,
+    /// <summary>
+    /// 地脉之花宝箱客机大世界等级小于主机大世界等级
+    /// </summary>
     [pbr::OriginalName("RET_BLOSSOM_CHEST_GUEST_WORLD_LEVEL")] RetBlossomChestGuestWorldLevel = 817,
     [pbr::OriginalName("RET_MP_PLAY_REWARD_NO_QUALIFICATION")] RetMpPlayRewardNoQualification = 818,
     [pbr::OriginalName("RET_MP_PLAY_REWARD_HAS_TAKEN")] RetMpPlayRewardHasTaken = 819,
@@ -1303,11 +1857,30 @@ namespace Proto {
     [pbr::OriginalName("RET_GADGET_CUSTOM_COMBINATION_INVALID")] RetGadgetCustomCombinationInvalid = 831,
     [pbr::OriginalName("RET_DESHRET_OBELISK_DUPLICATE_INTERACT")] RetDeshretObeliskDuplicateInteract = 832,
     [pbr::OriginalName("RET_DESHRET_OBELISK_NO_AVAIL_CHEST")] RetDeshretObeliskNoAvailChest = 833,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// 活动错误码 860 - 900
+    /// </summary>
     [pbr::OriginalName("RET_ACTIVITY_CLOSE")] RetActivityClose = 860,
+    /// <summary>
+    /// 材料和活动要求的不符合
+    /// </summary>
     [pbr::OriginalName("RET_ACTIVITY_ITEM_ERROR")] RetActivityItemError = 861,
+    /// <summary>
+    /// 玩家贡献值不够
+    /// </summary>
     [pbr::OriginalName("RET_ACTIVITY_CONTRIBUTION_NOT_ENOUGH")] RetActivityContributionNotEnough = 862,
+    /// <summary>
+    /// 海灯节阶段尚未完成
+    /// </summary>
     [pbr::OriginalName("RET_SEA_LAMP_PHASE_NOT_FINISH")] RetSeaLampPhaseNotFinish = 863,
+    /// <summary>
+    /// 海灯节放花灯太多超出今日上限
+    /// </summary>
     [pbr::OriginalName("RET_SEA_LAMP_FLY_NUM_LIMIT")] RetSeaLampFlyNumLimit = 864,
+    /// <summary>
+    /// 放花灯敏感字
+    /// </summary>
     [pbr::OriginalName("RET_SEA_LAMP_FLY_LAMP_WORD_ILLEGAL")] RetSeaLampFlyLampWordIllegal = 865,
     [pbr::OriginalName("RET_ACTIVITY_WATCHER_REWARD_TAKEN")] RetActivityWatcherRewardTaken = 866,
     [pbr::OriginalName("RET_ACTIVITY_WATCHER_REWARD_NOT_FINISHED")] RetActivityWatcherRewardNotFinished = 867,
@@ -1340,35 +1913,128 @@ namespace Proto {
     [pbr::OriginalName("RET_ACTIVITY_AVATAR_REWARD_NOT_OPEN")] RetActivityAvatarRewardNotOpen = 898,
     [pbr::OriginalName("RET_ACTIVITY_AVATAR_REWARD_HAS_TAKEN")] RetActivityAvatarRewardHasTaken = 899,
     [pbr::OriginalName("RET_ARENA_ACTIVITY_ALREADY_STARTED")] RetArenaActivityAlreadyStarted = 900,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// 技能错误码 901 - 1000
+    /// </summary>
     [pbr::OriginalName("RET_TALENT_ALREAY_UNLOCKED")] RetTalentAlreayUnlocked = 901,
+    /// <summary>
+    /// 前置天赋未解锁
+    /// </summary>
     [pbr::OriginalName("RET_PREV_TALENT_NOT_UNLOCKED")] RetPrevTalentNotUnlocked = 902,
+    /// <summary>
+    /// 大天赋点不够
+    /// </summary>
     [pbr::OriginalName("RET_BIG_TALENT_POINT_NOT_ENOUGH")] RetBigTalentPointNotEnough = 903,
+    /// <summary>
+    /// 小天赋点不够
+    /// </summary>
     [pbr::OriginalName("RET_SMALL_TALENT_POINT_NOT_ENOUGH")] RetSmallTalentPointNotEnough = 904,
+    /// <summary>
+    /// 得意技已获得
+    /// </summary>
     [pbr::OriginalName("RET_PROUD_SKILL_ALREADY_GOT")] RetProudSkillAlreadyGot = 905,
+    /// <summary>
+    /// 前置得意技未获得
+    /// </summary>
     [pbr::OriginalName("RET_PREV_PROUD_SKILL_NOT_GET")] RetPrevProudSkillNotGet = 906,
+    /// <summary>
+    /// 技能已到最大等级
+    /// </summary>
     [pbr::OriginalName("RET_PROUD_SKILL_MAX_LEVEL")] RetProudSkillMaxLevel = 907,
+    /// <summary>
+    /// 找不到候选技能库
+    /// </summary>
     [pbr::OriginalName("RET_CANDIDATE_SKILL_DEPOT_ID_NOT_FIND")] RetCandidateSkillDepotIdNotFind = 910,
+    /// <summary>
+    /// 技能库ID相同
+    /// </summary>
     [pbr::OriginalName("RET_SKILL_DEPOT_IS_THE_SAME")] RetSkillDepotIsTheSame = 911,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// 怪物错误码 1001 - 1100
+    /// </summary>
     [pbr::OriginalName("RET_MONSTER_NOT_EXIST")] RetMonsterNotExist = 1001,
+    /// <summary>
+    /// 创建怪物失败
+    /// </summary>
     [pbr::OriginalName("RET_MONSTER_CREATE_FAIL")] RetMonsterCreateFail = 1002,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// 副本错误码 1101 - 1200
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_ENTER_FAIL")] RetDungeonEnterFail = 1101,
+    /// <summary>
+    /// 副本退出失败
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_QUIT_FAIL")] RetDungeonQuitFail = 1102,
+    /// <summary>
+    /// 副本进入次数超过当日最大次数
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_ENTER_EXCEED_DAY_COUNT")] RetDungeonEnterExceedDayCount = 1103,
+    /// <summary>
+    /// 副本复活次数超过最大次数
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_REVIVE_EXCEED_MAX_COUNT")] RetDungeonReviveExceedMaxCount = 1104,
+    /// <summary>
+    /// 副本复活失败
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_REVIVE_FAIL")] RetDungeonReviveFail = 1105,
+    /// <summary>
+    /// 副本未成功
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_NOT_SUCCEED")] RetDungeonNotSucceed = 1106,
+    /// <summary>
+    /// 副本不可取消
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_CAN_NOT_CANCEL")] RetDungeonCanNotCancel = 1107,
+    /// <summary>
+    /// 副本已经结算
+    /// </summary>
     [pbr::OriginalName("RET_DEST_DUNGEON_SETTLED")] RetDestDungeonSettled = 1108,
+    /// <summary>
+    /// 队伍已满
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_CANDIDATE_TEAM_IS_FULL")] RetDungeonCandidateTeamIsFull = 1109,
+    /// <summary>
+    /// 队伍已解散
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_CANDIDATE_TEAM_IS_DISMISS")] RetDungeonCandidateTeamIsDismiss = 1110,
+    /// <summary>
+    /// 队伍有人未准备
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_CANDIDATE_TEAM_NOT_ALL_READY")] RetDungeonCandidateTeamNotAllReady = 1111,
+    /// <summary>
+    /// 队伍有重复的角色
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_CANDIDATE_TEAM_HAS_REPEAT_AVATAR")] RetDungeonCandidateTeamHasRepeatAvatar = 1112,
+    /// <summary>
+    /// 未单人通关
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_CANDIDATE_NOT_SINGEL_PASS")] RetDungeonCandidateNotSingelPass = 1113,
+    /// <summary>
+    /// 重新挑战需要所有玩家都死亡
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_REPLAY_NEED_ALL_PLAYER_DIE")] RetDungeonReplayNeedAllPlayerDie = 1114,
+    /// <summary>
+    /// 重新挑战仍然有复活次数
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_REPLAY_HAS_REVIVE_COUNT")] RetDungeonReplayHasReviveCount = 1115,
+    /// <summary>
+    /// 副本中只剩下自己
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_OTHERS_LEAVE")] RetDungeonOthersLeave = 1116,
+    /// <summary>
+    /// 冒险等级限制
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_ENTER_LEVEL_LIMIT")] RetDungeonEnterLevelLimit = 1117,
+    /// <summary>
+    /// 联机模式不能进入剧情本
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_CANNOT_ENTER_PLOT_IN_MP")] RetDungeonCannotEnterPlotInMp = 1118,
+    /// <summary>
+    /// 副本中分支掉落到了上限
+    /// </summary>
     [pbr::OriginalName("RET_DUNGEON_DROP_SUBFIELD_LIMIT")] RetDungeonDropSubfieldLimit = 1119,
     [pbr::OriginalName("RET_DUNGEON_BE_INVITE_PLAYER_AVATAR_ALL_DIE")] RetDungeonBeInvitePlayerAvatarAllDie = 1120,
     [pbr::OriginalName("RET_DUNGEON_CANNOT_KICK")] RetDungeonCannotKick = 1121,
@@ -1377,22 +2043,74 @@ namespace Proto {
     [pbr::OriginalName("RET_DUNGEON_GUEST_QUIT_DUNGEON")] RetDungeonGuestQuitDungeon = 1124,
     [pbr::OriginalName("RET_DUNGEON_TICKET_FAIL")] RetDungeonTicketFail = 1125,
     [pbr::OriginalName("RET_CUR_DUNGEON_SETTLED")] RetCurDungeonSettled = 1126,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// 联机错误码 1201 - 1300
+    /// </summary>
     [pbr::OriginalName("RET_MP_NOT_IN_MY_WORLD")] RetMpNotInMyWorld = 1201,
+    /// <summary>
+    /// 联机模式中，无法进行该操作
+    /// </summary>
     [pbr::OriginalName("RET_MP_IN_MP_MODE")] RetMpInMpMode = 1202,
+    /// <summary>
+    /// 场景已经满员
+    /// </summary>
     [pbr::OriginalName("RET_MP_SCENE_IS_FULL")] RetMpSceneIsFull = 1203,
+    /// <summary>
+    /// 目标不能进入联机状态
+    /// </summary>
     [pbr::OriginalName("RET_MP_MODE_NOT_AVAILABLE")] RetMpModeNotAvailable = 1204,
+    /// <summary>
+    /// 玩家不允许加入了
+    /// </summary>
     [pbr::OriginalName("RET_MP_PLAYER_NOT_ENTERABLE")] RetMpPlayerNotEnterable = 1205,
+    /// <summary>
+    /// 特定任务未完成，不能进入他人世界
+    /// </summary>
     [pbr::OriginalName("RET_MP_QUEST_BLOCK_MP")] RetMpQuestBlockMp = 1206,
+    /// <summary>
+    /// 身处房间中，不能进入他人世界
+    /// </summary>
     [pbr::OriginalName("RET_MP_IN_ROOM_SCENE")] RetMpInRoomScene = 1207,
+    /// <summary>
+    /// 大世界已满人
+    /// </summary>
     [pbr::OriginalName("RET_MP_WORLD_IS_FULL")] RetMpWorldIsFull = 1208,
+    /// <summary>
+    /// 玩家不允许进入
+    /// </summary>
     [pbr::OriginalName("RET_MP_PLAYER_NOT_ALLOW_ENTER")] RetMpPlayerNotAllowEnter = 1209,
+    /// <summary>
+    /// 主机已经掉线
+    /// </summary>
     [pbr::OriginalName("RET_MP_PLAYER_DISCONNECTED")] RetMpPlayerDisconnected = 1210,
+    /// <summary>
+    /// 不在联机模式中
+    /// </summary>
     [pbr::OriginalName("RET_MP_NOT_IN_MP_MODE")] RetMpNotInMpMode = 1211,
+    /// <summary>
+    /// 主机尚未进入大世界
+    /// </summary>
     [pbr::OriginalName("RET_MP_OWNER_NOT_ENTER")] RetMpOwnerNotEnter = 1212,
+    /// <summary>
+    /// 允许进入大世界的玩家已满
+    /// </summary>
     [pbr::OriginalName("RET_MP_ALLOW_ENTER_PLAYER_FULL")] RetMpAllowEnterPlayerFull = 1213,
+    /// <summary>
+    /// 目标玩家在切换场景(传送或进入副本)
+    /// </summary>
     [pbr::OriginalName("RET_MP_TARGET_PLAYER_IN_TRANSFER")] RetMpTargetPlayerInTransfer = 1214,
+    /// <summary>
+    /// 目标玩家正在进入别人的世界
+    /// </summary>
     [pbr::OriginalName("RET_MP_TARGET_ENTERING_OTHER")] RetMpTargetEnteringOther = 1215,
+    /// <summary>
+    /// 有其他玩家增加进入自己的大世界
+    /// </summary>
     [pbr::OriginalName("RET_MP_OTHER_ENTERING")] RetMpOtherEntering = 1216,
+    /// <summary>
+    /// 主机在剧情本不能进入
+    /// </summary>
     [pbr::OriginalName("RET_MP_ENTER_MAIN_PLAYER_IN_PLOT")] RetMpEnterMainPlayerInPlot = 1217,
     [pbr::OriginalName("RET_MP_NOT_PS_PLAYER")] RetMpNotPsPlayer = 1218,
     [pbr::OriginalName("RET_MP_PLAY_NOT_ACTIVE")] RetMpPlayNotActive = 1219,
@@ -1427,15 +2145,46 @@ namespace Proto {
     [pbr::OriginalName("RET_MP_IN_SINGLE_SCENE")] RetMpInSingleScene = 1249,
     [pbr::OriginalName("RET_MP_REPLY_NO_VALID_AVATAR")] RetMpReplyNoValidAvatar = 1250,
     [pbr::OriginalName("RET_MP_IS_NOT_IN_TRANSFER_GUARD")] RetMpIsNotInTransferGuard = 1251,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// 邮件错误码 1301 - 1400
+    /// </summary>
     [pbr::OriginalName("RET_MAIL_PARA_ERR")] RetMailParaErr = 1301,
+    /// <summary>
+    /// 邮件数量已满
+    /// </summary>
     [pbr::OriginalName("RET_MAIL_MAX_NUM")] RetMailMaxNum = 1302,
+    /// <summary>
+    /// 邮件附件数量过多
+    /// </summary>
     [pbr::OriginalName("RET_MAIL_ITEM_NUM_EXCEED")] RetMailItemNumExceed = 1303,
+    /// <summary>
+    /// 邮件标题长度超出限制
+    /// </summary>
     [pbr::OriginalName("RET_MAIL_TITLE_LEN_EXCEED")] RetMailTitleLenExceed = 1304,
+    /// <summary>
+    /// 邮件正文长度超出限制
+    /// </summary>
     [pbr::OriginalName("RET_MAIL_CONTENT_LEN_EXCEED")] RetMailContentLenExceed = 1305,
+    /// <summary>
+    /// 邮件发件人长度超出限制
+    /// </summary>
     [pbr::OriginalName("RET_MAIL_SENDER_LEN_EXCEED")] RetMailSenderLenExceed = 1306,
+    /// <summary>
+    /// 邮件消息解析错误
+    /// </summary>
     [pbr::OriginalName("RET_MAIL_PARSE_PACKET_FAIL")] RetMailParsePacketFail = 1307,
+    /// <summary>
+    /// 缓存的离线消息太多
+    /// </summary>
     [pbr::OriginalName("RET_OFFLINE_MSG_MAX_NUM")] RetOfflineMsgMaxNum = 1308,
+    /// <summary>
+    /// ticket关联的消息已经发送
+    /// </summary>
     [pbr::OriginalName("RET_OFFLINE_MSG_SAME_TICKET")] RetOfflineMsgSameTicket = 1309,
+    /// <summary>
+    /// 找不到excel邮件类型（平台发邮件回复）
+    /// </summary>
     [pbr::OriginalName("RET_MAIL_EXCEL_MAIL_TYPE_ERROR")] RetMailExcelMailTypeError = 1310,
     [pbr::OriginalName("RET_MAIL_CANNOT_SEND_MCOIN")] RetMailCannotSendMcoin = 1311,
     [pbr::OriginalName("RET_MAIL_HCOIN_EXCEED_LIMIT")] RetMailHcoinExceedLimit = 1312,
@@ -1448,42 +2197,138 @@ namespace Proto {
     [pbr::OriginalName("RET_MAIL_TICKET_IS_EMPTY")] RetMailTicketIsEmpty = 1319,
     [pbr::OriginalName("RET_MAIL_TRANSACTION_IS_EMPTY")] RetMailTransactionIsEmpty = 1320,
     [pbr::OriginalName("RET_MAIL_DELETE_COLLECTED")] RetMailDeleteCollected = 1321,
+    /// <summary>
+    /// 固定事件尚未完成
+    /// </summary>
     [pbr::OriginalName("RET_DAILY_TASK_NOT_FINISH")] RetDailyTaskNotFinish = 1330,
+    /// <summary>
+    /// 已经领取了
+    /// </summary>
     [pbr::OriginalName("RET_DAILY_TAKS_HAS_TAKEN")] RetDailyTaksHasTaken = 1331,
     [pbr::OriginalName("RET_SOCIAL_OFFLINE_MSG_NUM_EXCEED")] RetSocialOfflineMsgNumExceed = 1332,
     [pbr::OriginalName("RET_DAILY_TASK_FILTER_CITY_NOT_OPEN")] RetDailyTaskFilterCityNotOpen = 1333,
+    /// <summary>
+    /// //////////////////////////////////////////////////////
+    /// 扭蛋错误码 1401 - 1500
+    /// </summary>
     [pbr::OriginalName("RET_GACHA_INAVAILABLE")] RetGachaInavailable = 1401,
+    /// <summary>
+    /// GACHA_RANDOM不匹配
+    /// </summary>
     [pbr::OriginalName("RET_GACHA_RANDOM_NOT_MATCH")] RetGachaRandomNotMatch = 1402,
+    /// <summary>
+    /// GACHA排期不一致
+    /// </summary>
     [pbr::OriginalName("RET_GACHA_SCHEDULE_NOT_MATCH")] RetGachaScheduleNotMatch = 1403,
+    /// <summary>
+    /// GACHA次数不合法
+    /// </summary>
     [pbr::OriginalName("RET_GACHA_INVALID_TIMES")] RetGachaInvalidTimes = 1404,
+    /// <summary>
+    /// GACHA代币不足
+    /// </summary>
     [pbr::OriginalName("RET_GACHA_COST_ITEM_NOT_ENOUGH")] RetGachaCostItemNotEnough = 1405,
+    /// <summary>
+    /// GACHA次数不足
+    /// </summary>
     [pbr::OriginalName("RET_GACHA_TIMES_LIMIT")] RetGachaTimesLimit = 1406,
     [pbr::OriginalName("RET_GACHA_WISH_SAME_ITEM")] RetGachaWishSameItem = 1407,
     [pbr::OriginalName("RET_GACHA_WISH_INVALID_ITEM")] RetGachaWishInvalidItem = 1408,
     [pbr::OriginalName("RET_GACHA_MINORS_TIMES_LIMIT")] RetGachaMinorsTimesLimit = 1409,
     [pbr::OriginalName("RET_GACHA_GENERAL_TIMES_LIMIT")] RetGachaGeneralTimesLimit = 1410,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// 调查错误码 1501 - 1520
+    /// </summary>
     [pbr::OriginalName("RET_INVESTIGAITON_NOT_IN_PROGRESS")] RetInvestigaitonNotInProgress = 1501,
+    /// <summary>
+    /// 调查未完成
+    /// </summary>
     [pbr::OriginalName("RET_INVESTIGAITON_UNCOMPLETE")] RetInvestigaitonUncomplete = 1502,
+    /// <summary>
+    /// 调查奖励已领取
+    /// </summary>
     [pbr::OriginalName("RET_INVESTIGAITON_REWARD_TAKEN")] RetInvestigaitonRewardTaken = 1503,
+    /// <summary>
+    /// 调查目标任务状态错误
+    /// </summary>
     [pbr::OriginalName("RET_INVESTIGAITON_TARGET_STATE_ERROR")] RetInvestigaitonTargetStateError = 1504,
+    /// <summary>
+    /// 找不到推送消息
+    /// </summary>
     [pbr::OriginalName("RET_PUSH_TIPS_NOT_FOUND")] RetPushTipsNotFound = 1505,
+    /// <summary>
+    /// 找不到签到记录
+    /// </summary>
     [pbr::OriginalName("RET_SIGN_IN_RECORD_NOT_FOUND")] RetSignInRecordNotFound = 1506,
+    /// <summary>
+    /// 今日已签到过
+    /// </summary>
     [pbr::OriginalName("RET_ALREADY_HAVE_SIGNED_IN")] RetAlreadyHaveSignedIn = 1507,
+    /// <summary>
+    /// 未达成签到开启条件
+    /// </summary>
     [pbr::OriginalName("RET_SIGN_IN_COND_NOT_SATISFIED")] RetSignInCondNotSatisfied = 1508,
+    /// <summary>
+    /// 送角色活动奖励未满足条件或已领取
+    /// </summary>
     [pbr::OriginalName("RET_BONUS_ACTIVITY_NOT_UNREWARDED")] RetBonusActivityNotUnrewarded = 1509,
+    /// <summary>
+    /// 签到重复领奖
+    /// </summary>
     [pbr::OriginalName("RET_SIGN_IN_REWARDED")] RetSignInRewarded = 1510,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// 爬塔错误码 1521 - 1540
+    /// </summary>
     [pbr::OriginalName("RET_TOWER_NOT_OPEN")] RetTowerNotOpen = 1521,
+    /// <summary>
+    /// 在暂离状态
+    /// </summary>
     [pbr::OriginalName("RET_TOWER_HAVE_DAILY_RECORD")] RetTowerHaveDailyRecord = 1522,
+    /// <summary>
+    /// 不在暂离状态，需要先选队伍
+    /// </summary>
     [pbr::OriginalName("RET_TOWER_NOT_RECORD")] RetTowerNotRecord = 1523,
+    /// <summary>
+    /// 在暂离状态，需要先放弃进度
+    /// </summary>
     [pbr::OriginalName("RET_TOWER_HAVE_RECORD")] RetTowerHaveRecord = 1524,
+    /// <summary>
+    /// 爬塔队伍数量不对
+    /// </summary>
     [pbr::OriginalName("RET_TOWER_TEAM_NUM_ERROR")] RetTowerTeamNumError = 1525,
+    /// <summary>
+    /// 爬塔层未开放
+    /// </summary>
     [pbr::OriginalName("RET_TOWER_FLOOR_NOT_OPEN")] RetTowerFloorNotOpen = 1526,
+    /// <summary>
+    /// 没有星级奖励可以领取
+    /// </summary>
     [pbr::OriginalName("RET_TOWER_NO_FLOOR_STAR_RECORD")] RetTowerNoFloorStarRecord = 1527,
+    /// <summary>
+    /// 已经选择了关卡增益
+    /// </summary>
     [pbr::OriginalName("RET_ALREADY_HAS_TOWER_BUFF")] RetAlreadyHasTowerBuff = 1528,
+    /// <summary>
+    /// 重复进入关卡
+    /// </summary>
     [pbr::OriginalName("RET_DUPLICATE_ENTER_LEVEL")] RetDuplicateEnterLevel = 1529,
+    /// <summary>
+    /// 不在爬塔关卡内
+    /// </summary>
     [pbr::OriginalName("RET_NOT_IN_TOWER_LEVEL")] RetNotInTowerLevel = 1530,
+    /// <summary>
+    /// 爬塔关卡内不能换人或使用道具
+    /// </summary>
     [pbr::OriginalName("RET_IN_TOWER_LEVEL")] RetInTowerLevel = 1531,
+    /// <summary>
+    /// 上一层还没打完
+    /// </summary>
     [pbr::OriginalName("RET_TOWER_PREV_FLOOR_NOT_FINISH")] RetTowerPrevFloorNotFinish = 1532,
+    /// <summary>
+    /// 星数不足不能进下一层
+    /// </summary>
     [pbr::OriginalName("RET_TOWER_STAR_NOT_ENOUGH")] RetTowerStarNotEnough = 1533,
     [pbr::OriginalName("RET_BATTLE_PASS_NO_SCHEDULE")] RetBattlePassNoSchedule = 1541,
     [pbr::OriginalName("RET_BATTLE_PASS_HAS_BUYED")] RetBattlePassHasBuyed = 1542,
@@ -1513,15 +2358,46 @@ namespace Proto {
     [pbr::OriginalName("RET_WIDGET_LIGHT_STONE_ENERGY_NOT_ENOUGH")] RetWidgetLightStoneEnergyNotEnough = 1597,
     [pbr::OriginalName("RET_WIDGET_TOY_CRYSTAL_ENERGY_NOT_ENOUGH")] RetWidgetToyCrystalEnergyNotEnough = 1598,
     [pbr::OriginalName("RET_WIDGET_LIGHT_STONE_LEVEL_NOT_ENOUGH")] RetWidgetLightStoneLevelNotEnough = 1599,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// 内部服务错误码 2001 - 2100
+    /// </summary>
     [pbr::OriginalName("RET_UID_NOT_EXIST")] RetUidNotExist = 2001,
+    /// <summary>
+    /// 玩家信息解析失败
+    /// </summary>
     [pbr::OriginalName("RET_PARSE_BIN_ERROR")] RetParseBinError = 2002,
+    /// <summary>
+    /// 账号信息不存在
+    /// </summary>
     [pbr::OriginalName("RET_ACCOUNT_INFO_NOT_EXIST")] RetAccountInfoNotExist = 2003,
+    /// <summary>
+    /// 订单信息不存在
+    /// </summary>
     [pbr::OriginalName("RET_ORDER_INFO_NOT_EXIST")] RetOrderInfoNotExist = 2004,
+    /// <summary>
+    /// 获取msql快照分页失败
+    /// </summary>
     [pbr::OriginalName("RET_SNAPSHOT_INDEX_ERROR")] RetSnapshotIndexError = 2005,
+    /// <summary>
+    /// 邮件请勿重复发送
+    /// </summary>
     [pbr::OriginalName("RET_MAIL_HAS_BEEN_SENT")] RetMailHasBeenSent = 2006,
+    /// <summary>
+    /// 产品配置不存在
+    /// </summary>
     [pbr::OriginalName("RET_PRODUCT_NOT_EXIST")] RetProductNotExist = 2007,
+    /// <summary>
+    /// 存在未完成的订单
+    /// </summary>
     [pbr::OriginalName("RET_UNFINISH_ORDER")] RetUnfinishOrder = 2008,
+    /// <summary>
+    /// 通用id不存在
+    /// </summary>
     [pbr::OriginalName("RET_ID_NOT_EXIST")] RetIdNotExist = 2009,
+    /// <summary>
+    /// 订单交易时间过于久远
+    /// </summary>
     [pbr::OriginalName("RET_ORDER_TRADE_EARLY")] RetOrderTradeEarly = 2010,
     [pbr::OriginalName("RET_ORDER_FINISHED")] RetOrderFinished = 2011,
     [pbr::OriginalName("RET_GAMESERVER_VERSION_WRONG")] RetGameserverVersionWrong = 2012,
@@ -1529,21 +2405,66 @@ namespace Proto {
     [pbr::OriginalName("RET_CONCERT_PRODUCT_OBTAIN_LIMIT")] RetConcertProductObtainLimit = 2014,
     [pbr::OriginalName("RET_CONCERT_PRODUCT_TICKET_DUPLICATED")] RetConcertProductTicketDuplicated = 2015,
     [pbr::OriginalName("RET_CONCERT_PRODUCT_TICKET_EMPTY")] RetConcertProductTicketEmpty = 2016,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// redis错误码 5001 - 5100
+    /// </summary>
     [pbr::OriginalName("RET_REDIS_MODIFIED")] RetRedisModified = 5001,
     [pbr::OriginalName("RET_REDIS_UID_NOT_EXIST")] RetRedisUidNotExist = 5002,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// pathfinding错误码 6001 - 6100
+    /// </summary>
     [pbr::OriginalName("RET_PATHFINDING_DATA_NOT_EXIST")] RetPathfindingDataNotExist = 6001,
+    /// <summary>
+    /// 目标点不合法
+    /// </summary>
     [pbr::OriginalName("RET_PATHFINDING_DESTINATION_NOT_EXIST")] RetPathfindingDestinationNotExist = 6002,
+    /// <summary>
+    /// 错误的场景id
+    /// </summary>
     [pbr::OriginalName("RET_PATHFINDING_ERROR_SCENE")] RetPathfindingErrorScene = 6003,
     [pbr::OriginalName("RET_PATHFINDING_SCENE_DATA_LOADING")] RetPathfindingSceneDataLoading = 6004,
+    /// <summary>
+    /// /////////////////////////////////////////////////////
+    /// 社交错误码 7001 - 7100
+    /// </summary>
     [pbr::OriginalName("RET_FRIEND_COUNT_EXCEEDED")] RetFriendCountExceeded = 7001,
+    /// <summary>
+    /// 搜索uid不存在
+    /// </summary>
     [pbr::OriginalName("RET_PLAYER_NOT_EXIST")] RetPlayerNotExist = 7002,
+    /// <summary>
+    /// 已向该用户申请添加好友
+    /// </summary>
     [pbr::OriginalName("RET_ALREADY_SENT_ADD_REQUEST")] RetAlreadySentAddRequest = 7003,
+    /// <summary>
+    /// 未处理好友申请已达上限
+    /// </summary>
     [pbr::OriginalName("RET_ASK_FRIEND_LIST_FULL")] RetAskFriendListFull = 7004,
+    /// <summary>
+    /// 玩家已是好友
+    /// </summary>
     [pbr::OriginalName("RET_PLAYER_ALREADY_IS_FRIEND")] RetPlayerAlreadyIsFriend = 7005,
+    /// <summary>
+    /// 玩家不存在于请求好友列表
+    /// </summary>
     [pbr::OriginalName("RET_PLAYER_NOT_ASK_FRIEND")] RetPlayerNotAskFriend = 7006,
+    /// <summary>
+    /// 对方好友已达上限
+    /// </summary>
     [pbr::OriginalName("RET_TARGET_FRIEND_COUNT_EXCEED")] RetTargetFriendCountExceed = 7007,
+    /// <summary>
+    /// 不是好友关系
+    /// </summary>
     [pbr::OriginalName("RET_NOT_FRIEND")] RetNotFriend = 7008,
+    /// <summary>
+    /// 生日不能重复设置
+    /// </summary>
     [pbr::OriginalName("RET_BIRTHDAY_CANNOT_BE_SET_TWICE")] RetBirthdayCannotBeSetTwice = 7009,
+    /// <summary>
+    /// 不能加自己好友
+    /// </summary>
     [pbr::OriginalName("RET_CANNOT_ADD_SELF_FRIEND")] RetCannotAddSelfFriend = 7010,
     [pbr::OriginalName("RET_SIGNATURE_ILLEGAL")] RetSignatureIllegal = 7011,
     [pbr::OriginalName("RET_PS_PLAYER_CANNOT_ADD_FRIENDS")] RetPsPlayerCannotAddFriends = 7012,

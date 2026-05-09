@@ -399,23 +399,75 @@ namespace Proto {
 
   }
   #region Enums
+  /// <summary>
+  /// Ability Head, 记录当前的ability类别，argumenttype是none时候，head中的localid一定不是INVOCATION_META_LOCALID(255)，表示要做action或者是mixin(每个mixin自己startrecordmixin相关的东西放过去)
+  /// 有的argumenttype情况下还需要格外的参数定义，就定义在abilityinvoke的abilitydata中
+  /// </summary>
   public enum AbilityInvokeArgument {
     [pbr::OriginalName("ABILITY_NONE")] AbilityNone = 0,
+    /// <summary>
+    /// 操作modifier
+    /// </summary>
     [pbr::OriginalName("ABILITY_META_MODIFIER_CHANGE")] AbilityMetaModifierChange = 1,
+    /// <summary>
+    /// remote请求操作其他单位上的modifier
+    /// </summary>
     [pbr::OriginalName("ABILITY_META_COMMAND_MODIFIER_CHANGE_REQUEST")] AbilityMetaCommandModifierChangeRequest = 2,
+    /// <summary>
+    /// 设置ability上的special float
+    /// </summary>
     [pbr::OriginalName("ABILITY_META_SPECIAL_FLOAT_ARGUMENT")] AbilityMetaSpecialFloatArgument = 3,
+    /// <summary>
+    /// 设置ability的overridemap的键值对
+    /// </summary>
     [pbr::OriginalName("ABILITY_META_OVERRIDE_PARAM")] AbilityMetaOverrideParam = 4,
+    /// <summary>
+    /// 清理ability的overridemap的指定键
+    /// </summary>
     [pbr::OriginalName("ABILITY_META_CLEAR_OVERRIDE_PARAM")] AbilityMetaClearOverrideParam = 5,
+    /// <summary>
+    /// 重置ability的overridemap
+    /// </summary>
     [pbr::OriginalName("ABILITY_META_REINIT_OVERRIDEMAP")] AbilityMetaReinitOverridemap = 6,
+    /// <summary>
+    /// 设置ability的globalvalue
+    /// </summary>
     [pbr::OriginalName("ABILITY_META_GLOBAL_FLOAT_VALUE")] AbilityMetaGlobalFloatValue = 7,
+    /// <summary>
+    /// 清除ability的globalvalue
+    /// </summary>
     [pbr::OriginalName("ABILITY_META_CLEAR_GLOBAL_FLOAT_VALUE")] AbilityMetaClearGlobalFloatValue = 8,
+    /// <summary>
+    /// 设置ability的元素强度
+    /// </summary>
     [pbr::OriginalName("ABILITY_META_ABILITY_ELEMENT_STRENGTH")] AbilityMetaAbilityElementStrength = 9,
+    /// <summary>
+    /// remote请求authority添加或者触发技能
+    /// </summary>
     [pbr::OriginalName("ABILITY_META_ADD_OR_GET_ABILITY_AND_TRIGGER")] AbilityMetaAddOrGetAbilityAndTrigger = 10,
+    /// <summary>
+    /// 设置技能进入失效的状态
+    /// </summary>
     [pbr::OriginalName("ABILITY_META_SET_KILLED_SETATE")] AbilityMetaSetKilledSetate = 11,
+    /// <summary>
+    /// 设置ability的trigger
+    /// </summary>
     [pbr::OriginalName("ABILITY_META_SET_ABILITY_TRIGGER")] AbilityMetaSetAbilityTrigger = 12,
+    /// <summary>
+    /// 添加ability
+    /// </summary>
     [pbr::OriginalName("ABILITY_META_ADD_NEW_ABILITY")] AbilityMetaAddNewAbility = 13,
+    /// <summary>
+    /// 移除ability
+    /// </summary>
     [pbr::OriginalName("ABILITY_META_REMOVE_ABILITY")] AbilityMetaRemoveAbility = 14,
+    /// <summary>
+    /// 设置modifier的applymodifierentityid
+    /// </summary>
     [pbr::OriginalName("ABILITY_META_SET_MODIFIER_APPLY_ENTITY")] AbilityMetaSetModifierApplyEntity = 15,
+    /// <summary>
+    /// modifier的ElementDurablity变化
+    /// </summary>
     [pbr::OriginalName("ABILITY_META_MODIFIER_DURABILITY_CHANGE")] AbilityMetaModifierDurabilityChange = 16,
     [pbr::OriginalName("ABILITY_META_ELEMENT_REACTION_VISUAL")] AbilityMetaElementReactionVisual = 17,
     [pbr::OriginalName("ABILITY_META_SET_POSE_PARAMETER")] AbilityMetaSetPoseParameter = 18,
@@ -423,13 +475,37 @@ namespace Proto {
     [pbr::OriginalName("ABILITY_META_TRIGGER_ELEMENT_REACTION")] AbilityMetaTriggerElementReaction = 20,
     [pbr::OriginalName("ABILITY_META_LOSE_HP")] AbilityMetaLoseHp = 21,
     [pbr::OriginalName("ABILITY_META_DURABILITY_IS_ZERO")] AbilityMetaDurabilityIsZero = 22,
+    /// <summary>
+    /// 需要override实现remote action操作定义
+    /// </summary>
     [pbr::OriginalName("ABILITY_ACTION_TRIGGER_ABILITY")] AbilityActionTriggerAbility = 50,
+    /// <summary>
+    /// 技能action的set crash damage
+    /// </summary>
     [pbr::OriginalName("ABILITY_ACTION_SET_CRASH_DAMAGE")] AbilityActionSetCrashDamage = 51,
+    /// <summary>
+    /// 技能action的fire或者attach effect
+    /// </summary>
     [pbr::OriginalName("ABILITY_ACTION_EFFECT")] AbilityActionEffect = 52,
+    /// <summary>
+    /// 技能action的召唤
+    /// </summary>
     [pbr::OriginalName("ABILITY_ACTION_SUMMON")] AbilityActionSummon = 53,
+    /// <summary>
+    /// 技能action的blink
+    /// </summary>
     [pbr::OriginalName("ABILITY_ACTION_BLINK")] AbilityActionBlink = 54,
+    /// <summary>
+    /// 技能action的CreateGadget
+    /// </summary>
     [pbr::OriginalName("ABILITY_ACTION_CREATE_GADGET")] AbilityActionCreateGadget = 55,
+    /// <summary>
+    /// 技能action的ApplyLevelModifier
+    /// </summary>
     [pbr::OriginalName("ABILITY_ACTION_APPLY_LEVEL_MODIFIER")] AbilityActionApplyLevelModifier = 56,
+    /// <summary>
+    /// 技能action的GenerateElemBall
+    /// </summary>
     [pbr::OriginalName("ABILITY_ACTION_GENERATE_ELEM_BALL")] AbilityActionGenerateElemBall = 57,
     [pbr::OriginalName("ABILITY_ACTION_SET_RANDOM_OVERRIDE_MAP_VALUE")] AbilityActionSetRandomOverrideMapValue = 58,
     [pbr::OriginalName("ABILITY_ACTION_SERVER_MONSTER_LOG")] AbilityActionServerMonsterLog = 59,
@@ -439,14 +515,41 @@ namespace Proto {
     [pbr::OriginalName("ABILITY_ACTION_DEDUCT_STAMINA")] AbilityActionDeductStamina = 63,
     [pbr::OriginalName("ABILITY_ACTION_HIT_EFFECT")] AbilityActionHitEffect = 64,
     [pbr::OriginalName("ABILITY_ACTION_SET_BULLET_TRACK_TARGET")] AbilityActionSetBulletTrackTarget = 65,
+    /// <summary>
+    /// 需要override实现remote mixin的操作定义
+    /// </summary>
     [pbr::OriginalName("ABILITY_MIXIN_AVATAR_STEER_BY_CAMERA")] AbilityMixinAvatarSteerByCamera = 100,
+    /// <summary>
+    /// 对应MonsterDefendMixin
+    /// </summary>
     [pbr::OriginalName("ABILITY_MIXIN_MONSTER_DEFEND")] AbilityMixinMonsterDefend = 101,
+    /// <summary>
+    /// 对应WindZoneMixin
+    /// </summary>
     [pbr::OriginalName("ABILITY_MIXIN_WIND_ZONE")] AbilityMixinWindZone = 102,
+    /// <summary>
+    /// 对应CostStaminaMixin
+    /// </summary>
     [pbr::OriginalName("ABILITY_MIXIN_COST_STAMINA")] AbilityMixinCostStamina = 103,
+    /// <summary>
+    /// 对应EliteShieldMixin
+    /// </summary>
     [pbr::OriginalName("ABILITY_MIXIN_ELITE_SHIELD")] AbilityMixinEliteShield = 104,
+    /// <summary>
+    /// 对应ElementShieldMixin
+    /// </summary>
     [pbr::OriginalName("ABILITY_MIXIN_ELEMENT_SHIELD")] AbilityMixinElementShield = 105,
+    /// <summary>
+    /// 对应GlobalShieldMixin
+    /// </summary>
     [pbr::OriginalName("ABILITY_MIXIN_GLOBAL_SHIELD")] AbilityMixinGlobalShield = 106,
+    /// <summary>
+    /// 对应ShieldBarMixin
+    /// </summary>
     [pbr::OriginalName("ABILITY_MIXIN_SHIELD_BAR")] AbilityMixinShieldBar = 107,
+    /// <summary>
+    /// 对应WindSeedSpawnerMixin
+    /// </summary>
     [pbr::OriginalName("ABILITY_MIXIN_WIND_SEED_SPAWNER")] AbilityMixinWindSeedSpawner = 108,
     [pbr::OriginalName("ABILITY_MIXIN_DO_ACTION_BY_ELEMENT_REACTION")] AbilityMixinDoActionByElementReaction = 109,
     [pbr::OriginalName("ABILITY_MIXIN_FIELD_ENTITY_COUNT_CHANGE")] AbilityMixinFieldEntityCountChange = 110,
@@ -464,6 +567,9 @@ namespace Proto {
     [pbr::OriginalName("ABILITY_MIXIN_BREAKOUT")] AbilityMixinBreakout = 122,
   }
 
+  /// <summary>
+  /// AbilityMetaModifierChange中的modifier操作定义
+  /// </summary>
   public enum ModifierAction {
     [pbr::OriginalName("ADDED")] Added = 0,
     [pbr::OriginalName("REMOVED")] Removed = 1,
@@ -472,6 +578,9 @@ namespace Proto {
   #endregion
 
   #region Messages
+  /// <summary>
+  /// Ability Head
+  /// </summary>
   public sealed partial class AbilityInvokeEntryHead : pb::IMessage<AbilityInvokeEntryHead>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -525,6 +634,9 @@ namespace Proto {
     /// <summary>Field number for the "modifier_config_local_id" field.</summary>
     public const int ModifierConfigLocalIdFieldNumber = 7;
     private int modifierConfigLocalId_;
+    /// <summary>
+    /// ability中modifiers的index 从0开始
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int ModifierConfigLocalId {
@@ -549,6 +661,9 @@ namespace Proto {
     /// <summary>Field number for the "instanced_ability_id" field.</summary>
     public const int InstancedAbilityIdFieldNumber = 1;
     private uint instancedAbilityId_;
+    /// <summary>
+    /// instanced ability id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint InstancedAbilityId {
@@ -561,6 +676,9 @@ namespace Proto {
     /// <summary>Field number for the "instanced_modifier_id" field.</summary>
     public const int InstancedModifierIdFieldNumber = 12;
     private uint instancedModifierId_;
+    /// <summary>
+    /// instanced modifier id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint InstancedModifierId {
@@ -573,6 +691,9 @@ namespace Proto {
     /// <summary>Field number for the "local_id" field.</summary>
     public const int LocalIdFieldNumber = 10;
     private int localId_;
+    /// <summary>
+    /// action 或者 mixin的config local id，从0开始, 两种情况，如果localid是INVOCATION_META_LOCALID（255），表示要做AbilityInvokeArgument中已有的事情，如果是非255，表示要做对应localid的action或者是mixin
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int LocalId {
@@ -597,6 +718,9 @@ namespace Proto {
     /// <summary>Field number for the "target_id" field.</summary>
     public const int TargetIdFieldNumber = 3;
     private uint targetId_;
+    /// <summary>
+    /// 当targetid是0，则表示当前消息的entity，否则代表instancedability要从该target上得到
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TargetId {
@@ -883,6 +1007,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// Ability Entry
+  /// </summary>
   public sealed partial class AbilityInvokeEntry : pb::IMessage<AbilityInvokeEntry>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -938,6 +1065,9 @@ namespace Proto {
     /// <summary>Field number for the "ability_data" field.</summary>
     public const int AbilityDataFieldNumber = 15;
     private pb::ByteString abilityData_ = pb::ByteString.Empty;
+    /// <summary>
+    /// 因为要通用消息，所以把argumenttype非none时候的ability消息都放在这里转成protobuf的二进制
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pb::ByteString AbilityData {
@@ -950,6 +1080,9 @@ namespace Proto {
     /// <summary>Field number for the "head" field.</summary>
     public const int HeadFieldNumber = 2;
     private global::Proto.AbilityInvokeEntryHead head_;
+    /// <summary>
+    /// head记录通用的ability信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.AbilityInvokeEntryHead Head {
@@ -974,6 +1107,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 9;
     private uint entityId_;
+    /// <summary>
+    /// 发起Invoke的Entity Runtime Id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -998,6 +1134,9 @@ namespace Proto {
     /// <summary>Field number for the "forward_peer" field.</summary>
     public const int ForwardPeerFieldNumber = 4;
     private uint forwardPeer_;
+    /// <summary>
+    /// 当forward_type是FORWARD_TO_PEER，填充的是peer id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ForwardPeer {
@@ -1010,6 +1149,9 @@ namespace Proto {
     /// <summary>Field number for the "argument_type" field.</summary>
     public const int ArgumentTypeFieldNumber = 1;
     private global::Proto.AbilityInvokeArgument argumentType_ = global::Proto.AbilityInvokeArgument.AbilityNone;
+    /// <summary>
+    /// 记录当前的ability类别，argumenttype是none时候，head中的localid一定不是INVOCATION_META_LOCALID（255），表示要做action或者是mixin(每个mixin自己startrecordmixin相关的东西放过去)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.AbilityInvokeArgument ArgumentType {
@@ -1034,6 +1176,9 @@ namespace Proto {
     /// <summary>Field number for the "forward_type" field.</summary>
     public const int ForwardTypeFieldNumber = 3;
     private global::Proto.ForwardType forwardType_ = global::Proto.ForwardType.ForwardLocal;
+    /// <summary>
+    /// 如果是authority同步给其他客户端的话，填充ForwardToAllExceptCur，否则从remote同步到authority，填充的是ForwardToPeer
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.ForwardType ForwardType {
@@ -1377,6 +1522,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// Ability的一条消息定义，为了省gcalloc，所以invoke1st....就没用直接用repeated
+  /// </summary>
   public sealed partial class AbilityInvocationFixedNotify : pb::IMessage<AbilityInvocationFixedNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1821,6 +1969,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// Ability的一条消息定义, entry超过6的时候使用repeated
+  /// </summary>
   public sealed partial class AbilityInvocationsNotify : pb::IMessage<AbilityInvocationsNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2015,6 +2166,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// Ability重置overridemap
+  /// </summary>
   public sealed partial class AbilityMetaReInitOverrideMap : pb::IMessage<AbilityMetaReInitOverrideMap>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2064,6 +2218,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.AbilityScalarValueEntry> _repeated_overrideMap_codec
         = pb::FieldCodec.ForMessage(58, global::Proto.AbilityScalarValueEntry.Parser);
     private readonly pbc::RepeatedField<global::Proto.AbilityScalarValueEntry> overrideMap_ = new pbc::RepeatedField<global::Proto.AbilityScalarValueEntry>();
+    /// <summary>
+    /// 技能override map
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.AbilityScalarValueEntry> OverrideMap {
@@ -2193,6 +2350,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_META_ADD_ABILITY
+  /// </summary>
   public sealed partial class AbilityMetaAddAbility : pb::IMessage<AbilityMetaAddAbility>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2391,6 +2551,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// Modifier的属性
+  /// </summary>
   public sealed partial class ModifierProperty : pb::IMessage<ModifierProperty>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2439,6 +2602,9 @@ namespace Proto {
     /// <summary>Field number for the "key" field.</summary>
     public const int KeyFieldNumber = 15;
     private global::Proto.AbilityString key_;
+    /// <summary>
+    /// 属性名，应该用int编码
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.AbilityString Key {
@@ -2451,6 +2617,9 @@ namespace Proto {
     /// <summary>Field number for the "value" field.</summary>
     public const int ValueFieldNumber = 5;
     private float value_;
+    /// <summary>
+    /// 属性值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float Value {
@@ -2626,6 +2795,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_META_MODIFIER_CHANGE
+  /// </summary>
   public sealed partial class AbilityMetaModifierChange : pb::IMessage<AbilityMetaModifierChange>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2683,6 +2855,9 @@ namespace Proto {
     /// <summary>Field number for the "attached_instanced_modifier" field.</summary>
     public const int AttachedInstancedModifierFieldNumber = 7;
     private global::Proto.AbilityAttachedModifier attachedInstancedModifier_;
+    /// <summary>
+    /// 标识被attached的modifier
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.AbilityAttachedModifier AttachedInstancedModifier {
@@ -2695,6 +2870,9 @@ namespace Proto {
     /// <summary>Field number for the "server_buff_uid" field.</summary>
     public const int ServerBuffUidFieldNumber = 4;
     private uint serverBuffUid_;
+    /// <summary>
+    /// 非0时表示modifier由某个sbuff加上，断线重连时会放在ServerBuff里还给客户端
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ServerBuffUid {
@@ -2707,6 +2885,9 @@ namespace Proto {
     /// <summary>Field number for the "is_attached_parent_ability" field.</summary>
     public const int IsAttachedParentAbilityFieldNumber = 10;
     private bool isAttachedParentAbility_;
+    /// <summary>
+    /// 是否attach到parentAbility上
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsAttachedParentAbility {
@@ -2731,6 +2912,9 @@ namespace Proto {
     /// <summary>Field number for the "modifier_local_id" field.</summary>
     public const int ModifierLocalIdFieldNumber = 2;
     private int modifierLocalId_;
+    /// <summary>
+    /// modifier的config local id，请参考abilityentryhead中的定义
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int ModifierLocalId {
@@ -2743,6 +2927,9 @@ namespace Proto {
     /// <summary>Field number for the "parent_ability_name" field.</summary>
     public const int ParentAbilityNameFieldNumber = 1;
     private global::Proto.AbilityString parentAbilityName_;
+    /// <summary>
+    /// parent技能名字，防止parent ability的caster不存在或者没有准备好使用的，应该用int编码
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.AbilityString ParentAbilityName {
@@ -2755,6 +2942,9 @@ namespace Proto {
     /// <summary>Field number for the "is_mute_remote" field.</summary>
     public const int IsMuteRemoteFieldNumber = 6;
     private bool isMuteRemote_;
+    /// <summary>
+    /// 是否不发给remote
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsMuteRemote {
@@ -2767,6 +2957,9 @@ namespace Proto {
     /// <summary>Field number for the "apply_entity_id" field.</summary>
     public const int ApplyEntityIdFieldNumber = 5;
     private uint applyEntityId_;
+    /// <summary>
+    /// modifier来源的entityid, 如果和当前单位id相同置0，省流量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ApplyEntityId {
@@ -2781,6 +2974,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ModifierProperty> _repeated_properties_codec
         = pb::FieldCodec.ForMessage(26, global::Proto.ModifierProperty.Parser);
     private readonly pbc::RepeatedField<global::Proto.ModifierProperty> properties_ = new pbc::RepeatedField<global::Proto.ModifierProperty>();
+    /// <summary>
+    /// 当上modifier时候 parentability可能是null，所以将properties带上
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ModifierProperty> Properties {
@@ -2790,6 +2986,9 @@ namespace Proto {
     /// <summary>Field number for the "parent_ability_override" field.</summary>
     public const int ParentAbilityOverrideFieldNumber = 11;
     private global::Proto.AbilityString parentAbilityOverride_;
+    /// <summary>
+    /// parent技能override，防止parent ability的caster不存在或者没有准备好使用的，应该用int编码
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.AbilityString ParentAbilityOverride {
@@ -3390,6 +3589,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_META_SPECIAL_FLOAT_ARGUMENT 设置actorability上的special float
+  /// </summary>
   public sealed partial class AbilityMetaSpecialFloatArgument : pb::IMessage<AbilityMetaSpecialFloatArgument>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3438,6 +3640,9 @@ namespace Proto {
     /// <summary>Field number for the "argument_value" field.</summary>
     public const int ArgumentValueFieldNumber = 14;
     private float argumentValue_;
+    /// <summary>
+    /// 值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float ArgumentValue {
@@ -3450,6 +3655,9 @@ namespace Proto {
     /// <summary>Field number for the "is_on" field.</summary>
     public const int IsOnFieldNumber = 10;
     private bool isOn_;
+    /// <summary>
+    /// 是否是设置还是重置
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsOn {
@@ -3616,6 +3824,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_META_ADD_OR_GET_ABILITY_AND_TRIGGER
+  /// </summary>
   public sealed partial class AbilityMetaAddOrGetAbilityAndTrigger : pb::IMessage<AbilityMetaAddOrGetAbilityAndTrigger>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3665,6 +3876,9 @@ namespace Proto {
     /// <summary>Field number for the "ability_name" field.</summary>
     public const int AbilityNameFieldNumber = 13;
     private global::Proto.AbilityString abilityName_;
+    /// <summary>
+    /// 技能名字 应该用int编码
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.AbilityString AbilityName {
@@ -3677,6 +3891,9 @@ namespace Proto {
     /// <summary>Field number for the "trigger_argument" field.</summary>
     public const int TriggerArgumentFieldNumber = 3;
     private float triggerArgument_;
+    /// <summary>
+    /// 附带的参数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float TriggerArgument {
@@ -3689,6 +3906,9 @@ namespace Proto {
     /// <summary>Field number for the "ability_override" field.</summary>
     public const int AbilityOverrideFieldNumber = 8;
     private global::Proto.AbilityString abilityOverride_;
+    /// <summary>
+    /// 技能override 应该用int编码
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.AbilityString AbilityOverride {
@@ -3897,6 +4117,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_META_SET_KILLED_SETATE
+  /// </summary>
   public sealed partial class AbilityMetaSetKilledState : pb::IMessage<AbilityMetaSetKilledState>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3944,6 +4167,9 @@ namespace Proto {
     /// <summary>Field number for the "killed" field.</summary>
     public const int KilledFieldNumber = 2;
     private bool killed_;
+    /// <summary>
+    /// 是否被killed掉
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool Killed {
@@ -4086,6 +4312,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_META_SET_ABILITY_TRIGGER
+  /// </summary>
   public sealed partial class AbilityMetaSetAbilityTrigger : pb::IMessage<AbilityMetaSetAbilityTrigger>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4133,6 +4362,9 @@ namespace Proto {
     /// <summary>Field number for the "trigger_ability_entity_id" field.</summary>
     public const int TriggerAbilityEntityIdFieldNumber = 11;
     private uint triggerAbilityEntityId_;
+    /// <summary>
+    /// trigger的entity id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TriggerAbilityEntityId {
@@ -4275,6 +4507,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_META_SET_MODIFIER_APPLY_ENTITY
+  /// </summary>
   public sealed partial class AbilityMetaSetModifierApplyEntityId : pb::IMessage<AbilityMetaSetModifierApplyEntityId>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4322,6 +4557,9 @@ namespace Proto {
     /// <summary>Field number for the "apply_entity_id" field.</summary>
     public const int ApplyEntityIdFieldNumber = 10;
     private uint applyEntityId_;
+    /// <summary>
+    /// modifer的apply_entity id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ApplyEntityId {
@@ -4464,6 +4702,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_META_MODIFIER_DURABILITY_CHANGE
+  /// </summary>
   public sealed partial class AbilityMetaModifierDurabilityChange : pb::IMessage<AbilityMetaModifierDurabilityChange>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -6032,6 +6273,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_ACTION_TRIGGER_ABILITY
+  /// </summary>
   public sealed partial class AbilityActionTriggerAbility : pb::IMessage<AbilityActionTriggerAbility>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -6079,6 +6323,9 @@ namespace Proto {
     /// <summary>Field number for the "other_id" field.</summary>
     public const int OtherIdFieldNumber = 14;
     private uint otherId_;
+    /// <summary>
+    /// evt的otherid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint OtherId {
@@ -6221,6 +6468,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_ACTION_SET_CRASH_DAMAGE
+  /// </summary>
   public sealed partial class AbilityActionSetCrashDamage : pb::IMessage<AbilityActionSetCrashDamage>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -6456,6 +6706,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 用来同步ability的borntype
+  /// </summary>
   public sealed partial class AbilityBornType : pb::IMessage<AbilityBornType>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -6505,6 +6758,9 @@ namespace Proto {
     /// <summary>Field number for the "rot" field.</summary>
     public const int RotFieldNumber = 2;
     private global::Proto.Vector rot_;
+    /// <summary>
+    /// 朝向
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector Rot {
@@ -6529,6 +6785,9 @@ namespace Proto {
     /// <summary>Field number for the "pos" field.</summary>
     public const int PosFieldNumber = 5;
     private global::Proto.Vector pos_;
+    /// <summary>
+    /// 位置
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector Pos {
@@ -7073,6 +7332,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_ACTION_SUMMON
+  /// </summary>
   public sealed partial class AbilityActionSummon : pb::IMessage<AbilityActionSummon>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -7121,6 +7383,9 @@ namespace Proto {
     /// <summary>Field number for the "pos" field.</summary>
     public const int PosFieldNumber = 10;
     private global::Proto.Vector pos_;
+    /// <summary>
+    /// 位置
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector Pos {
@@ -7133,6 +7398,9 @@ namespace Proto {
     /// <summary>Field number for the "rot" field.</summary>
     public const int RotFieldNumber = 1;
     private global::Proto.Vector rot_;
+    /// <summary>
+    /// 朝向
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector Rot {
@@ -7317,6 +7585,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_ACTION_BLINK
+  /// </summary>
   public sealed partial class AbilityActionBlink : pb::IMessage<AbilityActionBlink>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -7365,6 +7636,9 @@ namespace Proto {
     /// <summary>Field number for the "rot" field.</summary>
     public const int RotFieldNumber = 11;
     private global::Proto.Vector rot_;
+    /// <summary>
+    /// 朝向
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector Rot {
@@ -7377,6 +7651,9 @@ namespace Proto {
     /// <summary>Field number for the "pos" field.</summary>
     public const int PosFieldNumber = 10;
     private global::Proto.Vector pos_;
+    /// <summary>
+    /// 位置
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector Pos {
@@ -7561,6 +7838,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_ACTION_CREATE_GADGET
+  /// </summary>
   public sealed partial class AbilityActionCreateGadget : pb::IMessage<AbilityActionCreateGadget>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -7622,6 +7902,9 @@ namespace Proto {
     /// <summary>Field number for the "rot" field.</summary>
     public const int RotFieldNumber = 8;
     private global::Proto.Vector rot_;
+    /// <summary>
+    /// 朝向
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector Rot {
@@ -7634,6 +7917,9 @@ namespace Proto {
     /// <summary>Field number for the "pos" field.</summary>
     public const int PosFieldNumber = 11;
     private global::Proto.Vector pos_;
+    /// <summary>
+    /// 位置
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector Pos {
@@ -8897,6 +9183,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_ACTION_APPLY_LEVEL_MODIFIER
+  /// </summary>
   public sealed partial class AbilityApplyLevelModifier : pb::IMessage<AbilityApplyLevelModifier>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -8944,6 +9233,9 @@ namespace Proto {
     /// <summary>Field number for the "apply_entity_id" field.</summary>
     public const int ApplyEntityIdFieldNumber = 6;
     private uint applyEntityId_;
+    /// <summary>
+    /// modifier的apply entity id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ApplyEntityId {
@@ -9086,6 +9378,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_ACTION_GENERATE_ELEM_BALL
+  /// </summary>
   public sealed partial class AbilityActionGenerateElemBall : pb::IMessage<AbilityActionGenerateElemBall>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -9147,6 +9442,9 @@ namespace Proto {
     /// <summary>Field number for the "pos" field.</summary>
     public const int PosFieldNumber = 7;
     private global::Proto.Vector pos_;
+    /// <summary>
+    /// 位置
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector Pos {
@@ -9159,6 +9457,9 @@ namespace Proto {
     /// <summary>Field number for the "rot" field.</summary>
     public const int RotFieldNumber = 13;
     private global::Proto.Vector rot_;
+    /// <summary>
+    /// 朝向
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector Rot {
@@ -9971,6 +10272,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 空Mixin消息
+  /// </summary>
   public sealed partial class AbilityMixinEmpty : pb::IMessage<AbilityMixinEmpty>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10123,6 +10427,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_MIXIN_AVATAR_STEER_BY_CAMERA
+  /// </summary>
   public sealed partial class AbilityMixinAvatarSteerByCamera : pb::IMessage<AbilityMixinAvatarSteerByCamera>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10171,6 +10478,9 @@ namespace Proto {
     /// <summary>Field number for the "target_dir" field.</summary>
     public const int TargetDirFieldNumber = 7;
     private global::Proto.Vector targetDir_;
+    /// <summary>
+    /// steer的目标方向
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector TargetDir {
@@ -10183,6 +10493,9 @@ namespace Proto {
     /// <summary>Field number for the "target_pos" field.</summary>
     public const int TargetPosFieldNumber = 6;
     private global::Proto.Vector targetPos_;
+    /// <summary>
+    /// steer的目标pos
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector TargetPos {
@@ -10367,6 +10680,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_MIXIN_WIND_ZONE
+  /// </summary>
   public sealed partial class AbilityMixinWindZone : pb::IMessage<AbilityMixinWindZone>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10575,6 +10891,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_MIXIN_COST_STAMINA
+  /// </summary>
   public sealed partial class AbilityMixinCostStamina : pb::IMessage<AbilityMixinCostStamina>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10622,6 +10941,9 @@ namespace Proto {
     /// <summary>Field number for the "is_swim" field.</summary>
     public const int IsSwimFieldNumber = 3;
     private bool isSwim_;
+    /// <summary>
+    /// 是否在游泳状态
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsSwim {
@@ -10764,6 +11086,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_MIXIN_ELITE_SHIELD
+  /// </summary>
   public sealed partial class AbilityMixinEliteShield : pb::IMessage<AbilityMixinEliteShield>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10811,6 +11136,9 @@ namespace Proto {
     /// <summary>Field number for the "sub_shield" field.</summary>
     public const int SubShieldFieldNumber = 2;
     private float subShield_;
+    /// <summary>
+    /// 减少的盾护甲值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float SubShield {
@@ -10953,6 +11281,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_MIXIN_ELEMENT_SHIELD
+  /// </summary>
   public sealed partial class AbilityMixinElementShield : pb::IMessage<AbilityMixinElementShield>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -11005,6 +11336,9 @@ namespace Proto {
     /// <summary>Field number for the "sub_shield" field.</summary>
     public const int SubShieldFieldNumber = 10;
     private float subShield_;
+    /// <summary>
+    /// 减少的盾护甲值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float SubShield {
@@ -11017,6 +11351,9 @@ namespace Proto {
     /// <summary>Field number for the "shield" field.</summary>
     public const int ShieldFieldNumber = 8;
     private float shield_;
+    /// <summary>
+    /// 当前护甲值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float Shield {
@@ -11029,6 +11366,9 @@ namespace Proto {
     /// <summary>Field number for the "absorb_type" field.</summary>
     public const int AbsorbTypeFieldNumber = 1;
     private uint absorbType_;
+    /// <summary>
+    /// 1：普通 2：元素
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AbsorbType {
@@ -11053,6 +11393,9 @@ namespace Proto {
     /// <summary>Field number for the "is_shield_broken" field.</summary>
     public const int IsShieldBrokenFieldNumber = 9;
     private bool isShieldBroken_;
+    /// <summary>
+    /// 盾是否已坏掉
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsShieldBroken {
@@ -11065,6 +11408,9 @@ namespace Proto {
     /// <summary>Field number for the "max_shield" field.</summary>
     public const int MaxShieldFieldNumber = 12;
     private float maxShield_;
+    /// <summary>
+    /// 最大护甲值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float MaxShield {
@@ -11327,6 +11673,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_MIXIN_GLOBAL_SHIELD
+  /// </summary>
   public sealed partial class AbilityMixinGlobalShield : pb::IMessage<AbilityMixinGlobalShield>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -11391,6 +11740,9 @@ namespace Proto {
     /// <summary>Field number for the "sub_shield" field.</summary>
     public const int SubShieldFieldNumber = 7;
     private float subShield_;
+    /// <summary>
+    /// 减少的盾护甲值 0
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float SubShield {
@@ -11403,6 +11755,9 @@ namespace Proto {
     /// <summary>Field number for the "height_offset" field.</summary>
     public const int HeightOffsetFieldNumber = 5;
     private float heightOffset_;
+    /// <summary>
+    /// 特效的高度偏移
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float HeightOffset {
@@ -11415,6 +11770,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_id" field.</summary>
     public const int AvatarIdFieldNumber = 11;
     private uint avatarId_;
+    /// <summary>
+    /// 应用的avatarId
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AvatarId {
@@ -11439,6 +11797,9 @@ namespace Proto {
     /// <summary>Field number for the "shield_effect_name" field.</summary>
     public const int ShieldEffectNameFieldNumber = 2;
     private string shieldEffectName_ = "";
+    /// <summary>
+    /// 应用的特效
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ShieldEffectName {
@@ -11701,6 +12062,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_MIXIN_GLOBAL_SHIELD
+  /// </summary>
   public sealed partial class AbilityMixinShieldBar : pb::IMessage<AbilityMixinShieldBar>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -11763,6 +12127,9 @@ namespace Proto {
     /// <summary>Field number for the "max_shield" field.</summary>
     public const int MaxShieldFieldNumber = 15;
     private float maxShield_;
+    /// <summary>
+    /// 最大护甲值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float MaxShield {
@@ -11775,6 +12142,9 @@ namespace Proto {
     /// <summary>Field number for the "shield" field.</summary>
     public const int ShieldFieldNumber = 12;
     private float shield_;
+    /// <summary>
+    /// 当前护甲值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float Shield {
@@ -11787,6 +12157,9 @@ namespace Proto {
     /// <summary>Field number for the "element_type" field.</summary>
     public const int ElementTypeFieldNumber = 13;
     private uint elementType_;
+    /// <summary>
+    /// 元素类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ElementType {
@@ -12001,6 +12374,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 对应AbilityInvokeArgument的ABILITY_MIXIN_WIND_SEED_SPAWNER
+  /// </summary>
   public sealed partial class AbilityMixinWindSeedSpawner : pb::IMessage<AbilityMixinWindSeedSpawner>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -17028,6 +17404,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 客户端技能系统开始初始化通知(C->S)
+  /// </summary>
   public sealed partial class ClientAbilityInitBeginNotify : pb::IMessage<ClientAbilityInitBeginNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -17075,6 +17454,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 1;
     private uint entityId_;
+    /// <summary>
+    /// 实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -17233,6 +17615,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 客户端技能系统初始化完成通知(C->S)
+  /// </summary>
   public sealed partial class ClientAbilityInitFinishNotify : pb::IMessage<ClientAbilityInitFinishNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -17283,6 +17668,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.AbilityInvokeEntry> _repeated_invokes_codec
         = pb::FieldCodec.ForMessage(114, global::Proto.AbilityInvokeEntry.Parser);
     private readonly pbc::RepeatedField<global::Proto.AbilityInvokeEntry> invokes_ = new pbc::RepeatedField<global::Proto.AbilityInvokeEntry>();
+    /// <summary>
+    /// 初始化前需要完成的invoke
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.AbilityInvokeEntry> Invokes {
@@ -17292,6 +17680,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 11;
     private uint entityId_;
+    /// <summary>
+    /// 实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -17464,6 +17855,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 服务器的技能调用失败通知(S->C)
+  /// </summary>
   public sealed partial class AbilityInvocationFailNotify : pb::IMessage<AbilityInvocationFailNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -17513,6 +17907,9 @@ namespace Proto {
     /// <summary>Field number for the "reason" field.</summary>
     public const int ReasonFieldNumber = 7;
     private string reason_ = "";
+    /// <summary>
+    /// 失败原因
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Reason {
@@ -17525,6 +17922,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 13;
     private uint entityId_;
+    /// <summary>
+    /// 实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -17537,6 +17937,9 @@ namespace Proto {
     /// <summary>Field number for the "invoke" field.</summary>
     public const int InvokeFieldNumber = 3;
     private global::Proto.AbilityInvokeEntry invoke_;
+    /// <summary>
+    /// 调用
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.AbilityInvokeEntry Invoke {
@@ -17799,6 +18202,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 8;
     private uint entityId_;
+    /// <summary>
+    /// 实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -17813,6 +18219,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.AbilityInvokeEntry> _repeated_invokes_codec
         = pb::FieldCodec.ForMessage(10, global::Proto.AbilityInvokeEntry.Parser);
     private readonly pbc::RepeatedField<global::Proto.AbilityInvokeEntry> invokes_ = new pbc::RepeatedField<global::Proto.AbilityInvokeEntry>();
+    /// <summary>
+    /// 初始化前需要完成的invoke
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.AbilityInvokeEntry> Invokes {
@@ -17966,6 +18375,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 客户端技能系统初始化完成通知(合包）(C->S)
+  /// </summary>
   public sealed partial class ClientAbilitiesInitFinishCombineNotify : pb::IMessage<ClientAbilitiesInitFinishCombineNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -18160,6 +18572,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 风种子相关的客户端通知
+  /// </summary>
   public sealed partial class WindSeedClientNotify : pb::IMessage<WindSeedClientNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -18508,6 +18923,9 @@ namespace Proto {
         [pbr::OriginalName("ENET_IS_RELIABLE")] EnetIsReliable = 1,
       }
 
+      /// <summary>
+      /// 通知玩家进行刷新
+      /// </summary>
       public sealed partial class RefreshNotify : pb::IMessage<RefreshNotify>
       #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
           , pb::IBufferMessage

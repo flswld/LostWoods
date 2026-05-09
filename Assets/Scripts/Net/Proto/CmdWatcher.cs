@@ -91,14 +91,26 @@ namespace Proto {
   #region Enums
   public enum PushTipsState {
     [pbr::OriginalName("PUSH_TIPS_STATE_NONE")] None = 0,
+    /// <summary>
+    /// 激活
+    /// </summary>
     [pbr::OriginalName("PUSH_TIPS_STATE_START")] Start = 1,
+    /// <summary>
+    /// 读完教学
+    /// </summary>
     [pbr::OriginalName("PUSH_TIPS_STATE_READ")] Read = 2,
+    /// <summary>
+    /// 完成领奖
+    /// </summary>
     [pbr::OriginalName("PUSH_TIPS_STATE_FINISH")] Finish = 3,
   }
 
   #endregion
 
   #region Messages
+  /// <summary>
+  /// 通知全部观察者
+  /// </summary>
   public sealed partial class WatcherAllDataNotify : pb::IMessage<WatcherAllDataNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -148,6 +160,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_watcherList_codec
         = pb::FieldCodec.ForUInt32(34);
     private readonly pbc::RepeatedField<uint> watcherList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 正在进行的且客户端需要监听的watcher
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> WatcherList {
@@ -294,6 +309,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 观察者变化通知
+  /// </summary>
   public sealed partial class WatcherChangeNotify : pb::IMessage<WatcherChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -344,6 +362,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_removedWatcherList_codec
         = pb::FieldCodec.ForUInt32(18);
     private readonly pbc::RepeatedField<uint> removedWatcherList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 通知客户端卸下的watcher
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> RemovedWatcherList {
@@ -355,6 +376,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_newWatcherList_codec
         = pb::FieldCodec.ForUInt32(122);
     private readonly pbc::RepeatedField<uint> newWatcherList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 新增的客户端需要监听的watcher
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> NewWatcherList {
@@ -517,6 +541,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 客户端通知服务器某个观察者进度发生变化（C->S）
+  /// </summary>
   public sealed partial class WatcherEventNotify : pb::IMessage<WatcherEventNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -565,6 +592,9 @@ namespace Proto {
     /// <summary>Field number for the "add_progress" field.</summary>
     public const int AddProgressFieldNumber = 6;
     private uint addProgress_;
+    /// <summary>
+    /// 增加的进度
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AddProgress {
@@ -577,6 +607,9 @@ namespace Proto {
     /// <summary>Field number for the "watcher_id" field.</summary>
     public const int WatcherIdFieldNumber = 9;
     private uint watcherId_;
+    /// <summary>
+    /// 观测者ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint WatcherId {
@@ -759,6 +792,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 客户端通知服务器某种类观察者进度发生变化（C->S）
+  /// </summary>
   public sealed partial class WatcherEventTypeNotify : pb::IMessage<WatcherEventTypeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -810,6 +846,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_paramList_codec
         = pb::FieldCodec.ForUInt32(114);
     private readonly pbc::RepeatedField<uint> paramList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 触发参数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> ParamList {
@@ -819,6 +858,9 @@ namespace Proto {
     /// <summary>Field number for the "add_progress" field.</summary>
     public const int AddProgressFieldNumber = 15;
     private uint addProgress_;
+    /// <summary>
+    /// 增加的进度
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AddProgress {
@@ -831,6 +873,9 @@ namespace Proto {
     /// <summary>Field number for the "watcher_trigger_type" field.</summary>
     public const int WatcherTriggerTypeFieldNumber = 11;
     private uint watcherTriggerType_;
+    /// <summary>
+    /// 观测者ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint WatcherTriggerType {
@@ -1308,6 +1353,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 教学记录
+  /// </summary>
   public sealed partial class PushTipsData : pb::IMessage<PushTipsData>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1368,6 +1416,9 @@ namespace Proto {
     /// <summary>Field number for the "state" field.</summary>
     public const int StateFieldNumber = 4;
     private uint state_;
+    /// <summary>
+    /// proto::PushTipsState
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint State {
@@ -1534,6 +1585,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 通知所有教学信息
+  /// </summary>
   public sealed partial class PushTipsAllDataNotify : pb::IMessage<PushTipsAllDataNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1583,6 +1637,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.PushTipsData> _repeated_pushTipsList_codec
         = pb::FieldCodec.ForMessage(34, global::Proto.PushTipsData.Parser);
     private readonly pbc::RepeatedField<global::Proto.PushTipsData> pushTipsList_ = new pbc::RepeatedField<global::Proto.PushTipsData>();
+    /// <summary>
+    /// 教学列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.PushTipsData> PushTipsList {
@@ -1727,6 +1784,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 教学变化通知
+  /// </summary>
   public sealed partial class PushTipsChangeNotify : pb::IMessage<PushTipsChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1776,6 +1836,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.PushTipsData> _repeated_pushTipsList_codec
         = pb::FieldCodec.ForMessage(74, global::Proto.PushTipsData.Parser);
     private readonly pbc::RepeatedField<global::Proto.PushTipsData> pushTipsList_ = new pbc::RepeatedField<global::Proto.PushTipsData>();
+    /// <summary>
+    /// push_tips改变
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.PushTipsData> PushTipsList {
@@ -1920,6 +1983,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 读完教学
+  /// </summary>
   public sealed partial class PushTipsReadFinishReq : pb::IMessage<PushTipsReadFinishReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2366,6 +2432,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 领取当前已读完的教学的奖励
+  /// </summary>
   public sealed partial class GetPushTipsRewardReq : pb::IMessage<GetPushTipsRewardReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2415,6 +2484,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_pushTipsIdList_codec
         = pb::FieldCodec.ForUInt32(34);
     private readonly pbc::RepeatedField<uint> pushTipsIdList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 要领奖的教学ID，服务器不判断是否已读完
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> PushTipsIdList {
@@ -2624,6 +2696,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_pushTipsIdList_codec
         = pb::FieldCodec.ForUInt32(74);
     private readonly pbc::RepeatedField<uint> pushTipsIdList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 领过的教学
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> PushTipsIdList {

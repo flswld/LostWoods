@@ -795,6 +795,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 签到排期信息
+  /// </summary>
   public sealed partial class SignInInfo : pb::IMessage<SignInInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -850,6 +853,9 @@ namespace Proto {
     /// <summary>Field number for the "is_cond_satisfied" field.</summary>
     public const int IsCondSatisfiedFieldNumber = 7;
     private bool isCondSatisfied_;
+    /// <summary>
+    /// 是否满足活动开启条件，一旦满足不再检查开启条件
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsCondSatisfied {
@@ -864,6 +870,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_rewardDayList_codec
         = pb::FieldCodec.ForUInt32(122);
     private readonly pbc::RepeatedField<uint> rewardDayList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 领过哪几天的奖励
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> RewardDayList {
@@ -884,6 +893,9 @@ namespace Proto {
     /// <summary>Field number for the "config_id" field.</summary>
     public const int ConfigIdFieldNumber = 8;
     private uint configId_;
+    /// <summary>
+    /// 排期用到的签到配置ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ConfigId {
@@ -896,6 +908,9 @@ namespace Proto {
     /// <summary>Field number for the "sign_in_count" field.</summary>
     public const int SignInCountFieldNumber = 2;
     private uint signInCount_;
+    /// <summary>
+    /// 当前排期已累计签到几次
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SignInCount {
@@ -908,6 +923,9 @@ namespace Proto {
     /// <summary>Field number for the "schedule_id" field.</summary>
     public const int ScheduleIdFieldNumber = 3;
     private uint scheduleId_;
+    /// <summary>
+    /// 排期ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ScheduleId {
@@ -920,6 +938,9 @@ namespace Proto {
     /// <summary>Field number for the "end_time" field.</summary>
     public const int EndTimeFieldNumber = 13;
     private uint endTime_;
+    /// <summary>
+    /// 当前排期的结束时间
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EndTime {
@@ -932,6 +953,9 @@ namespace Proto {
     /// <summary>Field number for the "last_sign_in_time" field.</summary>
     public const int LastSignInTimeFieldNumber = 6;
     private uint lastSignInTime_;
+    /// <summary>
+    /// 上次签到时间
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint LastSignInTime {
@@ -944,6 +968,9 @@ namespace Proto {
     /// <summary>Field number for the "begin_time" field.</summary>
     public const int BeginTimeFieldNumber = 5;
     private uint beginTime_;
+    /// <summary>
+    /// 当前排期的开始时间
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint BeginTime {
@@ -1260,6 +1287,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 打开签到界面时请求所有签到信息（C->S）
+  /// </summary>
   public sealed partial class SignInInfoReq : pb::IMessage<SignInInfoReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1428,6 +1458,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 请求所有签到信息的回复（S->C）
+  /// </summary>
   public sealed partial class SignInInfoRsp : pb::IMessage<SignInInfoRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1478,6 +1511,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.SignInInfo> _repeated_signInInfoList_codec
         = pb::FieldCodec.ForMessage(10, global::Proto.SignInInfo.Parser);
     private readonly pbc::RepeatedField<global::Proto.SignInInfo> signInInfoList_ = new pbc::RepeatedField<global::Proto.SignInInfo>();
+    /// <summary>
+    /// 当前正在进行的或下个未开始的签到信息，长度为0表示没有这样的签到排期
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.SignInInfo> SignInInfoList {
@@ -1658,6 +1694,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 请求领取签到奖励（C->S）
+  /// </summary>
   public sealed partial class GetSignInRewardReq : pb::IMessage<GetSignInRewardReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1706,6 +1745,9 @@ namespace Proto {
     /// <summary>Field number for the "schedule_id" field.</summary>
     public const int ScheduleIdFieldNumber = 10;
     private uint scheduleId_;
+    /// <summary>
+    /// 排期ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ScheduleId {
@@ -1718,6 +1760,9 @@ namespace Proto {
     /// <summary>Field number for the "reward_day" field.</summary>
     public const int RewardDayFieldNumber = 3;
     private uint rewardDay_;
+    /// <summary>
+    /// 第几天的奖励
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint RewardDay {
@@ -1900,6 +1945,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 领取签到奖励的回复（S->C）
+  /// </summary>
   public sealed partial class GetSignInRewardRsp : pb::IMessage<GetSignInRewardRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1960,6 +2008,9 @@ namespace Proto {
     /// <summary>Field number for the "sign_in_info" field.</summary>
     public const int SignInInfoFieldNumber = 14;
     private global::Proto.SignInInfo signInInfo_;
+    /// <summary>
+    /// 如果签到成功，进度变化后的签到信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.SignInInfo SignInInfo {
@@ -2150,6 +2201,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// bonus活动信息
+  /// </summary>
   public sealed partial class BonusActivityInfo : pb::IMessage<BonusActivityInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2198,6 +2252,9 @@ namespace Proto {
     /// <summary>Field number for the "bonus_activity_id" field.</summary>
     public const int BonusActivityIdFieldNumber = 6;
     private uint bonusActivityId_;
+    /// <summary>
+    /// bonus活动配置ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint BonusActivityId {
@@ -2210,6 +2267,9 @@ namespace Proto {
     /// <summary>Field number for the "state" field.</summary>
     public const int StateFieldNumber = 3;
     private uint state_;
+    /// <summary>
+    /// 进度状态（取值范围：data::BonusActivityState）
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint State {
@@ -2376,6 +2436,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// bonus状态变化时的通知
+  /// </summary>
   public sealed partial class BonusActivityUpdateNotify : pb::IMessage<BonusActivityUpdateNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2425,6 +2488,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.BonusActivityInfo> _repeated_bonusActivityInfoList_codec
         = pb::FieldCodec.ForMessage(66, global::Proto.BonusActivityInfo.Parser);
     private readonly pbc::RepeatedField<global::Proto.BonusActivityInfo> bonusActivityInfoList_ = new pbc::RepeatedField<global::Proto.BonusActivityInfo>();
+    /// <summary>
+    /// 状态变化了的bonus活动的信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.BonusActivityInfo> BonusActivityInfoList {
@@ -2569,6 +2635,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 请求bonus活动记录
+  /// </summary>
   public sealed partial class BonusActivityInfoReq : pb::IMessage<BonusActivityInfoReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2787,6 +2856,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.BonusActivityInfo> _repeated_bonusActivityInfoList_codec
         = pb::FieldCodec.ForMessage(18, global::Proto.BonusActivityInfo.Parser);
     private readonly pbc::RepeatedField<global::Proto.BonusActivityInfo> bonusActivityInfoList_ = new pbc::RepeatedField<global::Proto.BonusActivityInfo>();
+    /// <summary>
+    /// 所有bonus活动的信息，包括未开始的和已结束的
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.BonusActivityInfo> BonusActivityInfoList {
@@ -2967,6 +3039,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 领取bonus活动的奖励
+  /// </summary>
   public sealed partial class GetBonusActivityRewardReq : pb::IMessage<GetBonusActivityRewardReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3014,6 +3089,9 @@ namespace Proto {
     /// <summary>Field number for the "bonus_activity_id" field.</summary>
     public const int BonusActivityIdFieldNumber = 14;
     private uint bonusActivityId_;
+    /// <summary>
+    /// bonus活动配置ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint BonusActivityId {
@@ -3220,6 +3298,9 @@ namespace Proto {
     /// <summary>Field number for the "bonus_activity_info_list" field.</summary>
     public const int BonusActivityInfoListFieldNumber = 4;
     private global::Proto.BonusActivityInfo bonusActivityInfoList_;
+    /// <summary>
+    /// 领奖成功后bonus活动的信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.BonusActivityInfo BonusActivityInfoList {

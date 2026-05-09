@@ -12,7 +12,7 @@
 // 未来其他消息类型(AbilityInvocations 等)可以在同一 tick 里加入额外 UnionCmd 条目 —
 // 节奏和批量发送保持一致。
 //
-// 协议层参考: hk4e-go gate/net/proto_endecode.go:156-209 按 cmd_list 条目内嵌的 message_id
+// 协议层参考: lost-woods-go gate/net/proto_endecode.go:156-209 按 cmd_list 条目内嵌的 message_id
 // 递归解码 UnionCmdNotify。
 //
 // MotionState 推断基于速度(是否在地面 + 水平速度区间)。落地切换的那一帧恰好发出一次

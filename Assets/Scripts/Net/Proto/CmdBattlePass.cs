@@ -143,8 +143,17 @@ namespace Proto {
   }
   #region Enums
   public enum BattlePassUnlockStatus {
+    /// <summary>
+    /// 非法状态
+    /// </summary>
     [pbr::OriginalName("BATTLE_PASS_UNLOCK_INVALID")] BattlePassUnlockInvalid = 0,
+    /// <summary>
+    /// 普通免费版BattlePass
+    /// </summary>
     [pbr::OriginalName("BATTLE_PASS_UNLOCK_FREE")] BattlePassUnlockFree = 1,
+    /// <summary>
+    /// 付费版BattlePass, 能领的奖励多一点
+    /// </summary>
     [pbr::OriginalName("BATTLE_PASS_UNLOCK_PAID")] BattlePassUnlockPaid = 2,
   }
 
@@ -200,6 +209,9 @@ namespace Proto {
     /// <summary>Field number for the "cycle_idx" field.</summary>
     public const int CycleIdxFieldNumber = 3;
     private uint cycleIdx_;
+    /// <summary>
+    /// 从1开始的周期序号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CycleIdx {
@@ -212,6 +224,9 @@ namespace Proto {
     /// <summary>Field number for the "end_time" field.</summary>
     public const int EndTimeFieldNumber = 10;
     private uint endTime_;
+    /// <summary>
+    /// 结束时间
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EndTime {
@@ -224,6 +239,9 @@ namespace Proto {
     /// <summary>Field number for the "begin_time" field.</summary>
     public const int BeginTimeFieldNumber = 13;
     private uint beginTime_;
+    /// <summary>
+    /// 开始时间
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint BeginTime {
@@ -466,6 +484,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_progress" field.</summary>
     public const int CurProgressFieldNumber = 13;
     private uint curProgress_;
+    /// <summary>
+    /// 当前进度
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CurProgress {
@@ -478,6 +499,9 @@ namespace Proto {
     /// <summary>Field number for the "mission_status" field.</summary>
     public const int MissionStatusFieldNumber = 15;
     private global::Proto.BattlePassMission.Types.MissionStatus missionStatus_ = global::Proto.BattlePassMission.Types.MissionStatus.MissionInvalid;
+    /// <summary>
+    /// 任务状态
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.BattlePassMission.Types.MissionStatus MissionStatus {
@@ -490,6 +514,9 @@ namespace Proto {
     /// <summary>Field number for the "mission_id" field.</summary>
     public const int MissionIdFieldNumber = 11;
     private uint missionId_;
+    /// <summary>
+    /// mission_id, 即对应的watcher_id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MissionId {
@@ -502,6 +529,9 @@ namespace Proto {
     /// <summary>Field number for the "reward_battle_pass_point" field.</summary>
     public const int RewardBattlePassPointFieldNumber = 3;
     private uint rewardBattlePassPoint_;
+    /// <summary>
+    /// 奖励BP点数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint RewardBattlePassPoint {
@@ -514,6 +544,9 @@ namespace Proto {
     /// <summary>Field number for the "mission_type" field.</summary>
     public const int MissionTypeFieldNumber = 12;
     private uint missionType_;
+    /// <summary>
+    /// 每日/每周期/活动期间
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MissionType {
@@ -526,6 +559,9 @@ namespace Proto {
     /// <summary>Field number for the "total_progress" field.</summary>
     public const int TotalProgressFieldNumber = 6;
     private uint totalProgress_;
+    /// <summary>
+    /// 总进度
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TotalProgress {
@@ -792,9 +828,21 @@ namespace Proto {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static partial class Types {
       public enum MissionStatus {
+        /// <summary>
+        /// 非法
+        /// </summary>
         [pbr::OriginalName("MISSION_INVALID")] MissionInvalid = 0,
+        /// <summary>
+        /// 未结束
+        /// </summary>
         [pbr::OriginalName("MISSION_UNFINISHED")] MissionUnfinished = 1,
+        /// <summary>
+        /// 已结束
+        /// </summary>
         [pbr::OriginalName("MISSION_FINISHED")] MissionFinished = 2,
+        /// <summary>
+        /// 点数已领取
+        /// </summary>
         [pbr::OriginalName("MISSION_POINT_TAKEN")] MissionPointTaken = 3,
       }
 
@@ -852,6 +900,9 @@ namespace Proto {
     /// <summary>Field number for the "level" field.</summary>
     public const int LevelFieldNumber = 4;
     private uint level_;
+    /// <summary>
+    /// 对应等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Level {
@@ -864,6 +915,9 @@ namespace Proto {
     /// <summary>Field number for the "unlock_status" field.</summary>
     public const int UnlockStatusFieldNumber = 2;
     private global::Proto.BattlePassUnlockStatus unlockStatus_ = global::Proto.BattlePassUnlockStatus.BattlePassUnlockInvalid;
+    /// <summary>
+    /// 付费状态
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.BattlePassUnlockStatus UnlockStatus {
@@ -876,6 +930,9 @@ namespace Proto {
     /// <summary>Field number for the "reward_id" field.</summary>
     public const int RewardIdFieldNumber = 7;
     private uint rewardId_;
+    /// <summary>
+    /// 对应的reward_id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint RewardId {
@@ -1969,6 +2026,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 全量通知所有信息
+  /// </summary>
   public sealed partial class BattlePassAllDataNotify : pb::IMessage<BattlePassAllDataNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2018,6 +2078,9 @@ namespace Proto {
     /// <summary>Field number for the "have_cur_schedule" field.</summary>
     public const int HaveCurScheduleFieldNumber = 2;
     private bool haveCurSchedule_;
+    /// <summary>
+    /// 当前是否有排期
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool HaveCurSchedule {
@@ -2245,6 +2308,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 添加/更新BattlePass任务
+  /// </summary>
   public sealed partial class BattlePassMissionUpdateNotify : pb::IMessage<BattlePassMissionUpdateNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2633,6 +2699,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 当前排期相关信息(积分/等级/奖励)变动信息
+  /// </summary>
   public sealed partial class BattlePassCurScheduleUpdateNotify : pb::IMessage<BattlePassCurScheduleUpdateNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2681,6 +2750,9 @@ namespace Proto {
     /// <summary>Field number for the "have_cur_schedule" field.</summary>
     public const int HaveCurScheduleFieldNumber = 11;
     private bool haveCurSchedule_;
+    /// <summary>
+    /// 当前是否有排期
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool HaveCurSchedule {
@@ -2693,6 +2765,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_schedule" field.</summary>
     public const int CurScheduleFieldNumber = 1;
     private global::Proto.BattlePassSchedule curSchedule_;
+    /// <summary>
+    /// 当前排期的信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.BattlePassSchedule CurSchedule {
@@ -2931,6 +3006,9 @@ namespace Proto {
     /// <summary>Field number for the "tag" field.</summary>
     public const int TagFieldNumber = 10;
     private global::Proto.BattlePassRewardTag tag_;
+    /// <summary>
+    /// 领奖Tag
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.BattlePassRewardTag Tag {
@@ -2943,6 +3021,9 @@ namespace Proto {
     /// <summary>Field number for the "option_idx" field.</summary>
     public const int OptionIdxFieldNumber = 14;
     private uint optionIdx_;
+    /// <summary>
+    /// 选项IDX 从1开始
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint OptionIdx {
@@ -3167,6 +3248,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.BattlePassRewardTakeOption> _repeated_takeOptionList_codec
         = pb::FieldCodec.ForMessage(98, global::Proto.BattlePassRewardTakeOption.Parser);
     private readonly pbc::RepeatedField<global::Proto.BattlePassRewardTakeOption> takeOptionList_ = new pbc::RepeatedField<global::Proto.BattlePassRewardTakeOption>();
+    /// <summary>
+    /// 选择道具领奖的选项，用于reward中包含自选道具的情况
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.BattlePassRewardTakeOption> TakeOptionList {
@@ -3386,6 +3470,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.BattlePassRewardTakeOption> _repeated_takeOptionList_codec
         = pb::FieldCodec.ForMessage(74, global::Proto.BattlePassRewardTakeOption.Parser);
     private readonly pbc::RepeatedField<global::Proto.BattlePassRewardTakeOption> takeOptionList_ = new pbc::RepeatedField<global::Proto.BattlePassRewardTakeOption>();
+    /// <summary>
+    /// 选择道具领奖的选项，用于reward中包含自选道具的情况
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.BattlePassRewardTakeOption> TakeOptionList {

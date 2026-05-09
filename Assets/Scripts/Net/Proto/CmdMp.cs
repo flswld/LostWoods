@@ -170,6 +170,10 @@ namespace Proto {
 
   }
   #region Messages
+  /// <summary>
+  /// 玩家申请进入联机通知, 会转发给相应玩家
+  /// S --> C
+  /// </summary>
   public sealed partial class PlayerApplyEnterMpNotify : pb::IMessage<PlayerApplyEnterMpNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -243,6 +247,9 @@ namespace Proto {
     /// <summary>Field number for the "src_player_info" field.</summary>
     public const int SrcPlayerInfoFieldNumber = 2;
     private global::Proto.OnlinePlayerInfo srcPlayerInfo_;
+    /// <summary>
+    /// 相关玩家信息，服务器填写
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.OnlinePlayerInfo SrcPlayerInfo {
@@ -457,6 +464,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家客户端发起的联机申请
+  /// </summary>
   public sealed partial class PlayerApplyEnterMpReq : pb::IMessage<PlayerApplyEnterMpReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -504,6 +514,9 @@ namespace Proto {
     /// <summary>Field number for the "target_uid" field.</summary>
     public const int TargetUidFieldNumber = 4;
     private uint targetUid_;
+    /// <summary>
+    /// 目标UID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TargetUid {
@@ -711,6 +724,9 @@ namespace Proto {
     /// <summary>Field number for the "retcode" field.</summary>
     public const int RetcodeFieldNumber = 5;
     private int retcode_;
+    /// <summary>
+    /// 只代表申请协议的返回码，申请结果请看下面的通知
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int Retcode {
@@ -723,6 +739,9 @@ namespace Proto {
     /// <summary>Field number for the "target_uid" field.</summary>
     public const int TargetUidFieldNumber = 3;
     private uint targetUid_;
+    /// <summary>
+    /// 目标UID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TargetUid {
@@ -940,6 +959,10 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 处理玩家申请的结果通知，也会推给申请玩家
+  /// S --> C
+  /// </summary>
   public sealed partial class PlayerApplyEnterMpResultNotify : pb::IMessage<PlayerApplyEnterMpResultNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -990,6 +1013,9 @@ namespace Proto {
     /// <summary>Field number for the "is_agreed" field.</summary>
     public const int IsAgreedFieldNumber = 2;
     private bool isAgreed_;
+    /// <summary>
+    /// 是否同意
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsAgreed {
@@ -1014,6 +1040,9 @@ namespace Proto {
     /// <summary>Field number for the "reason" field.</summary>
     public const int ReasonFieldNumber = 13;
     private global::Proto.PlayerApplyEnterMpResultNotify.Types.Reason reason_ = global::Proto.PlayerApplyEnterMpResultNotify.Types.Reason.PlayerJudge;
+    /// <summary>
+    /// 理由
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.PlayerApplyEnterMpResultNotify.Types.Reason Reason {
@@ -1026,6 +1055,9 @@ namespace Proto {
     /// <summary>Field number for the "target_uid" field.</summary>
     public const int TargetUidFieldNumber = 1;
     private uint targetUid_;
+    /// <summary>
+    /// 被申请者的UID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TargetUid {
@@ -1251,11 +1283,29 @@ namespace Proto {
       }
 
       public enum Reason {
+        /// <summary>
+        /// 玩家决定
+        /// </summary>
         [pbr::OriginalName("PLAYER_JUDGE")] PlayerJudge = 0,
+        /// <summary>
+        /// 场景无法进入
+        /// </summary>
         [pbr::OriginalName("SCENE_CANNOT_ENTER")] SceneCannotEnter = 1,
+        /// <summary>
+        /// 玩家无法进联机
+        /// </summary>
         [pbr::OriginalName("PLAYER_CANNOT_ENTER_MP")] PlayerCannotEnterMp = 2,
+        /// <summary>
+        /// 系统判定
+        /// </summary>
         [pbr::OriginalName("SYSTEM_JUDGE")] SystemJudge = 3,
+        /// <summary>
+        /// 允许进入的玩家满了
+        /// </summary>
         [pbr::OriginalName("ALLOW_ENTER_PLAYER_FULL")] AllowEnterPlayerFull = 4,
+        /// <summary>
+        /// 世界等级比主机低
+        /// </summary>
         [pbr::OriginalName("WORLD_LEVEL_LOWER_THAN_HOST")] WorldLevelLowerThanHost = 5,
         [pbr::OriginalName("HOST_IN_MATCH")] HostInMatch = 6,
         [pbr::OriginalName("PLAYER_IN_BLACKLIST")] PlayerInBlacklist = 7,
@@ -1272,6 +1322,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 回复申请通知的请求
+  /// </summary>
   public sealed partial class PlayerApplyEnterMpResultReq : pb::IMessage<PlayerApplyEnterMpResultReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1320,6 +1373,9 @@ namespace Proto {
     /// <summary>Field number for the "apply_uid" field.</summary>
     public const int ApplyUidFieldNumber = 2;
     private uint applyUid_;
+    /// <summary>
+    /// 申请者的UID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ApplyUid {
@@ -1332,6 +1388,9 @@ namespace Proto {
     /// <summary>Field number for the "is_agreed" field.</summary>
     public const int IsAgreedFieldNumber = 12;
     private bool isAgreed_;
+    /// <summary>
+    /// 是否同意
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsAgreed {
@@ -1576,6 +1635,9 @@ namespace Proto {
     /// <summary>Field number for the "is_agreed" field.</summary>
     public const int IsAgreedFieldNumber = 3;
     private bool isAgreed_;
+    /// <summary>
+    /// 是否同意
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsAgreed {
@@ -1588,6 +1650,9 @@ namespace Proto {
     /// <summary>Field number for the "apply_uid" field.</summary>
     public const int ApplyUidFieldNumber = 10;
     private uint applyUid_;
+    /// <summary>
+    /// 申请者的UID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ApplyUid {
@@ -1829,6 +1894,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家从联机中退出回到单机的通知
+  /// </summary>
   public sealed partial class PlayerQuitFromMpNotify : pb::IMessage<PlayerQuitFromMpNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1876,6 +1944,9 @@ namespace Proto {
     /// <summary>Field number for the "reason" field.</summary>
     public const int ReasonFieldNumber = 11;
     private global::Proto.PlayerQuitFromMpNotify.Types.QuitReason reason_ = global::Proto.PlayerQuitFromMpNotify.Types.QuitReason.Invalid;
+    /// <summary>
+    /// 退出的理由
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.PlayerQuitFromMpNotify.Types.QuitReason Reason {
@@ -2029,10 +2100,25 @@ namespace Proto {
       }
 
       public enum QuitReason {
+        /// <summary>
+        /// 非法无意义
+        /// </summary>
         [pbr::OriginalName("INVALID")] Invalid = 0,
+        /// <summary>
+        /// 主机因无其他角色直接退出
+        /// </summary>
         [pbr::OriginalName("HOST_NO_OTHER_PLAYER")] HostNoOtherPlayer = 1,
+        /// <summary>
+        /// 被主机踢了
+        /// </summary>
         [pbr::OriginalName("KICK_BY_HOST")] KickByHost = 2,
+        /// <summary>
+        /// 回自己世界
+        /// </summary>
         [pbr::OriginalName("BACK_TO_MY_WORLD")] BackToMyWorld = 3,
+        /// <summary>
+        /// 主机掉线踢人
+        /// </summary>
         [pbr::OriginalName("KICK_BY_HOST_LOGOUT")] KickByHostLogout = 4,
         [pbr::OriginalName("KICK_BY_HOST_BLOCK")] KickByHostBlock = 5,
         [pbr::OriginalName("BE_BLOCKED")] BeBlocked = 6,
@@ -2047,6 +2133,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家尝试进入联机通知
+  /// </summary>
   public sealed partial class PlayerPreEnterMpNotify : pb::IMessage<PlayerPreEnterMpNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2120,6 +2209,9 @@ namespace Proto {
     /// <summary>Field number for the "nickname" field.</summary>
     public const int NicknameFieldNumber = 6;
     private string nickname_ = "";
+    /// <summary>
+    /// 昵称
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Nickname {
@@ -2321,8 +2413,17 @@ namespace Proto {
       }
 
       public enum State {
+        /// <summary>
+        /// 非法
+        /// </summary>
         [pbr::OriginalName("INVALID")] Invalid = 0,
+        /// <summary>
+        /// 进入开始
+        /// </summary>
         [pbr::OriginalName("START")] Start = 1,
+        /// <summary>
+        /// 进入超时
+        /// </summary>
         [pbr::OriginalName("TIMEOUT")] Timeout = 2,
       }
 
@@ -2548,6 +2649,9 @@ namespace Proto {
     /// <summary>Field number for the "mp_ret" field.</summary>
     public const int MpRetFieldNumber = 15;
     private int mpRet_;
+    /// <summary>
+    /// MP的返回码，当返回为Succ时可以进入联机
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int MpRet {
@@ -2560,6 +2664,9 @@ namespace Proto {
     /// <summary>Field number for the "retcode" field.</summary>
     public const int RetcodeFieldNumber = 2;
     private int retcode_;
+    /// <summary>
+    /// req本身的返回码
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int Retcode {
@@ -2574,6 +2681,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_paramList_codec
         = pb::FieldCodec.ForUInt32(66);
     private readonly pbc::RepeatedField<uint> paramList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// MP失败时会填写的失败原因参数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> ParamList {

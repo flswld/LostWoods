@@ -7,10 +7,15 @@ namespace LostWoods.Game
 {
     public class HiddenToggle : MonoBehaviour
     {
+        // 切到隐身(树)时相机距离的倍率 — 树模型比角色大,镜头需要拉远才能看到全貌。
+        // 倒数用作切回真身时的缩回倍率。
+        private const float kHiddenCameraZoom = 3f;
+
         private bool isHidden = false;
         private GameObject localPlayer = null;
         private GameObject localPlayerHidden = null;
         private EntityManager _entityManager;
+        private CameraFollow _camera;
     
         void Start()
         {
@@ -21,6 +26,8 @@ namespace LostWoods.Game
                 _entityManager.OnLocalAvatarSpawned    += OnLocalSpawned;
                 _entityManager.OnLocalAvatarDespawning += OnLocalDespawning;
             }
+            // 缓存主相机的 CameraFollow,切换替身时调 Zoom 把镜头推远/拉近
+            _camera = FindObjectOfType<CameraFollow>();
             var runner = Hk4eClientRunner.Instance;
             if (runner != null && runner.Client != null)
             {
@@ -123,17 +130,32 @@ namespace LostWoods.Game
                 // 这样 cloth particle 在隐身期间一直跟着 transform 同步,显身瞬间不会被
                 // 物理引擎从 A 点"扯"到 B 点。
                 SetRealAvatarVisible(false);
+                // 激活树前清树的跳跃残留 — 树上次被 SetActive(false) 关掉时如果 mover 还在
+                // 上升期(isJump=true / jumpTotalTime<JumpTime),恢复 active 后 Update 会继续
+                // 跑上升期逻辑 → "弹起来一下"。
+                ResetMoverJumpState(localPlayerHidden);
                 localPlayerHidden.SetActive(true);
+                if (_camera != null) _camera.Zoom(kHiddenCameraZoom);
                 isHidden = true;
             }
             else
             {
+                // 同上,反过来:激活真身前清真身跳跃残留。
+                ResetMoverJumpState(localPlayer);
                 SetRealAvatarVisible(true);
                 localPlayerHidden.SetActive(false);
+                if (_camera != null) _camera.Zoom(1f);
                 isHidden = false;
             }
             // 同时通知服务端转发给同场景其他玩家,让他们也 toggle 我的渲染状态
             NotifyRenderersChanged();
+        }
+
+        private static void ResetMoverJumpState(GameObject go)
+        {
+            if (go == null) return;
+            var mover = go.GetComponent<PlayerMover>();
+            if (mover != null) mover.ResetJumpState();
         }
 
         // 发 EvtEntityRenderersChangedNotify 让其他玩家同步隐身/显身状态。
@@ -172,7 +194,8 @@ namespace LostWoods.Game
                 smr.enabled = visible;
             foreach (var mr in localPlayer.GetComponentsInChildren<MeshRenderer>(true))
                 mr.enabled = visible;
-            // 关键盘/摇杆响应,避免隐身期间真实角色还在动
+            // 关键盘/摇杆响应,避免隐身期间真实角色还在动。跳跃状态的 reset 在 HideInput
+            // 里集中处理 — 哪边被激活就 reset 哪边,SetRealAvatarVisible 这里只管显隐。
             var mover = localPlayer.GetComponent<PlayerMover>();
             if (mover != null) mover.enabled = visible;
             // 关 CharacterController,避免和隐身替身的 CC 互相挤

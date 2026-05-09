@@ -134,6 +134,9 @@ namespace Proto {
 
   }
   #region Messages
+  /// <summary>
+  /// 角色技能天赋解锁
+  /// </summary>
   public sealed partial class UnlockAvatarTalentReq : pb::IMessage<UnlockAvatarTalentReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -182,6 +185,9 @@ namespace Proto {
     /// <summary>Field number for the "talent_id" field.</summary>
     public const int TalentIdFieldNumber = 13;
     private uint talentId_;
+    /// <summary>
+    /// 天赋ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TalentId {
@@ -194,6 +200,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 3;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -425,6 +434,9 @@ namespace Proto {
     /// <summary>Field number for the "talent_id" field.</summary>
     public const int TalentIdFieldNumber = 2;
     private uint talentId_;
+    /// <summary>
+    /// 天赋ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TalentId {
@@ -449,6 +461,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 10;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -654,6 +669,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色解锁天赋通知(增加后通知，S->C)
+  /// </summary>
   public sealed partial class AvatarUnlockTalentNotify : pb::IMessage<AvatarUnlockTalentNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -704,6 +722,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 14;
     private uint entityId_;
+    /// <summary>
+    /// 角色实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -716,6 +737,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 13;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -728,6 +752,9 @@ namespace Proto {
     /// <summary>Field number for the "talent_id" field.</summary>
     public const int TalentIdFieldNumber = 10;
     private uint talentId_;
+    /// <summary>
+    /// 天赋ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TalentId {
@@ -740,6 +767,9 @@ namespace Proto {
     /// <summary>Field number for the "skill_depot_id" field.</summary>
     public const int SkillDepotIdFieldNumber = 1;
     private uint skillDepotId_;
+    /// <summary>
+    /// 技能库ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SkillDepotId {
@@ -969,6 +999,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色技能库改变通知(S->C)
+  /// </summary>
   public sealed partial class AvatarSkillDepotChangeNotify : pb::IMessage<AvatarSkillDepotChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1023,6 +1056,9 @@ namespace Proto {
     /// <summary>Field number for the "skill_depot_id" field.</summary>
     public const int SkillDepotIdFieldNumber = 15;
     private uint skillDepotId_;
+    /// <summary>
+    /// 技能库ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SkillDepotId {
@@ -1037,6 +1073,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, uint>.Codec _map_proudSkillExtraLevelMap_codec
         = new pbc::MapField<uint, uint>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForUInt32(16, 0), 114);
     private readonly pbc::MapField<uint, uint> proudSkillExtraLevelMap_ = new pbc::MapField<uint, uint>();
+    /// <summary>
+    /// 得意技额外等级(key:得意技组ID)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, uint> ProudSkillExtraLevelMap {
@@ -1048,6 +1087,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_talentIdList_codec
         = pb::FieldCodec.ForUInt32(74);
     private readonly pbc::RepeatedField<uint> talentIdList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 已解锁天赋ID列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> TalentIdList {
@@ -1059,6 +1101,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_proudSkillList_codec
         = pb::FieldCodec.ForUInt32(34);
     private readonly pbc::RepeatedField<uint> proudSkillList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 已解锁得意技ID列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> ProudSkillList {
@@ -1068,6 +1113,9 @@ namespace Proto {
     /// <summary>Field number for the "core_proud_skill_level" field.</summary>
     public const int CoreProudSkillLevelFieldNumber = 2;
     private uint coreProudSkillLevel_;
+    /// <summary>
+    /// 核心得意技等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CoreProudSkillLevel {
@@ -1080,6 +1128,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 7;
     private uint entityId_;
+    /// <summary>
+    /// 角色实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -1092,6 +1143,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 12;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -1106,6 +1160,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, uint>.Codec _map_skillLevelMap_codec
         = new pbc::MapField<uint, uint>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForUInt32(16, 0), 26);
     private readonly pbc::MapField<uint, uint> skillLevelMap_ = new pbc::MapField<uint, uint>();
+    /// <summary>
+    /// 主动技能等级(skill_id=>level)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, uint> SkillLevelMap {
@@ -1392,6 +1449,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 大天赋点转化
+  /// </summary>
   public sealed partial class BigTalentPointConvertReq : pb::IMessage<BigTalentPointConvertReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1442,6 +1502,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<ulong> _repeated_itemGuidList_codec
         = pb::FieldCodec.ForUInt64(50);
     private readonly pbc::RepeatedField<ulong> itemGuidList_ = new pbc::RepeatedField<ulong>();
+    /// <summary>
+    /// 转化大天赋点的道具列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<ulong> ItemGuidList {
@@ -1451,6 +1514,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 3;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -1685,6 +1751,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 8;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -1866,6 +1935,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色技能最大累积次数通知(改变后通知，S->C)
+  /// </summary>
   public sealed partial class AvatarSkillMaxChargeCountNotify : pb::IMessage<AvatarSkillMaxChargeCountNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1915,6 +1987,9 @@ namespace Proto {
     /// <summary>Field number for the "skill_id" field.</summary>
     public const int SkillIdFieldNumber = 6;
     private uint skillId_;
+    /// <summary>
+    /// 技能ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SkillId {
@@ -1927,6 +2002,9 @@ namespace Proto {
     /// <summary>Field number for the "max_charge_count" field.</summary>
     public const int MaxChargeCountFieldNumber = 11;
     private uint maxChargeCount_;
+    /// <summary>
+    /// 最大累积次数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MaxChargeCount {
@@ -1939,6 +2017,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 7;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -2144,6 +2225,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色技能信息通知(S->C，在后台角色出战时通知)
+  /// </summary>
   public sealed partial class AvatarSkillInfoNotify : pb::IMessage<AvatarSkillInfoNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2194,6 +2278,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, global::Proto.AvatarSkillInfo>.Codec _map_skillMap_codec
         = new pbc::MapField<uint, global::Proto.AvatarSkillInfo>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForMessage(18, global::Proto.AvatarSkillInfo.Parser), 90);
     private readonly pbc::MapField<uint, global::Proto.AvatarSkillInfo> skillMap_ = new pbc::MapField<uint, global::Proto.AvatarSkillInfo>();
+    /// <summary>
+    /// 角色技能信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, global::Proto.AvatarSkillInfo> SkillMap {
@@ -2203,6 +2290,9 @@ namespace Proto {
     /// <summary>Field number for the "guid" field.</summary>
     public const int GuidFieldNumber = 4;
     private ulong guid_;
+    /// <summary>
+    /// 角色唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong Guid {
@@ -2374,6 +2464,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 升级（激活）角色得意技
+  /// </summary>
   public sealed partial class ProudSkillUpgradeReq : pb::IMessage<ProudSkillUpgradeReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2423,6 +2516,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 5;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -2435,6 +2531,9 @@ namespace Proto {
     /// <summary>Field number for the "old_proud_skill_level" field.</summary>
     public const int OldProudSkillLevelFieldNumber = 4;
     private uint oldProudSkillLevel_;
+    /// <summary>
+    /// 旧的得意技等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint OldProudSkillLevel {
@@ -2447,6 +2546,9 @@ namespace Proto {
     /// <summary>Field number for the "proud_skill_id" field.</summary>
     public const int ProudSkillIdFieldNumber = 14;
     private uint proudSkillId_;
+    /// <summary>
+    /// 得意技（一般只有核心得意技）
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ProudSkillId {
@@ -2702,6 +2804,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 6;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -2714,6 +2819,9 @@ namespace Proto {
     /// <summary>Field number for the "proud_skill_id" field.</summary>
     public const int ProudSkillIdFieldNumber = 10;
     private uint proudSkillId_;
+    /// <summary>
+    /// 得意技
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ProudSkillId {
@@ -2931,6 +3039,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色得意技激活通知（得意技升级成功或角色突破时通知）
+  /// </summary>
   public sealed partial class ProudSkillChangeNotify : pb::IMessage<ProudSkillChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2981,6 +3092,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 11;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -2993,6 +3107,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 4;
     private uint entityId_;
+    /// <summary>
+    /// 角色实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -3005,6 +3122,9 @@ namespace Proto {
     /// <summary>Field number for the "skill_depot_id" field.</summary>
     public const int SkillDepotIdFieldNumber = 8;
     private uint skillDepotId_;
+    /// <summary>
+    /// 技能库
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SkillDepotId {
@@ -3019,6 +3139,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_proudSkillList_codec
         = pb::FieldCodec.ForUInt32(98);
     private readonly pbc::RepeatedField<uint> proudSkillList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 激活了的得意技
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> ProudSkillList {
@@ -3237,6 +3360,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 升级角色主动技能
+  /// </summary>
   public sealed partial class AvatarSkillUpgradeReq : pb::IMessage<AvatarSkillUpgradeReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3286,6 +3412,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 7;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -3298,6 +3427,9 @@ namespace Proto {
     /// <summary>Field number for the "old_level" field.</summary>
     public const int OldLevelFieldNumber = 3;
     private uint oldLevel_;
+    /// <summary>
+    /// 升级前的角色技能等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint OldLevel {
@@ -3310,6 +3442,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_skill_id" field.</summary>
     public const int AvatarSkillIdFieldNumber = 4;
     private uint avatarSkillId_;
+    /// <summary>
+    /// 主动技能ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AvatarSkillId {
@@ -3567,6 +3702,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 11;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -3579,6 +3717,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_level" field.</summary>
     public const int CurLevelFieldNumber = 14;
     private uint curLevel_;
+    /// <summary>
+    /// 升级后的角色技能等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CurLevel {
@@ -3591,6 +3732,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_skill_id" field.</summary>
     public const int AvatarSkillIdFieldNumber = 9;
     private uint avatarSkillId_;
+    /// <summary>
+    /// 主动技能ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AvatarSkillId {
@@ -3603,6 +3747,9 @@ namespace Proto {
     /// <summary>Field number for the "old_level" field.</summary>
     public const int OldLevelFieldNumber = 3;
     private uint oldLevel_;
+    /// <summary>
+    /// 升级前的角色技能等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint OldLevel {
@@ -3868,6 +4015,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色主动技能变化通知（主动技能升级时通知）
+  /// </summary>
   public sealed partial class AvatarSkillChangeNotify : pb::IMessage<AvatarSkillChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3920,6 +4070,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_level" field.</summary>
     public const int CurLevelFieldNumber = 11;
     private uint curLevel_;
+    /// <summary>
+    /// 升级后的角色技能等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CurLevel {
@@ -3932,6 +4085,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 2;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -3944,6 +4100,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 7;
     private uint entityId_;
+    /// <summary>
+    /// 角色实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -3956,6 +4115,9 @@ namespace Proto {
     /// <summary>Field number for the "skill_depot_id" field.</summary>
     public const int SkillDepotIdFieldNumber = 13;
     private uint skillDepotId_;
+    /// <summary>
+    /// 技能库
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SkillDepotId {
@@ -3968,6 +4130,9 @@ namespace Proto {
     /// <summary>Field number for the "old_level" field.</summary>
     public const int OldLevelFieldNumber = 1;
     private uint oldLevel_;
+    /// <summary>
+    /// 升级前的角色技能等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint OldLevel {
@@ -3980,6 +4145,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_skill_id" field.</summary>
     public const int AvatarSkillIdFieldNumber = 6;
     private uint avatarSkillId_;
+    /// <summary>
+    /// 主动技能ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AvatarSkillId {
@@ -4257,6 +4425,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 得意技额外等级变化通知
+  /// </summary>
   public sealed partial class ProudSkillExtraLevelNotify : pb::IMessage<ProudSkillExtraLevelNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4307,6 +4478,9 @@ namespace Proto {
     /// <summary>Field number for the "talent_type" field.</summary>
     public const int TalentTypeFieldNumber = 11;
     private uint talentType_;
+    /// <summary>
+    /// 技能类型：主动技能/核心得意技/固有得意技
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TalentType {
@@ -4319,6 +4493,9 @@ namespace Proto {
     /// <summary>Field number for the "talent_index" field.</summary>
     public const int TalentIndexFieldNumber = 8;
     private uint talentIndex_;
+    /// <summary>
+    /// 技能索引
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TalentIndex {
@@ -4331,6 +4508,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 15;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -4343,6 +4523,9 @@ namespace Proto {
     /// <summary>Field number for the "extra_level" field.</summary>
     public const int ExtraLevelFieldNumber = 3;
     private uint extraLevel_;
+    /// <summary>
+    /// 额外等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ExtraLevel {
@@ -4572,6 +4755,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 是否能使用主动技能的通知，爬塔使用(S->C)
+  /// </summary>
   public sealed partial class CanUseSkillNotify : pb::IMessage<CanUseSkillNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4619,6 +4805,9 @@ namespace Proto {
     /// <summary>Field number for the "is_can_use_skill" field.</summary>
     public const int IsCanUseSkillFieldNumber = 2;
     private bool isCanUseSkill_;
+    /// <summary>
+    /// 是否能使用主动技能，默认可以使用
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsCanUseSkill {

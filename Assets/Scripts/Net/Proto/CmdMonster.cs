@@ -41,6 +41,9 @@ namespace Proto {
 
   }
   #region Messages
+  /// <summary>
+  /// 怪物召唤标记通知(改变时通知，S->C)
+  /// </summary>
   public sealed partial class MonsterSummonTagNotify : pb::IMessage<MonsterSummonTagNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -91,6 +94,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, uint>.Codec _map_summonTagMap_codec
         = new pbc::MapField<uint, uint>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForUInt32(16, 0), 10);
     private readonly pbc::MapField<uint, uint> summonTagMap_ = new pbc::MapField<uint, uint>();
+    /// <summary>
+    /// 召唤数据组(tag->count)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, uint> SummonTagMap {
@@ -100,6 +106,9 @@ namespace Proto {
     /// <summary>Field number for the "monster_entity_id" field.</summary>
     public const int MonsterEntityIdFieldNumber = 8;
     private uint monsterEntityId_;
+    /// <summary>
+    /// 怪物实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MonsterEntityId {

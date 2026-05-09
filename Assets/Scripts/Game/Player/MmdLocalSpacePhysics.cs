@@ -24,7 +24,10 @@ namespace LostWoods.Game
     [DisallowMultipleComponent]
     public sealed class MmdLocalSpacePhysics : MonoBehaviour
     {
-        // 帧内缓存的真实 transform,LateUpdate 期间从这里恢复
+        // 帧内缓存的真实 transform,LateUpdate 期间从这里恢复。
+        // internal 而不是 private — 让兄弟组件 MmdLocalSpacePhysicsRestore(同一程序集)
+        // 能跨实例读到这个值;它的 LateUpdate(ExecutionOrder=150)从 _src.cachedPos/Rot
+        // 把 transform 还原回真实位置。
         internal Vector3    cachedPos;
         internal Quaternion cachedRot;
 

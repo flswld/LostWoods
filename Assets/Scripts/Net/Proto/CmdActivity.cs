@@ -4293,6 +4293,10 @@ namespace Proto {
   #endregion
 
   #region Messages
+  /// <summary>
+  /// 通用活动协议 [2001, 2011)
+  /// 获取当前开放以及将要开放的活动排期
+  /// </summary>
   public sealed partial class GetActivityScheduleReq : pb::IMessage<GetActivityScheduleReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4870,6 +4874,9 @@ namespace Proto {
     /// <summary>Field number for the "remain_fly_sea_lamp_num" field.</summary>
     public const int RemainFlySeaLampNumFieldNumber = 4;
     private uint remainFlySeaLampNum_;
+    /// <summary>
+    /// 今天剩余放花灯数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint RemainFlySeaLampNum {
@@ -5065,6 +5072,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 获取各个活动的详细数据
+  /// </summary>
   public sealed partial class GetActivityInfoReq : pb::IMessage<GetActivityInfoReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -5534,6 +5544,9 @@ namespace Proto {
     /// <summary>Field number for the "is_finished" field.</summary>
     public const int IsFinishedFieldNumber = 6;
     private bool isFinished_;
+    /// <summary>
+    /// 结束时会主动同步给客户端
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsFinished {
@@ -5675,6 +5688,9 @@ namespace Proto {
     /// <summary>Field number for the "is_play_open_anim" field.</summary>
     public const int IsPlayOpenAnimFieldNumber = 13;
     private bool isPlayOpenAnim_;
+    /// <summary>
+    /// 是否已经播放过开始效果
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsPlayOpenAnim {
@@ -5791,6 +5807,9 @@ namespace Proto {
     /// <summary>Field number for the "is_starting" field.</summary>
     public const int IsStartingFieldNumber = 9;
     private bool isStarting_;
+    /// <summary>
+    /// 标识是不是活动开始时的通知包
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsStarting {
@@ -10055,6 +10074,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 客户端已经播放过开始动画或是效果
+  /// </summary>
   public sealed partial class ActivityPlayOpenAnimNotify : pb::IMessage<ActivityPlayOpenAnimNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10260,6 +10282,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 服务端主动推送活动数据给客户端
+  /// </summary>
   public sealed partial class ActivityInfoNotify : pb::IMessage<ActivityInfoNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10474,6 +10499,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 登入时服务端主动推送排期信息给客户端
+  /// </summary>
   public sealed partial class ActivityScheduleInfoNotify : pb::IMessage<ActivityScheduleInfoNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10533,6 +10561,9 @@ namespace Proto {
     /// <summary>Field number for the "remain_fly_sea_lamp_num" field.</summary>
     public const int RemainFlySeaLampNumFieldNumber = 6;
     private uint remainFlySeaLampNum_;
+    /// <summary>
+    /// 今天剩余放花灯数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint RemainFlySeaLampNum {
@@ -12563,6 +12594,10 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// /////////////////////// 海灯节活动相关协议 [2011, )
+  /// 海灯节活动和玩家数据
+  /// </summary>
   public sealed partial class SeaLampActivityDetailInfo : pb::IMessage<SeaLampActivityDetailInfo>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -12616,6 +12651,9 @@ namespace Proto {
     /// <summary>Field number for the "phase_id" field.</summary>
     public const int PhaseIdFieldNumber = 14;
     private uint phaseId_;
+    /// <summary>
+    /// 阶段编号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PhaseId {
@@ -12630,6 +12668,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_takenPhaseRewardList_codec
         = pb::FieldCodec.ForUInt32(10);
     private readonly pbc::RepeatedField<uint> takenPhaseRewardList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 已经领取的阶段奖励
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> TakenPhaseRewardList {
@@ -12641,6 +12682,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_takenContributionRewardList_codec
         = pb::FieldCodec.ForUInt32(58);
     private readonly pbc::RepeatedField<uint> takenContributionRewardList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 已经领取的贡献奖励
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> TakenContributionRewardList {
@@ -12650,6 +12694,9 @@ namespace Proto {
     /// <summary>Field number for the "progress" field.</summary>
     public const int ProgressFieldNumber = 8;
     private uint progress_;
+    /// <summary>
+    /// 进度值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Progress {
@@ -12662,6 +12709,9 @@ namespace Proto {
     /// <summary>Field number for the "contribution" field.</summary>
     public const int ContributionFieldNumber = 15;
     private uint contribution_;
+    /// <summary>
+    /// 玩家当前总的贡献值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Contribution {
@@ -12674,6 +12724,9 @@ namespace Proto {
     /// <summary>Field number for the "factor" field.</summary>
     public const int FactorFieldNumber = 13;
     private uint factor_;
+    /// <summary>
+    /// 区服进度系数（百分比格式）
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Factor {
@@ -12686,6 +12739,9 @@ namespace Proto {
     /// <summary>Field number for the "days" field.</summary>
     public const int DaysFieldNumber = 4;
     private uint days_;
+    /// <summary>
+    /// 当前第几天，0表示海灯节开放的当天
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Days {
@@ -12956,6 +13012,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家放飞花灯请求
+  /// </summary>
   public sealed partial class SeaLampFlyLampReq : pb::IMessage<SeaLampFlyLampReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -13006,6 +13065,9 @@ namespace Proto {
     /// <summary>Field number for the "item_id" field.</summary>
     public const int ItemIdFieldNumber = 9;
     private uint itemId_;
+    /// <summary>
+    /// 限制数量为1
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ItemId {
@@ -13042,6 +13104,9 @@ namespace Proto {
     /// <summary>Field number for the "item_num" field.</summary>
     public const int ItemNumFieldNumber = 5;
     private uint itemNum_;
+    /// <summary>
+    /// 花灯数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ItemNum {
@@ -13330,6 +13395,9 @@ namespace Proto {
     /// <summary>Field number for the "item_num" field.</summary>
     public const int ItemNumFieldNumber = 9;
     private uint itemNum_;
+    /// <summary>
+    /// 花灯数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ItemNum {
@@ -13559,6 +13627,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 领取贡献值对应的奖励
+  /// </summary>
   public sealed partial class SeaLampTakeContributionRewardReq : pb::IMessage<SeaLampTakeContributionRewardReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -13619,6 +13690,9 @@ namespace Proto {
     /// <summary>Field number for the "config_id" field.</summary>
     public const int ConfigIdFieldNumber = 10;
     private uint configId_;
+    /// <summary>
+    /// 奖励编号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ConfigId {
@@ -13849,6 +13923,9 @@ namespace Proto {
     /// <summary>Field number for the "config_id" field.</summary>
     public const int ConfigIdFieldNumber = 9;
     private uint configId_;
+    /// <summary>
+    /// 奖励编号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ConfigId {
@@ -14042,6 +14119,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 领取阶段结束对应的奖励
+  /// </summary>
   public sealed partial class SeaLampTakePhaseRewardReq : pb::IMessage<SeaLampTakePhaseRewardReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -14090,6 +14170,9 @@ namespace Proto {
     /// <summary>Field number for the "phase_id" field.</summary>
     public const int PhaseIdFieldNumber = 12;
     private uint phaseId_;
+    /// <summary>
+    /// 阶段编号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PhaseId {
@@ -14332,6 +14415,9 @@ namespace Proto {
     /// <summary>Field number for the "phase_id" field.</summary>
     public const int PhaseIdFieldNumber = 2;
     private uint phaseId_;
+    /// <summary>
+    /// 阶段编号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PhaseId {
@@ -14525,6 +14611,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 海灯节贡献材料
+  /// </summary>
   public sealed partial class SeaLampContributeItemReq : pb::IMessage<SeaLampContributeItemReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -14806,6 +14895,9 @@ namespace Proto {
     /// <summary>Field number for the "add_contribution" field.</summary>
     public const int AddContributionFieldNumber = 7;
     private uint addContribution_;
+    /// <summary>
+    /// 增加的贡献值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AddContribution {
@@ -14818,6 +14910,9 @@ namespace Proto {
     /// <summary>Field number for the "add_progress" field.</summary>
     public const int AddProgressFieldNumber = 1;
     private uint addProgress_;
+    /// <summary>
+    /// 增加的进度值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AddProgress {
@@ -14830,6 +14925,9 @@ namespace Proto {
     /// <summary>Field number for the "total_contribution" field.</summary>
     public const int TotalContributionFieldNumber = 14;
     private uint totalContribution_;
+    /// <summary>
+    /// 当前玩家的贡献值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TotalContribution {
@@ -16521,6 +16619,9 @@ namespace Proto {
     /// <summary>Field number for the "count_down_text" field.</summary>
     public const int CountDownTextFieldNumber = 9;
     private string countDownText_ = "";
+    /// <summary>
+    /// 倒计时提示文本
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string CountDownText {
@@ -16533,6 +16634,9 @@ namespace Proto {
     /// <summary>Field number for the "center_system_text" field.</summary>
     public const int CenterSystemTextFieldNumber = 8;
     private string centerSystemText_ = "";
+    /// <summary>
+    /// 屏幕中央弹出提示
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string CenterSystemText {
@@ -16545,6 +16649,9 @@ namespace Proto {
     /// <summary>Field number for the "count_down_frequency" field.</summary>
     public const int CountDownFrequencyFieldNumber = 1;
     private uint countDownFrequency_;
+    /// <summary>
+    /// 倒计时提示频率
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CountDownFrequency {
@@ -16557,6 +16664,9 @@ namespace Proto {
     /// <summary>Field number for the "config_id" field.</summary>
     public const int ConfigIdFieldNumber = 7;
     private uint configId_;
+    /// <summary>
+    /// sql表ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ConfigId {
@@ -16569,6 +16679,9 @@ namespace Proto {
     /// <summary>Field number for the "begin_time" field.</summary>
     public const int BeginTimeFieldNumber = 4;
     private uint beginTime_;
+    /// <summary>
+    /// 起始时间
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint BeginTime {
@@ -16581,6 +16694,9 @@ namespace Proto {
     /// <summary>Field number for the "center_system_frequency" field.</summary>
     public const int CenterSystemFrequencyFieldNumber = 11;
     private uint centerSystemFrequency_;
+    /// <summary>
+    /// 屏幕中央提示频率
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CenterSystemFrequency {
@@ -16593,6 +16709,9 @@ namespace Proto {
     /// <summary>Field number for the "dungeon_confirm_text" field.</summary>
     public const int DungeonConfirmTextFieldNumber = 2;
     private string dungeonConfirmText_ = "";
+    /// <summary>
+    /// 地下城确认框文本
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string DungeonConfirmText {
@@ -16617,6 +16736,9 @@ namespace Proto {
     /// <summary>Field number for the "end_time" field.</summary>
     public const int EndTimeFieldNumber = 10;
     private uint endTime_;
+    /// <summary>
+    /// 结束时间
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EndTime {
@@ -16951,6 +17073,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 客户端准备切换地形(因为活动开启)
+  /// </summary>
   public sealed partial class LoadActivityTerrainNotify : pb::IMessage<LoadActivityTerrainNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage

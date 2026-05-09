@@ -1,4 +1,4 @@
-// 自动从 hk4e-go/pkg/random/hk4e_magic.go 生成,请勿手工修改。
+// 自动从 lost-woods-go/pkg/random/hk4e_magic.go 生成,请勿手工修改。
 namespace LostWoods.Net.Crypto
 {
     internal static class Ec2bTables

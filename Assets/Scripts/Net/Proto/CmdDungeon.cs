@@ -482,12 +482,30 @@ namespace Proto {
     [pbr::OriginalName("WIND_FIELD_DUNGEON_FAIL_LUA_INTERRUPT")] WindFieldDungeonFailLuaInterrupt = 4,
   }
 
+  /// <summary>
+  /// 地城通知数据类型
+  /// </summary>
   public enum DungeonDataType {
     [pbr::OriginalName("DUNGEON_DATA_NONE")] DungeonDataNone = 0,
+    /// <summary>
+    /// 限时副本的结束时间
+    /// </summary>
     [pbr::OriginalName("DUNGEON_DATA_END_TIME")] DungeonDataEndTime = 1,
+    /// <summary>
+    /// 已经杀死的怪物数量
+    /// </summary>
     [pbr::OriginalName("DUNGEON_DATA_MONSTER_DIE_COUNT")] DungeonDataMonsterDieCount = 2,
+    /// <summary>
+    /// 挑战组合ID里面包含LeveEntityConfig
+    /// </summary>
     [pbr::OriginalName("DUNGEON_DATA_LEVEL_CONFIG_ID")] DungeonDataLevelConfigId = 3,
+    /// <summary>
+    /// 爬塔月度挑战组合ID
+    /// </summary>
     [pbr::OriginalName("DUNGEON_DATA_TOWER_MONTHLY_LEVEL_CONFIG_ID")] DungeonDataTowerMonthlyLevelConfigId = 4,
+    /// <summary>
+    /// 爬塔层挑战组合ID
+    /// </summary>
     [pbr::OriginalName("DUNGEON_DATA_TOWER_FLOOR_LEVEL_CONFIG_ID")] DungeonDataTowerFloorLevelConfigId = 5,
   }
 
@@ -505,15 +523,36 @@ namespace Proto {
     [pbr::OriginalName("CUSTOM_DUNGEON_FINISH_SELF_PLAY_NORMAL")] CustomDungeonFinishSelfPlayNormal = 3,
   }
 
+  /// <summary>
+  /// 地城组队玩家离开原因
+  /// </summary>
   public enum DungeonCandidateTeamPlayerLeaveReason {
+    /// <summary>
+    /// 正常离开
+    /// </summary>
     [pbr::OriginalName("DUNGEON_CANDIDATE_TPLR_NORMAL")] DungeonCandidateTplrNormal = 0,
+    /// <summary>
+    /// 死亡离开
+    /// </summary>
     [pbr::OriginalName("DUNGEON_CANDIDATE_TPLR_DIE")] DungeonCandidateTplrDie = 1,
+    /// <summary>
+    /// 被踢离开
+    /// </summary>
     [pbr::OriginalName("DUNGEON_CANDIDATE_TPLR_BE_KICK")] DungeonCandidateTplrBeKick = 2,
+    /// <summary>
+    /// 断线
+    /// </summary>
     [pbr::OriginalName("DUNGEON_CANDIDATE_DISCONNECT")] DungeonCandidateDisconnect = 3,
   }
 
   public enum DungeonCandidateTeamDismissReason {
+    /// <summary>
+    /// 正常解散
+    /// </summary>
     [pbr::OriginalName("DUNGEON_CANDIDATE_TPDR_NORMAL")] DungeonCandidateTpdrNormal = 0,
+    /// <summary>
+    /// 死亡解散
+    /// </summary>
     [pbr::OriginalName("DUNGEON_CANDIDATE_TPDR_DIE")] DungeonCandidateTpdrDie = 1,
     [pbr::OriginalName("DUNGEON_CANDIDATE_TPDR_DISCONNECT")] DungeonCandidateTpdrDisconnect = 2,
   }
@@ -527,6 +566,9 @@ namespace Proto {
   #endregion
 
   #region Messages
+  /// <summary>
+  /// 副本入口点信息请求
+  /// </summary>
   public sealed partial class DungeonEntryInfoReq : pb::IMessage<DungeonEntryInfoReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -576,6 +618,9 @@ namespace Proto {
     /// <summary>Field number for the "point_id" field.</summary>
     public const int PointIdFieldNumber = 2;
     private uint pointId_;
+    /// <summary>
+    /// 副本入口点ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PointId {
@@ -874,6 +919,9 @@ namespace Proto {
     /// <summary>Field number for the "boss_chest_num" field.</summary>
     public const int BossChestNumFieldNumber = 12;
     private uint bossChestNum_;
+    /// <summary>
+    /// boss地城当前领取boss宝箱数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint BossChestNum {
@@ -886,6 +934,9 @@ namespace Proto {
     /// <summary>Field number for the "max_boss_chest_num" field.</summary>
     public const int MaxBossChestNumFieldNumber = 13;
     private uint maxBossChestNum_;
+    /// <summary>
+    /// boss地城boss宝箱领取上限
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MaxBossChestNum {
@@ -922,6 +973,9 @@ namespace Proto {
     /// <summary>Field number for the "start_time" field.</summary>
     public const int StartTimeFieldNumber = 15;
     private uint startTime_;
+    /// <summary>
+    /// 如果是循环地城，会有进入时间限制
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint StartTime {
@@ -934,6 +988,9 @@ namespace Proto {
     /// <summary>Field number for the "is_passed" field.</summary>
     public const int IsPassedFieldNumber = 4;
     private bool isPassed_;
+    /// <summary>
+    /// 是否通关
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsPassed {
@@ -946,6 +1003,9 @@ namespace Proto {
     /// <summary>Field number for the "left_times" field.</summary>
     public const int LeftTimesFieldNumber = 7;
     private uint leftTimes_;
+    /// <summary>
+    /// 剩余副本次数 废弃, 等待客户端删除
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint LeftTimes {
@@ -1640,6 +1700,9 @@ namespace Proto {
     /// <summary>Field number for the "point_id" field.</summary>
     public const int PointIdFieldNumber = 15;
     private uint pointId_;
+    /// <summary>
+    /// 副本入口点ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PointId {
@@ -1663,6 +1726,9 @@ namespace Proto {
     /// <summary>Field number for the "recommend_dungeon_id" field.</summary>
     public const int RecommendDungeonIdFieldNumber = 14;
     private uint recommendDungeonId_;
+    /// <summary>
+    /// 推荐副本ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint RecommendDungeonId {
@@ -2134,6 +2200,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家进入副本请求
+  /// </summary>
   public sealed partial class PlayerEnterDungeonReq : pb::IMessage<PlayerEnterDungeonReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2195,6 +2264,9 @@ namespace Proto {
     /// <summary>Field number for the "point_id" field.</summary>
     public const int PointIdFieldNumber = 13;
     private uint pointId_;
+    /// <summary>
+    /// 副本入口点ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PointId {
@@ -2207,6 +2279,9 @@ namespace Proto {
     /// <summary>Field number for the "dungeon_id" field.</summary>
     public const int DungeonIdFieldNumber = 7;
     private uint dungeonId_;
+    /// <summary>
+    /// 玩家选择的副本ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint DungeonId {
@@ -2471,6 +2546,9 @@ namespace Proto {
     /// <summary>Field number for the "dungeon_id" field.</summary>
     public const int DungeonIdFieldNumber = 2;
     private uint dungeonId_;
+    /// <summary>
+    /// 玩家选择的副本ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint DungeonId {
@@ -2483,6 +2561,9 @@ namespace Proto {
     /// <summary>Field number for the "point_id" field.</summary>
     public const int PointIdFieldNumber = 6;
     private uint pointId_;
+    /// <summary>
+    /// 副本入口点ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PointId {
@@ -2700,6 +2781,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家离开副本请求
+  /// </summary>
   public sealed partial class PlayerQuitDungeonReq : pb::IMessage<PlayerQuitDungeonReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2760,6 +2844,9 @@ namespace Proto {
     /// <summary>Field number for the "point_id" field.</summary>
     public const int PointIdFieldNumber = 7;
     private uint pointId_;
+    /// <summary>
+    /// 副本离开点ID(主动离开填0)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PointId {
@@ -2990,6 +3077,9 @@ namespace Proto {
     /// <summary>Field number for the "point_id" field.</summary>
     public const int PointIdFieldNumber = 11;
     private uint pointId_;
+    /// <summary>
+    /// 副本离开点ID(主动离开填0)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PointId {
@@ -3183,6 +3273,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 已激活的副本路点通知(S->C)
+  /// </summary>
   public sealed partial class DungeonWayPointNotify : pb::IMessage<DungeonWayPointNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3231,6 +3324,9 @@ namespace Proto {
     /// <summary>Field number for the "is_add" field.</summary>
     public const int IsAddFieldNumber = 9;
     private bool isAdd_;
+    /// <summary>
+    /// 是否为增加(否则为初始化时全量通知)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsAdd {
@@ -3245,6 +3341,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_activeWayPointList_codec
         = pb::FieldCodec.ForUInt32(34);
     private readonly pbc::RepeatedField<uint> activeWayPointList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 激活的副本路点列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> ActiveWayPointList {
@@ -3415,6 +3514,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 副本路点激活请求(激活后，会再广播一遍DungeonWayPointNotify)
+  /// </summary>
   public sealed partial class DungeonWayPointActivateReq : pb::IMessage<DungeonWayPointActivateReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -6186,6 +6288,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 副本结算通知
+  /// </summary>
   public sealed partial class DungeonSettleNotify : pb::IMessage<DungeonSettleNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -6290,6 +6395,9 @@ namespace Proto {
     /// <summary>Field number for the "dungeon_id" field.</summary>
     public const int DungeonIdFieldNumber = 13;
     private uint dungeonId_;
+    /// <summary>
+    /// 副本ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint DungeonId {
@@ -6338,6 +6446,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_failCondList_codec
         = pb::FieldCodec.ForUInt32(90);
     private readonly pbc::RepeatedField<uint> failCondList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 失败的通关条件索引
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> FailCondList {
@@ -6359,6 +6470,9 @@ namespace Proto {
     /// <summary>Field number for the "close_time" field.</summary>
     public const int CloseTimeFieldNumber = 4;
     private uint closeTime_;
+    /// <summary>
+    /// 副本关闭时间戳
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CloseTime {
@@ -6371,6 +6485,9 @@ namespace Proto {
     /// <summary>Field number for the "is_success" field.</summary>
     public const int IsSuccessFieldNumber = 7;
     private bool isSuccess_;
+    /// <summary>
+    /// 是否成功通关
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsSuccess {
@@ -6385,6 +6502,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, global::Proto.ParamList>.Codec _map_settleShow_codec
         = new pbc::MapField<uint, global::Proto.ParamList>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForMessage(18, global::Proto.ParamList.Parser), 42);
     private readonly pbc::MapField<uint, global::Proto.ParamList> settleShow_ = new pbc::MapField<uint, global::Proto.ParamList>();
+    /// <summary>
+    /// 结算显示数据(key:SettleShowType)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, global::Proto.ParamList> SettleShow {
@@ -7291,6 +7411,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 副本中玩家死亡通知(S->C)
+  /// </summary>
   public sealed partial class DungeonPlayerDieNotify : pb::IMessage<DungeonPlayerDieNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -7363,6 +7486,9 @@ namespace Proto {
     /// <summary>Field number for the "wait_time" field.</summary>
     public const int WaitTimeFieldNumber = 1;
     private uint waitTime_;
+    /// <summary>
+    /// 等待时间(单位：秒)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint WaitTime {
@@ -7375,6 +7501,9 @@ namespace Proto {
     /// <summary>Field number for the "dungeon_id" field.</summary>
     public const int DungeonIdFieldNumber = 9;
     private uint dungeonId_;
+    /// <summary>
+    /// 副本ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint DungeonId {
@@ -7399,6 +7528,9 @@ namespace Proto {
     /// <summary>Field number for the "die_type" field.</summary>
     public const int DieTypeFieldNumber = 3;
     private global::Proto.PlayerDieType dieType_ = global::Proto.PlayerDieType.PlayerDieNone;
+    /// <summary>
+    /// 最后一个avatar死亡类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.PlayerDieType DieType {
@@ -7411,6 +7543,9 @@ namespace Proto {
     /// <summary>Field number for the "revive_count" field.</summary>
     public const int ReviveCountFieldNumber = 6;
     private uint reviveCount_;
+    /// <summary>
+    /// 已使用复活次数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ReviveCount {
@@ -7422,6 +7557,9 @@ namespace Proto {
 
     /// <summary>Field number for the "monster_id" field.</summary>
     public const int MonsterIdFieldNumber = 4;
+    /// <summary>
+    /// 被怪物杀死
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MonsterId {
@@ -7434,6 +7572,9 @@ namespace Proto {
 
     /// <summary>Field number for the "gadget_id" field.</summary>
     public const int GadgetIdFieldNumber = 8;
+    /// <summary>
+    /// 被机关弄死
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GadgetId {
@@ -7776,6 +7917,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 副本死亡后选择复活方式
+  /// </summary>
   public sealed partial class DungeonDieOptionReq : pb::IMessage<DungeonDieOptionReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -8079,6 +8223,9 @@ namespace Proto {
     /// <summary>Field number for the "revive_count" field.</summary>
     public const int ReviveCountFieldNumber = 10;
     private uint reviveCount_;
+    /// <summary>
+    /// 一共复活了多少次
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ReviveCount {
@@ -8296,6 +8443,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 副本中显示提示通知(S->C)
+  /// </summary>
   public sealed partial class DungeonShowReminderNotify : pb::IMessage<DungeonShowReminderNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -8343,6 +8493,9 @@ namespace Proto {
     /// <summary>Field number for the "reminder_id" field.</summary>
     public const int ReminderIdFieldNumber = 9;
     private uint reminderId_;
+    /// <summary>
+    /// 提示ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ReminderId {
@@ -8500,6 +8653,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 客户端判断玩家死亡(avatar全部死亡)
+  /// </summary>
   public sealed partial class DungeonPlayerDieReq : pb::IMessage<DungeonPlayerDieReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -8548,6 +8704,9 @@ namespace Proto {
     /// <summary>Field number for the "die_type" field.</summary>
     public const int DieTypeFieldNumber = 6;
     private global::Proto.PlayerDieType dieType_ = global::Proto.PlayerDieType.PlayerDieNone;
+    /// <summary>
+    /// 死亡类型, 只支持PLAYER_DIE_FALL, PLAYER_DIE_ABYSS
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.PlayerDieType DieType {
@@ -8560,6 +8719,9 @@ namespace Proto {
     /// <summary>Field number for the "dungeon_id" field.</summary>
     public const int DungeonIdFieldNumber = 8;
     private uint dungeonId_;
+    /// <summary>
+    /// 副本ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint DungeonId {
@@ -8742,6 +8904,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 发送Rsp之前会先发送DungeonPlayerDieNotify
+  /// </summary>
   public sealed partial class DungeonPlayerDieRsp : pb::IMessage<DungeonPlayerDieRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -9139,6 +9304,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 进入地城挑战阶段的通知
+  /// </summary>
   public sealed partial class DungeonChallengeBeginNotify : pb::IMessage<DungeonChallengeBeginNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -9205,6 +9373,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_paramList_codec
         = pb::FieldCodec.ForUInt32(114);
     private readonly pbc::RepeatedField<uint> paramList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 挑战的参数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> ParamList {
@@ -9214,6 +9385,9 @@ namespace Proto {
     /// <summary>Field number for the "challenge_index" field.</summary>
     public const int ChallengeIndexFieldNumber = 6;
     private uint challengeIndex_;
+    /// <summary>
+    /// 挑战编号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ChallengeIndex {
@@ -9226,6 +9400,9 @@ namespace Proto {
     /// <summary>Field number for the "challenge_id" field.</summary>
     public const int ChallengeIdFieldNumber = 1;
     private uint challengeId_;
+    /// <summary>
+    /// 挑战ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ChallengeId {
@@ -10247,6 +10424,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 离开地城挑战阶段的通知
+  /// </summary>
   public sealed partial class DungeonChallengeFinishNotify : pb::IMessage<DungeonChallengeFinishNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10339,6 +10519,9 @@ namespace Proto {
     /// <summary>Field number for the "is_new_record" field.</summary>
     public const int IsNewRecordFieldNumber = 10;
     private bool isNewRecord_;
+    /// <summary>
+    /// 是否刷新记录，用于展示
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsNewRecord {
@@ -10351,6 +10534,9 @@ namespace Proto {
     /// <summary>Field number for the "challenge_record_type" field.</summary>
     public const int ChallengeRecordTypeFieldNumber = 7;
     private uint challengeRecordType_;
+    /// <summary>
+    /// 挑战记录类型，DungeonExcelConfig.xml中的ChallengeRecordType，用于展示
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ChallengeRecordType {
@@ -10375,6 +10561,9 @@ namespace Proto {
     /// <summary>Field number for the "current_value" field.</summary>
     public const int CurrentValueFieldNumber = 15;
     private uint currentValue_;
+    /// <summary>
+    /// 新的值，用于展示
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CurrentValue {
@@ -10387,6 +10576,9 @@ namespace Proto {
     /// <summary>Field number for the "is_success" field.</summary>
     public const int IsSuccessFieldNumber = 3;
     private bool isSuccess_;
+    /// <summary>
+    /// 是否挑战成功
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsSuccess {
@@ -10399,6 +10591,9 @@ namespace Proto {
     /// <summary>Field number for the "challenge_index" field.</summary>
     public const int ChallengeIndexFieldNumber = 5;
     private uint challengeIndex_;
+    /// <summary>
+    /// 挑战编号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ChallengeIndex {
@@ -10938,6 +11133,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城挑战进度变化的通知
+  /// </summary>
   public sealed partial class ChallengeDataNotify : pb::IMessage<ChallengeDataNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10987,6 +11185,9 @@ namespace Proto {
     /// <summary>Field number for the "value" field.</summary>
     public const int ValueFieldNumber = 8;
     private uint value_;
+    /// <summary>
+    /// 参数的值（如果参数表示剩余时间，值是时间戳）
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Value {
@@ -10999,6 +11200,9 @@ namespace Proto {
     /// <summary>Field number for the "challenge_index" field.</summary>
     public const int ChallengeIndexFieldNumber = 2;
     private uint challengeIndex_;
+    /// <summary>
+    /// 挑战编号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ChallengeIndex {
@@ -11011,6 +11215,9 @@ namespace Proto {
     /// <summary>Field number for the "param_index" field.</summary>
     public const int ParamIndexFieldNumber = 9;
     private uint paramIndex_;
+    /// <summary>
+    /// 这个挑战的第几个参数，从1开始
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ParamIndex {
@@ -11216,6 +11423,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 联机乱入副本进入推送
+  /// </summary>
   public sealed partial class DungeonFollowNotify : pb::IMessage<DungeonFollowNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -11420,6 +11630,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家请求开启神像奖励
+  /// </summary>
   public sealed partial class DungeonGetStatueDropReq : pb::IMessage<DungeonGetStatueDropReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -11588,6 +11801,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家开始神像奖励
+  /// </summary>
   public sealed partial class DungeonGetStatueDropRsp : pb::IMessage<DungeonGetStatueDropRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -11792,6 +12008,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 区域挑战记录数据
+  /// </summary>
   public sealed partial class ChallengeRecord : pb::IMessage<ChallengeRecord>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -11842,6 +12061,9 @@ namespace Proto {
     /// <summary>Field number for the "challenge_record_type" field.</summary>
     public const int ChallengeRecordTypeFieldNumber = 14;
     private uint challengeRecordType_;
+    /// <summary>
+    /// 挑战记录类型，DungeonExcelConfig.xml中的ChallengeRecordType
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ChallengeRecordType {
@@ -11854,6 +12076,9 @@ namespace Proto {
     /// <summary>Field number for the "challenge_index" field.</summary>
     public const int ChallengeIndexFieldNumber = 15;
     private uint challengeIndex_;
+    /// <summary>
+    /// 挑战index
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ChallengeIndex {
@@ -11866,6 +12091,9 @@ namespace Proto {
     /// <summary>Field number for the "challenge_id" field.</summary>
     public const int ChallengeIdFieldNumber = 1;
     private uint challengeId_;
+    /// <summary>
+    /// 挑战id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ChallengeId {
@@ -11878,6 +12106,9 @@ namespace Proto {
     /// <summary>Field number for the "best_value" field.</summary>
     public const int BestValueFieldNumber = 8;
     private uint bestValue_;
+    /// <summary>
+    /// 记录的值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint BestValue {
@@ -12092,6 +12323,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 区域挑战记录的通知
+  /// </summary>
   public sealed partial class ChallengeRecordNotify : pb::IMessage<ChallengeRecordNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -12154,6 +12388,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ChallengeRecord> _repeated_challengeRecordList_codec
         = pb::FieldCodec.ForMessage(42, global::Proto.ChallengeRecord.Parser);
     private readonly pbc::RepeatedField<global::Proto.ChallengeRecord> challengeRecordList_ = new pbc::RepeatedField<global::Proto.ChallengeRecord>();
+    /// <summary>
+    /// 区域挑战记录
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ChallengeRecord> ChallengeRecordList {
@@ -12370,6 +12607,9 @@ namespace Proto {
     /// <summary>Field number for the "player_uid" field.</summary>
     public const int PlayerUidFieldNumber = 2;
     private uint playerUid_;
+    /// <summary>
+    /// 所属玩家uid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PlayerUid {
@@ -12382,6 +12622,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_info" field.</summary>
     public const int AvatarInfoFieldNumber = 6;
     private global::Proto.AvatarInfo avatarInfo_;
+    /// <summary>
+    /// 角色信息 为空表示没有角色
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.AvatarInfo AvatarInfo {
@@ -12557,6 +12800,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队信息通知 S -> C
+  /// </summary>
   public sealed partial class DungeonCandidateTeamInfoNotify : pb::IMessage<DungeonCandidateTeamInfoNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -12619,6 +12865,9 @@ namespace Proto {
     /// <summary>Field number for the "dungeon_id" field.</summary>
     public const int DungeonIdFieldNumber = 9;
     private uint dungeonId_;
+    /// <summary>
+    /// 地城配置ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint DungeonId {
@@ -12633,6 +12882,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_readyPlayerUid_codec
         = pb::FieldCodec.ForUInt32(106);
     private readonly pbc::RepeatedField<uint> readyPlayerUid_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 已经准备的玩家
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> ReadyPlayerUid {
@@ -12656,6 +12908,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.DungeonCandidateTeamAvatar> _repeated_avatarList_codec
         = pb::FieldCodec.ForMessage(34, global::Proto.DungeonCandidateTeamAvatar.Parser);
     private readonly pbc::RepeatedField<global::Proto.DungeonCandidateTeamAvatar> avatarList_ = new pbc::RepeatedField<global::Proto.DungeonCandidateTeamAvatar>();
+    /// <summary>
+    /// 角色列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.DungeonCandidateTeamAvatar> AvatarList {
@@ -12878,6 +13133,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城邀请信息通知 S -> C
+  /// </summary>
   public sealed partial class DungeonCandidateTeamInviteNotify : pb::IMessage<DungeonCandidateTeamInviteNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -12927,6 +13185,9 @@ namespace Proto {
     /// <summary>Field number for the "player_uid" field.</summary>
     public const int PlayerUidFieldNumber = 5;
     private uint playerUid_;
+    /// <summary>
+    /// 邀请者
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PlayerUid {
@@ -12939,6 +13200,9 @@ namespace Proto {
     /// <summary>Field number for the "vaild_deadline_time_sec" field.</summary>
     public const int VaildDeadlineTimeSecFieldNumber = 9;
     private uint vaildDeadlineTimeSec_;
+    /// <summary>
+    /// 有效截至时间(秒)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint VaildDeadlineTimeSec {
@@ -12951,6 +13215,9 @@ namespace Proto {
     /// <summary>Field number for the "dungeon_id" field.</summary>
     public const int DungeonIdFieldNumber = 6;
     private uint dungeonId_;
+    /// <summary>
+    /// 邀请地城配置ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint DungeonId {
@@ -13156,6 +13423,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队邀请拒绝通知 S -> C
+  /// </summary>
   public sealed partial class DungeonCandidateTeamRefuseNotify : pb::IMessage<DungeonCandidateTeamRefuseNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -13203,6 +13473,9 @@ namespace Proto {
     /// <summary>Field number for the "player_uid" field.</summary>
     public const int PlayerUidFieldNumber = 3;
     private uint playerUid_;
+    /// <summary>
+    /// 拒绝者
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PlayerUid {
@@ -13360,6 +13633,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队玩家离开通知 S -> C
+  /// </summary>
   public sealed partial class DungeonCandidateTeamPlayerLeaveNotify : pb::IMessage<DungeonCandidateTeamPlayerLeaveNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -13408,6 +13684,9 @@ namespace Proto {
     /// <summary>Field number for the "reason" field.</summary>
     public const int ReasonFieldNumber = 3;
     private global::Proto.DungeonCandidateTeamPlayerLeaveReason reason_ = global::Proto.DungeonCandidateTeamPlayerLeaveReason.DungeonCandidateTplrNormal;
+    /// <summary>
+    /// 离开原因
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.DungeonCandidateTeamPlayerLeaveReason Reason {
@@ -13420,6 +13699,9 @@ namespace Proto {
     /// <summary>Field number for the "player_uid" field.</summary>
     public const int PlayerUidFieldNumber = 13;
     private uint playerUid_;
+    /// <summary>
+    /// 离开者
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PlayerUid {
@@ -13601,6 +13883,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队解散通知 S -> C
+  /// </summary>
   public sealed partial class DungeonCandidateTeamDismissNotify : pb::IMessage<DungeonCandidateTeamDismissNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -13649,6 +13934,9 @@ namespace Proto {
     /// <summary>Field number for the "reason" field.</summary>
     public const int ReasonFieldNumber = 9;
     private global::Proto.DungeonCandidateTeamDismissReason reason_ = global::Proto.DungeonCandidateTeamDismissReason.DungeonCandidateTpdrNormal;
+    /// <summary>
+    /// 解散原因
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.DungeonCandidateTeamDismissReason Reason {
@@ -13661,6 +13949,9 @@ namespace Proto {
     /// <summary>Field number for the "player_uid" field.</summary>
     public const int PlayerUidFieldNumber = 12;
     private uint playerUid_;
+    /// <summary>
+    /// 解散者
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PlayerUid {
@@ -13842,6 +14133,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队创建请求 C -> S
+  /// </summary>
   public sealed partial class DungeonCandidateTeamCreateReq : pb::IMessage<DungeonCandidateTeamCreateReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -14084,6 +14378,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队创建响应 S -> C
+  /// </summary>
   public sealed partial class DungeonCandidateTeamCreateRsp : pb::IMessage<DungeonCandidateTeamCreateRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -14288,6 +14585,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队邀请请求 C -> S
+  /// </summary>
   public sealed partial class DungeonCandidateTeamInviteReq : pb::IMessage<DungeonCandidateTeamInviteReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -14484,6 +14784,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队创建响应 S -> C
+  /// </summary>
   public sealed partial class DungeonCandidateTeamInviteRsp : pb::IMessage<DungeonCandidateTeamInviteRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -14716,6 +15019,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队踢人请求 C -> S
+  /// </summary>
   public sealed partial class DungeonCandidateTeamKickReq : pb::IMessage<DungeonCandidateTeamKickReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -14921,6 +15227,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队踢人响应 S -> C
+  /// </summary>
   public sealed partial class DungeonCandidateTeamKickRsp : pb::IMessage<DungeonCandidateTeamKickRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -15125,6 +15434,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队离开请求 C -> S
+  /// </summary>
   public sealed partial class DungeonCandidateTeamLeaveReq : pb::IMessage<DungeonCandidateTeamLeaveReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -15293,6 +15605,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队离开响应 S -> C
+  /// </summary>
   public sealed partial class DungeonCandidateTeamLeaveRsp : pb::IMessage<DungeonCandidateTeamLeaveRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -15497,6 +15812,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队回复邀请请求 C -> S
+  /// </summary>
   public sealed partial class DungeonCandidateTeamReplyInviteReq : pb::IMessage<DungeonCandidateTeamReplyInviteReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -15544,6 +15862,9 @@ namespace Proto {
     /// <summary>Field number for the "is_accept" field.</summary>
     public const int IsAcceptFieldNumber = 5;
     private bool isAccept_;
+    /// <summary>
+    /// 是否接受
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsAccept {
@@ -15702,6 +16023,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队回复邀请响应 S -> C
+  /// </summary>
   public sealed partial class DungeonCandidateTeamReplyInviteRsp : pb::IMessage<DungeonCandidateTeamReplyInviteRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -15750,6 +16074,9 @@ namespace Proto {
     /// <summary>Field number for the "is_trans_point" field.</summary>
     public const int IsTransPointFieldNumber = 4;
     private bool isTransPoint_;
+    /// <summary>
+    /// 是否会传送到目标点
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsTransPoint {
@@ -15943,6 +16270,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队设置准备状态请求 C -> S
+  /// </summary>
   public sealed partial class DungeonCandidateTeamSetReadyReq : pb::IMessage<DungeonCandidateTeamSetReadyReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -15990,6 +16320,9 @@ namespace Proto {
     /// <summary>Field number for the "is_ready" field.</summary>
     public const int IsReadyFieldNumber = 15;
     private bool isReady_;
+    /// <summary>
+    /// 是否准备
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsReady {
@@ -16148,6 +16481,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队设置准备状态响应 S -> C
+  /// </summary>
   public sealed partial class DungeonCandidateTeamSetReadyRsp : pb::IMessage<DungeonCandidateTeamSetReadyRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -16352,6 +16688,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队替换角色请求 C -> S
+  /// </summary>
   public sealed partial class DungeonCandidateTeamChangeAvatarReq : pb::IMessage<DungeonCandidateTeamChangeAvatarReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -16548,6 +16887,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 地城组队替换角色响应 S -> C
+  /// </summary>
   public sealed partial class DungeonCandidateTeamChangeAvatarRsp : pb::IMessage<DungeonCandidateTeamChangeAvatarRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -17061,6 +17403,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 获取日常地城入口Info
+  /// </summary>
   public sealed partial class GetDailyDungeonEntryInfoReq : pb::IMessage<GetDailyDungeonEntryInfoReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage

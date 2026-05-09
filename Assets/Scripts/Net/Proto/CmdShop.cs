@@ -209,6 +209,9 @@ namespace Proto {
     /// <summary>Field number for the "min_level" field.</summary>
     public const int MinLevelFieldNumber = 8;
     private uint minLevel_;
+    /// <summary>
+    /// 最小购买等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MinLevel {
@@ -221,6 +224,9 @@ namespace Proto {
     /// <summary>Field number for the "end_time" field.</summary>
     public const int EndTimeFieldNumber = 11;
     private uint endTime_;
+    /// <summary>
+    /// 下架时间（unix时间戳）
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EndTime {
@@ -235,6 +241,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ItemParam> _repeated_costItemList_codec
         = pb::FieldCodec.ForMessage(26, global::Proto.ItemParam.Parser);
     private readonly pbc::RepeatedField<global::Proto.ItemParam> costItemList_ = new pbc::RepeatedField<global::Proto.ItemParam>();
+    /// <summary>
+    /// 所需代币列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ItemParam> CostItemList {
@@ -256,6 +265,9 @@ namespace Proto {
     /// <summary>Field number for the "hcoin" field.</summary>
     public const int HcoinFieldNumber = 1;
     private uint hcoin_;
+    /// <summary>
+    /// 所需水晶
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Hcoin {
@@ -304,6 +316,9 @@ namespace Proto {
     /// <summary>Field number for the "goods_id" field.</summary>
     public const int GoodsIdFieldNumber = 13;
     private uint goodsId_;
+    /// <summary>
+    /// 商品ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GoodsId {
@@ -316,6 +331,9 @@ namespace Proto {
     /// <summary>Field number for the "next_refresh_time" field.</summary>
     public const int NextRefreshTimeFieldNumber = 7;
     private uint nextRefreshTime_;
+    /// <summary>
+    /// 下次刷新时间，0表示不需要刷新（unix时间戳）
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint NextRefreshTime {
@@ -328,6 +346,9 @@ namespace Proto {
     /// <summary>Field number for the "max_level" field.</summary>
     public const int MaxLevelFieldNumber = 4;
     private uint maxLevel_;
+    /// <summary>
+    /// 最大购买等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MaxLevel {
@@ -366,6 +387,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_preGoodsIdList_codec
         = pb::FieldCodec.ForUInt32(18);
     private readonly pbc::RepeatedField<uint> preGoodsIdList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 前置商品ID列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> PreGoodsIdList {
@@ -375,6 +399,9 @@ namespace Proto {
     /// <summary>Field number for the "begin_time" field.</summary>
     public const int BeginTimeFieldNumber = 5;
     private uint beginTime_;
+    /// <summary>
+    /// 上架时间（unix时间戳）
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint BeginTime {
@@ -387,6 +414,9 @@ namespace Proto {
     /// <summary>Field number for the "scoin" field.</summary>
     public const int ScoinFieldNumber = 15;
     private uint scoin_;
+    /// <summary>
+    /// 所需金币
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Scoin {
@@ -399,6 +429,9 @@ namespace Proto {
     /// <summary>Field number for the "bought_num" field.</summary>
     public const int BoughtNumFieldNumber = 10;
     private uint boughtNum_;
+    /// <summary>
+    /// 购买次数，刷新后置0
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint BoughtNum {
@@ -411,6 +444,9 @@ namespace Proto {
     /// <summary>Field number for the "buy_limit" field.</summary>
     public const int BuyLimitFieldNumber = 12;
     private uint buyLimit_;
+    /// <summary>
+    /// 最大购买次数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint BuyLimit {
@@ -423,6 +459,9 @@ namespace Proto {
     /// <summary>Field number for the "goods_item" field.</summary>
     public const int GoodsItemFieldNumber = 9;
     private global::Proto.ItemParam goodsItem_;
+    /// <summary>
+    /// 商品对应的物品
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.ItemParam GoodsItem {
@@ -1079,6 +1118,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ShopGoods> _repeated_goodsList_codec
         = pb::FieldCodec.ForMessage(122, global::Proto.ShopGoods.Parser);
     private readonly pbc::RepeatedField<global::Proto.ShopGoods> goodsList_ = new pbc::RepeatedField<global::Proto.ShopGoods>();
+    /// <summary>
+    /// 商品列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ShopGoods> GoodsList {
@@ -1146,6 +1188,9 @@ namespace Proto {
     /// <summary>Field number for the "shop_type" field.</summary>
     public const int ShopTypeFieldNumber = 13;
     private uint shopType_;
+    /// <summary>
+    /// 商店类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ShopType {
@@ -1416,6 +1461,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 获取商店
+  /// </summary>
   public sealed partial class GetShopReq : pb::IMessage<GetShopReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1463,6 +1511,9 @@ namespace Proto {
     /// <summary>Field number for the "shop_type" field.</summary>
     public const int ShopTypeFieldNumber = 13;
     private uint shopType_;
+    /// <summary>
+    /// 商店类型列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ShopType {
@@ -1669,6 +1720,9 @@ namespace Proto {
     /// <summary>Field number for the "shop" field.</summary>
     public const int ShopFieldNumber = 11;
     private global::Proto.Shop shop_;
+    /// <summary>
+    /// 商店列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Shop Shop {
@@ -1871,6 +1925,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 兑换商品
+  /// </summary>
   public sealed partial class BuyGoodsReq : pb::IMessage<BuyGoodsReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1920,6 +1977,9 @@ namespace Proto {
     /// <summary>Field number for the "buy_count" field.</summary>
     public const int BuyCountFieldNumber = 14;
     private uint buyCount_;
+    /// <summary>
+    /// 商品数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint BuyCount {
@@ -1932,6 +1992,9 @@ namespace Proto {
     /// <summary>Field number for the "goods" field.</summary>
     public const int GoodsFieldNumber = 15;
     private global::Proto.ShopGoods goods_;
+    /// <summary>
+    /// 商品信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.ShopGoods Goods {
@@ -1944,6 +2007,9 @@ namespace Proto {
     /// <summary>Field number for the "shop_type" field.</summary>
     public const int ShopTypeFieldNumber = 7;
     private uint shopType_;
+    /// <summary>
+    /// 商店ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ShopType {
@@ -2210,6 +2276,9 @@ namespace Proto {
     /// <summary>Field number for the "buy_count" field.</summary>
     public const int BuyCountFieldNumber = 14;
     private uint buyCount_;
+    /// <summary>
+    /// 商品数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint BuyCount {
@@ -2222,6 +2291,9 @@ namespace Proto {
     /// <summary>Field number for the "goods" field.</summary>
     public const int GoodsFieldNumber = 12;
     private global::Proto.ShopGoods goods_;
+    /// <summary>
+    /// 商品信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.ShopGoods Goods {
@@ -2234,6 +2306,9 @@ namespace Proto {
     /// <summary>Field number for the "shop_type" field.</summary>
     public const int ShopTypeFieldNumber = 11;
     private uint shopType_;
+    /// <summary>
+    /// 商店ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ShopType {

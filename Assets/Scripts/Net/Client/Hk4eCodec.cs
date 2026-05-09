@@ -1,4 +1,4 @@
-// 移植自 hk4e-go/gate/net/kcp_endecode.go。
+// 移植自 lost-woods-go/gate/net/kcp_endecode.go。
 // 应用层包格式(剥掉 DLL 的传输层 framing 之后):
 //   [0x45 0x67] [cmdId u16 BE] [headLen u16 BE] [protoLen u32 BE] [head] [payload] [0x89 0xAB]
 // 整个缓冲区用一个循环 key 做 XOR 加密(握手期间用 ec2b XorKey,GetPlayerTokenRsp 之后用
@@ -26,7 +26,7 @@ namespace LostWoods.Net.Client
         public const int HeaderLen = 10;               // [magic2][cmdId2][headLen2][protoLen4]
         public const int TailLen   = 2;                // [0x89 0xAB]
         public const int FrameOverhead = HeaderLen + TailLen;
-        public const int PacketMaxLen = 343 * 1024;    // 跟 hk4e-go/gate/net 里的常量保持一致
+        public const int PacketMaxLen = 343 * 1024;    // 跟 lost-woods-go/gate/net 里的常量保持一致
 
         /// <summary>把一条消息编码成上传线协议的二进制形式(已 XOR 加密)。</summary>
         public static byte[] Encode(ushort cmdId, byte[] head, byte[] payload, byte[] xorKey)

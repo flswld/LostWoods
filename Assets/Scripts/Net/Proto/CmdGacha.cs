@@ -570,6 +570,9 @@ namespace Proto {
     /// <summary>Field number for the "ten_cost_item_id" field.</summary>
     public const int TenCostItemIdFieldNumber = 2;
     private uint tenCostItemId_;
+    /// <summary>
+    /// 十连消耗物品ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TenCostItemId {
@@ -724,6 +727,9 @@ namespace Proto {
     /// <summary>Field number for the "left_gacha_times" field.</summary>
     public const int LeftGachaTimesFieldNumber = 5;
     private uint leftGachaTimes_;
+    /// <summary>
+    /// 剩余科扭次数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint LeftGachaTimes {
@@ -747,6 +753,9 @@ namespace Proto {
     /// <summary>Field number for the "gacha_times_limit" field.</summary>
     public const int GachaTimesLimitFieldNumber = 11;
     private uint gachaTimesLimit_;
+    /// <summary>
+    /// 扭蛋次数上限
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GachaTimesLimit {
@@ -795,6 +804,9 @@ namespace Proto {
     /// <summary>Field number for the "ten_cost_item_num" field.</summary>
     public const int TenCostItemNumFieldNumber = 6;
     private uint tenCostItemNum_;
+    /// <summary>
+    /// 十连消耗物品数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TenCostItemNum {
@@ -855,6 +867,9 @@ namespace Proto {
     /// <summary>Field number for the "gacha_sort_id" field.</summary>
     public const int GachaSortIdFieldNumber = 7;
     private uint gachaSortId_;
+    /// <summary>
+    /// 排序ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GachaSortId {
@@ -2012,6 +2027,9 @@ namespace Proto {
     /// <summary>Field number for the "gacha_times" field.</summary>
     public const int GachaTimesFieldNumber = 10;
     private uint gachaTimes_;
+    /// <summary>
+    /// 1或10代表单抽或者10连
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GachaTimes {
@@ -2024,6 +2042,9 @@ namespace Proto {
     /// <summary>Field number for the "gacha_schedule_id" field.</summary>
     public const int GachaScheduleIdFieldNumber = 7;
     private uint gachaScheduleId_;
+    /// <summary>
+    /// 扭蛋排期ID,客户端服务器要保持一致
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GachaScheduleId {
@@ -2036,6 +2057,9 @@ namespace Proto {
     /// <summary>Field number for the "gacha_type" field.</summary>
     public const int GachaTypeFieldNumber = 14;
     private uint gachaType_;
+    /// <summary>
+    /// 扭蛋类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GachaType {
@@ -2048,6 +2072,9 @@ namespace Proto {
     /// <summary>Field number for the "gacha_random" field.</summary>
     public const int GachaRandomFieldNumber = 13;
     private uint gachaRandom_;
+    /// <summary>
+    /// 扭蛋随机数，防止客户端重复发送协议
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GachaRandom {
@@ -2060,6 +2087,9 @@ namespace Proto {
     /// <summary>Field number for the "gacha_tag" field.</summary>
     public const int GachaTagFieldNumber = 4;
     private string gachaTag_ = "";
+    /// <summary>
+    /// 扭蛋tag,客户端忽略,用于模拟扭蛋
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string GachaTag {
@@ -2362,6 +2392,9 @@ namespace Proto {
     /// <summary>Field number for the "item" field.</summary>
     public const int ItemFieldNumber = 3;
     private global::Proto.ItemParam item_;
+    /// <summary>
+    /// 转化物品
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.ItemParam Item {
@@ -2374,6 +2407,9 @@ namespace Proto {
     /// <summary>Field number for the "is_transfer_item_new" field.</summary>
     public const int IsTransferItemNewFieldNumber = 1;
     private bool isTransferItemNew_;
+    /// <summary>
+    /// 是否是新的
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsTransferItemNew {
@@ -2600,6 +2636,9 @@ namespace Proto {
     /// <summary>Field number for the "gacha_item" field.</summary>
     public const int GachaItem_FieldNumber = 7;
     private global::Proto.ItemParam gachaItem_;
+    /// <summary>
+    /// 扭到的物品
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.ItemParam GachaItem_ {
@@ -2612,6 +2651,9 @@ namespace Proto {
     /// <summary>Field number for the "is_gacha_item_new" field.</summary>
     public const int IsGachaItemNewFieldNumber = 6;
     private bool isGachaItemNew_;
+    /// <summary>
+    /// 是否为新的
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsGachaItemNew {
@@ -2624,6 +2666,9 @@ namespace Proto {
     /// <summary>Field number for the "is_flash_card" field.</summary>
     public const int IsFlashCardFieldNumber = 8;
     private bool isFlashCard_;
+    /// <summary>
+    /// 是否是闪卡
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsFlashCard {
@@ -2638,6 +2683,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ItemParam> _repeated_tokenItemList_codec
         = pb::FieldCodec.ForMessage(74, global::Proto.ItemParam.Parser);
     private readonly pbc::RepeatedField<global::Proto.ItemParam> tokenItemList_ = new pbc::RepeatedField<global::Proto.ItemParam>();
+    /// <summary>
+    /// 副产出
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ItemParam> TokenItemList {
@@ -2649,6 +2697,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.GachaTransferItem> _repeated_transferItems_codec
         = pb::FieldCodec.ForMessage(98, global::Proto.GachaTransferItem.Parser);
     private readonly pbc::RepeatedField<global::Proto.GachaTransferItem> transferItems_ = new pbc::RepeatedField<global::Proto.GachaTransferItem>();
+    /// <summary>
+    /// 转换物品
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.GachaTransferItem> TransferItems {
@@ -2950,6 +3001,9 @@ namespace Proto {
     /// <summary>Field number for the "cost_item_num" field.</summary>
     public const int CostItemNumFieldNumber = 10;
     private uint costItemNum_;
+    /// <summary>
+    /// 单抽消耗物品数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CostItemNum {
@@ -2998,6 +3052,9 @@ namespace Proto {
     /// <summary>Field number for the "ten_cost_item_num" field.</summary>
     public const int TenCostItemNumFieldNumber = 3;
     private uint tenCostItemNum_;
+    /// <summary>
+    /// 十连消耗物品数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TenCostItemNum {
@@ -3024,6 +3081,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.GachaItem> _repeated_gachaItemList_codec
         = pb::FieldCodec.ForMessage(122, global::Proto.GachaItem.Parser);
     private readonly pbc::RepeatedField<global::Proto.GachaItem> gachaItemList_ = new pbc::RepeatedField<global::Proto.GachaItem>();
+    /// <summary>
+    /// 主产出
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.GachaItem> GachaItemList {
@@ -3033,6 +3093,9 @@ namespace Proto {
     /// <summary>Field number for the "ten_cost_item_id" field.</summary>
     public const int TenCostItemIdFieldNumber = 7;
     private uint tenCostItemId_;
+    /// <summary>
+    /// 十连消耗物品ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TenCostItemId {
@@ -3093,6 +3156,9 @@ namespace Proto {
     /// <summary>Field number for the "gacha_times_limit" field.</summary>
     public const int GachaTimesLimitFieldNumber = 1;
     private uint gachaTimesLimit_;
+    /// <summary>
+    /// 扭蛋次数上限
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GachaTimesLimit {
@@ -3105,6 +3171,9 @@ namespace Proto {
     /// <summary>Field number for the "cost_item_id" field.</summary>
     public const int CostItemIdFieldNumber = 14;
     private uint costItemId_;
+    /// <summary>
+    /// 单抽消耗物品ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CostItemId {
@@ -3129,6 +3198,9 @@ namespace Proto {
     /// <summary>Field number for the "left_gacha_times" field.</summary>
     public const int LeftGachaTimesFieldNumber = 6;
     private uint leftGachaTimes_;
+    /// <summary>
+    /// 剩余科扭次数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint LeftGachaTimes {

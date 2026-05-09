@@ -1,5 +1,5 @@
 // mihoyonetkcp.dll 的 P/Invoke 绑定。
-// API 对应 hk4e-go/docs/mihoyonettcp/dll.h(KCP 和 TCP 两个构建版本导出的符号一致)。
+// API 对应 lost-woods-go/docs/mihoyonettcp/dll.h(KCP 和 TCP 两个构建版本导出的符号一致)。
 // 所有导出都是 C 链接 cdecl;DLL 内部维护进程级全局状态(同时只能有一个 client)。
 using System;
 using System.Runtime.InteropServices;

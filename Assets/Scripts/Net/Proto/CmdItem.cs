@@ -416,7 +416,13 @@ namespace Proto {
   }
   #region Enums
   public enum ForgeQueueManipulateType {
+    /// <summary>
+    /// 领取锻造产出
+    /// </summary>
     [pbr::OriginalName("FORGE_QUEUE_MANIPULATE_TYPE_RECEIVE_OUTPUT")] ReceiveOutput = 0,
+    /// <summary>
+    /// 终止锻造
+    /// </summary>
     [pbr::OriginalName("FORGE_QUEUE_MANIPULATE_TYPE_STOP_FORGE")] StopForge = 1,
   }
 
@@ -428,6 +434,9 @@ namespace Proto {
   #endregion
 
   #region Messages
+  /// <summary>
+  /// 存储(背包或仓库)通知(S->C)
+  /// </summary>
   public sealed partial class PlayerStoreNotify : pb::IMessage<PlayerStoreNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -479,6 +488,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.Item> _repeated_itemList_codec
         = pb::FieldCodec.ForMessage(122, global::Proto.Item.Parser);
     private readonly pbc::RepeatedField<global::Proto.Item> itemList_ = new pbc::RepeatedField<global::Proto.Item>();
+    /// <summary>
+    /// 所有道具
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.Item> ItemList {
@@ -488,6 +500,9 @@ namespace Proto {
     /// <summary>Field number for the "weight_limit" field.</summary>
     public const int WeightLimitFieldNumber = 8;
     private uint weightLimit_;
+    /// <summary>
+    /// 重量上限(0为无限制)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint WeightLimit {
@@ -500,6 +515,9 @@ namespace Proto {
     /// <summary>Field number for the "store_type" field.</summary>
     public const int StoreTypeFieldNumber = 2;
     private global::Proto.StoreType storeType_ = global::Proto.StoreType.StoreNone;
+    /// <summary>
+    /// 存储类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.StoreType StoreType {
@@ -695,6 +713,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 背包重量上限通知(S->C)
+  /// </summary>
   public sealed partial class StoreWeightLimitNotify : pb::IMessage<StoreWeightLimitNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -759,6 +780,9 @@ namespace Proto {
     /// <summary>Field number for the "store_type" field.</summary>
     public const int StoreTypeFieldNumber = 7;
     private global::Proto.StoreType storeType_ = global::Proto.StoreType.StoreNone;
+    /// <summary>
+    /// 存储类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.StoreType StoreType {
@@ -807,6 +831,9 @@ namespace Proto {
     /// <summary>Field number for the "weight_limit" field.</summary>
     public const int WeightLimitFieldNumber = 15;
     private uint weightLimit_;
+    /// <summary>
+    /// 重量上限
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint WeightLimit {
@@ -1084,6 +1111,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 存储(背包或仓库)中道具增加通知(S->C)
+  /// </summary>
   public sealed partial class StoreItemChangeNotify : pb::IMessage<StoreItemChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1132,6 +1162,9 @@ namespace Proto {
     /// <summary>Field number for the "store_type" field.</summary>
     public const int StoreTypeFieldNumber = 12;
     private global::Proto.StoreType storeType_ = global::Proto.StoreType.StoreNone;
+    /// <summary>
+    /// 存储类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.StoreType StoreType {
@@ -1146,6 +1179,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.Item> _repeated_itemList_codec
         = pb::FieldCodec.ForMessage(82, global::Proto.Item.Parser);
     private readonly pbc::RepeatedField<global::Proto.Item> itemList_ = new pbc::RepeatedField<global::Proto.Item>();
+    /// <summary>
+    /// 增加的道具
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.Item> ItemList {
@@ -1314,6 +1350,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 存储(背包或仓库)中道具删除通知(S->C)
+  /// </summary>
   public sealed partial class StoreItemDelNotify : pb::IMessage<StoreItemDelNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1364,6 +1403,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<ulong> _repeated_guidList_codec
         = pb::FieldCodec.ForUInt64(98);
     private readonly pbc::RepeatedField<ulong> guidList_ = new pbc::RepeatedField<ulong>();
+    /// <summary>
+    /// 道具唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<ulong> GuidList {
@@ -1373,6 +1415,9 @@ namespace Proto {
     /// <summary>Field number for the "store_type" field.</summary>
     public const int StoreTypeFieldNumber = 15;
     private global::Proto.StoreType storeType_ = global::Proto.StoreType.StoreNone;
+    /// <summary>
+    /// 存储类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.StoreType StoreType {
@@ -1846,6 +1891,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 获得道具提示（只做展示）
+  /// </summary>
   public sealed partial class ItemAddHintNotify : pb::IMessage<ItemAddHintNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1900,6 +1948,9 @@ namespace Proto {
     /// <summary>Field number for the "is_position_valid" field.</summary>
     public const int IsPositionValidFieldNumber = 14;
     private bool isPositionValid_;
+    /// <summary>
+    /// position是否有效
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsPositionValid {
@@ -1912,6 +1963,9 @@ namespace Proto {
     /// <summary>Field number for the "quest_id" field.</summary>
     public const int QuestIdFieldNumber = 3;
     private uint questId_;
+    /// <summary>
+    /// 任务ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QuestId {
@@ -1924,6 +1978,9 @@ namespace Proto {
     /// <summary>Field number for the "reason" field.</summary>
     public const int ReasonFieldNumber = 6;
     private uint reason_;
+    /// <summary>
+    /// 获得道具原因 ItemAddReasonType
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Reason {
@@ -1971,6 +2028,9 @@ namespace Proto {
     /// <summary>Field number for the "position" field.</summary>
     public const int PositionFieldNumber = 9;
     private global::Proto.Vector position_;
+    /// <summary>
+    /// 获取物品的场景位置
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector Position {
@@ -2296,6 +2356,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 使用背包中的道具
+  /// </summary>
   public sealed partial class UseItemReq : pb::IMessage<UseItemReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2347,6 +2410,9 @@ namespace Proto {
     /// <summary>Field number for the "count" field.</summary>
     public const int CountFieldNumber = 13;
     private uint count_;
+    /// <summary>
+    /// 使用个数(只针对可堆叠类道具)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Count {
@@ -2359,6 +2425,9 @@ namespace Proto {
     /// <summary>Field number for the "target_guid" field.</summary>
     public const int TargetGuidFieldNumber = 14;
     private ulong targetGuid_;
+    /// <summary>
+    /// 道具使用的目标角色
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong TargetGuid {
@@ -2371,6 +2440,9 @@ namespace Proto {
     /// <summary>Field number for the "guid" field.</summary>
     public const int GuidFieldNumber = 10;
     private ulong guid_;
+    /// <summary>
+    /// 唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong Guid {
@@ -2395,6 +2467,9 @@ namespace Proto {
     /// <summary>Field number for the "option_idx" field.</summary>
     public const int OptionIdxFieldNumber = 7;
     private uint optionIdx_;
+    /// <summary>
+    /// 从1开始的选项序号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint OptionIdx {
@@ -2700,6 +2775,9 @@ namespace Proto {
     /// <summary>Field number for the "guid" field.</summary>
     public const int GuidFieldNumber = 5;
     private ulong guid_;
+    /// <summary>
+    /// 唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong Guid {
@@ -2712,6 +2790,9 @@ namespace Proto {
     /// <summary>Field number for the "target_guid" field.</summary>
     public const int TargetGuidFieldNumber = 1;
     private ulong targetGuid_;
+    /// <summary>
+    /// 道具使用的目标角色
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong TargetGuid {
@@ -2724,6 +2805,9 @@ namespace Proto {
     /// <summary>Field number for the "item_id" field.</summary>
     public const int ItemIdFieldNumber = 4;
     private uint itemId_;
+    /// <summary>
+    /// 道具ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ItemId {
@@ -2736,6 +2820,9 @@ namespace Proto {
     /// <summary>Field number for the "option_idx" field.</summary>
     public const int OptionIdxFieldNumber = 8;
     private uint optionIdx_;
+    /// <summary>
+    /// 从1开始的选项序号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint OptionIdx {
@@ -3001,6 +3088,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 丢弃道具
+  /// </summary>
   public sealed partial class DropItemReq : pb::IMessage<DropItemReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3051,6 +3141,9 @@ namespace Proto {
     /// <summary>Field number for the "pos" field.</summary>
     public const int PosFieldNumber = 11;
     private global::Proto.Vector pos_;
+    /// <summary>
+    /// 丢弃位置
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector Pos {
@@ -3063,6 +3156,9 @@ namespace Proto {
     /// <summary>Field number for the "store_type" field.</summary>
     public const int StoreTypeFieldNumber = 1;
     private global::Proto.StoreType storeType_ = global::Proto.StoreType.StoreNone;
+    /// <summary>
+    /// 存储类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.StoreType StoreType {
@@ -3075,6 +3171,9 @@ namespace Proto {
     /// <summary>Field number for the "count" field.</summary>
     public const int CountFieldNumber = 2;
     private uint count_;
+    /// <summary>
+    /// 数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Count {
@@ -3087,6 +3186,9 @@ namespace Proto {
     /// <summary>Field number for the "guid" field.</summary>
     public const int GuidFieldNumber = 13;
     private ulong guid_;
+    /// <summary>
+    /// 唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong Guid {
@@ -3387,6 +3489,9 @@ namespace Proto {
     /// <summary>Field number for the "guid" field.</summary>
     public const int GuidFieldNumber = 1;
     private ulong guid_;
+    /// <summary>
+    /// 唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong Guid {
@@ -3399,6 +3504,9 @@ namespace Proto {
     /// <summary>Field number for the "store_type" field.</summary>
     public const int StoreTypeFieldNumber = 15;
     private global::Proto.StoreType storeType_ = global::Proto.StoreType.StoreNone;
+    /// <summary>
+    /// 存储类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.StoreType StoreType {
@@ -3604,6 +3712,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 请求穿上装备
+  /// </summary>
   public sealed partial class WearEquipReq : pb::IMessage<WearEquipReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3652,6 +3763,9 @@ namespace Proto {
     /// <summary>Field number for the "equip_guid" field.</summary>
     public const int EquipGuidFieldNumber = 7;
     private ulong equipGuid_;
+    /// <summary>
+    /// 装备唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong EquipGuid {
@@ -3664,6 +3778,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 5;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色的唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -3907,6 +4024,9 @@ namespace Proto {
     /// <summary>Field number for the "equip_guid" field.</summary>
     public const int EquipGuidFieldNumber = 1;
     private ulong equipGuid_;
+    /// <summary>
+    /// 装备的唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong EquipGuid {
@@ -3919,6 +4039,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 7;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色的唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -4124,6 +4247,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 请求脱下装备
+  /// </summary>
   public sealed partial class TakeoffEquipReq : pb::IMessage<TakeoffEquipReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4172,6 +4298,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 8;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色的唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -4184,6 +4313,9 @@ namespace Proto {
     /// <summary>Field number for the "slot" field.</summary>
     public const int SlotFieldNumber = 15;
     private uint slot_;
+    /// <summary>
+    /// 装备的槽位(EquipSlotType)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Slot {
@@ -4415,6 +4547,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 9;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色的唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -4439,6 +4574,9 @@ namespace Proto {
     /// <summary>Field number for the "slot" field.</summary>
     public const int SlotFieldNumber = 10;
     private uint slot_;
+    /// <summary>
+    /// 清空装备的槽位(EquipSlotType)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Slot {
@@ -4644,6 +4782,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色外观装备改变通知(S->C)
+  /// </summary>
   public sealed partial class AvatarEquipChangeNotify : pb::IMessage<AvatarEquipChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4696,6 +4837,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 10;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色的实体ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -4708,6 +4852,9 @@ namespace Proto {
     /// <summary>Field number for the "equip_guid" field.</summary>
     public const int EquipGuidFieldNumber = 13;
     private ulong equipGuid_;
+    /// <summary>
+    /// 装备的唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong EquipGuid {
@@ -4720,6 +4867,9 @@ namespace Proto {
     /// <summary>Field number for the "reliquary" field.</summary>
     public const int ReliquaryFieldNumber = 1;
     private global::Proto.SceneReliquaryInfo reliquary_;
+    /// <summary>
+    /// 如果更换的是圣遗物，用这个同步圣遗物的信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.SceneReliquaryInfo Reliquary {
@@ -4732,6 +4882,9 @@ namespace Proto {
     /// <summary>Field number for the "weapon" field.</summary>
     public const int WeaponFieldNumber = 15;
     private global::Proto.SceneWeaponInfo weapon_;
+    /// <summary>
+    /// 如果更换的是武器，用这个同步武器entity的信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.SceneWeaponInfo Weapon {
@@ -4744,6 +4897,9 @@ namespace Proto {
     /// <summary>Field number for the "item_id" field.</summary>
     public const int ItemIdFieldNumber = 14;
     private uint itemId_;
+    /// <summary>
+    /// 装备的道具ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ItemId {
@@ -4756,6 +4912,9 @@ namespace Proto {
     /// <summary>Field number for the "equip_type" field.</summary>
     public const int EquipTypeFieldNumber = 8;
     private uint equipType_;
+    /// <summary>
+    /// 装备类型(EquipType)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EquipType {
@@ -5052,6 +5211,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 装备升级
+  /// </summary>
   public sealed partial class WeaponUpgradeReq : pb::IMessage<WeaponUpgradeReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -5103,6 +5265,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<ulong> _repeated_foodWeaponGuidList_codec
         = pb::FieldCodec.ForUInt64(10);
     private readonly pbc::RepeatedField<ulong> foodWeaponGuidList_ = new pbc::RepeatedField<ulong>();
+    /// <summary>
+    /// 狗粮武器guid list
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<ulong> FoodWeaponGuidList {
@@ -5114,6 +5279,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ItemParam> _repeated_itemParamList_codec
         = pb::FieldCodec.ForMessage(122, global::Proto.ItemParam.Parser);
     private readonly pbc::RepeatedField<global::Proto.ItemParam> itemParamList_ = new pbc::RepeatedField<global::Proto.ItemParam>();
+    /// <summary>
+    /// 武器经验石列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ItemParam> ItemParamList {
@@ -5123,6 +5291,9 @@ namespace Proto {
     /// <summary>Field number for the "target_weapon_guid" field.</summary>
     public const int TargetWeaponGuidFieldNumber = 4;
     private ulong targetWeaponGuid_;
+    /// <summary>
+    /// 要升级的武器guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong TargetWeaponGuid {
@@ -5409,6 +5580,9 @@ namespace Proto {
     /// <summary>Field number for the "target_weapon_guid" field.</summary>
     public const int TargetWeaponGuidFieldNumber = 6;
     private ulong targetWeaponGuid_;
+    /// <summary>
+    /// 升级的武器guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong TargetWeaponGuid {
@@ -5652,6 +5826,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 装备突破
+  /// </summary>
   public sealed partial class WeaponPromoteReq : pb::IMessage<WeaponPromoteReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -5699,6 +5876,9 @@ namespace Proto {
     /// <summary>Field number for the "target_weapon_guid" field.</summary>
     public const int TargetWeaponGuidFieldNumber = 5;
     private ulong targetWeaponGuid_;
+    /// <summary>
+    /// 要突破的武器guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong TargetWeaponGuid {
@@ -5907,6 +6087,9 @@ namespace Proto {
     /// <summary>Field number for the "target_weapon_guid" field.</summary>
     public const int TargetWeaponGuidFieldNumber = 3;
     private ulong targetWeaponGuid_;
+    /// <summary>
+    /// 升级的武器guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong TargetWeaponGuid {
@@ -6172,6 +6355,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 圣遗物升级
+  /// </summary>
   public sealed partial class ReliquaryUpgradeReq : pb::IMessage<ReliquaryUpgradeReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -6232,6 +6418,9 @@ namespace Proto {
     /// <summary>Field number for the "target_reliquary_guid" field.</summary>
     public const int TargetReliquaryGuidFieldNumber = 6;
     private ulong targetReliquaryGuid_;
+    /// <summary>
+    /// 要升级的圣遗物guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong TargetReliquaryGuid {
@@ -6246,6 +6435,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<ulong> _repeated_foodReliquaryGuidList_codec
         = pb::FieldCodec.ForUInt64(98);
     private readonly pbc::RepeatedField<ulong> foodReliquaryGuidList_ = new pbc::RepeatedField<ulong>();
+    /// <summary>
+    /// 狗粮圣遗物guid list
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<ulong> FoodReliquaryGuidList {
@@ -6508,6 +6700,9 @@ namespace Proto {
     /// <summary>Field number for the "target_reliquary_guid" field.</summary>
     public const int TargetReliquaryGuidFieldNumber = 9;
     private ulong targetReliquaryGuid_;
+    /// <summary>
+    /// 升级的圣遗物guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong TargetReliquaryGuid {
@@ -6839,6 +7034,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 装备突破
+  /// </summary>
   public sealed partial class ReliquaryPromoteReq : pb::IMessage<ReliquaryPromoteReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -6887,6 +7085,9 @@ namespace Proto {
     /// <summary>Field number for the "item_guid" field.</summary>
     public const int ItemGuidFieldNumber = 10;
     private ulong itemGuid_;
+    /// <summary>
+    /// 消耗材料guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong ItemGuid {
@@ -6899,6 +7100,9 @@ namespace Proto {
     /// <summary>Field number for the "target_guid" field.</summary>
     public const int TargetGuidFieldNumber = 13;
     private ulong targetGuid_;
+    /// <summary>
+    /// 要突破的圣遗物guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong TargetGuid {
@@ -7145,6 +7349,9 @@ namespace Proto {
     /// <summary>Field number for the "target_reliquary_guid" field.</summary>
     public const int TargetReliquaryGuidFieldNumber = 6;
     private ulong targetReliquaryGuid_;
+    /// <summary>
+    /// 突破圣遗物guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong TargetReliquaryGuid {
@@ -7452,6 +7659,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色卡转换协议
+  /// </summary>
   public sealed partial class AvatarCardChangeReq : pb::IMessage<AvatarCardChangeReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -7501,6 +7711,9 @@ namespace Proto {
     /// <summary>Field number for the "item_id" field.</summary>
     public const int ItemIdFieldNumber = 6;
     private uint itemId_;
+    /// <summary>
+    /// 角色卡ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ItemId {
@@ -7513,6 +7726,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 14;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -7525,6 +7741,9 @@ namespace Proto {
     /// <summary>Field number for the "count" field.</summary>
     public const int CountFieldNumber = 7;
     private uint count_;
+    /// <summary>
+    /// 转换数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Count {
@@ -8148,6 +8367,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 武器觉醒
+  /// </summary>
   public sealed partial class WeaponAwakenReq : pb::IMessage<WeaponAwakenReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -8197,6 +8419,9 @@ namespace Proto {
     /// <summary>Field number for the "item_guid" field.</summary>
     public const int ItemGuidFieldNumber = 10;
     private ulong itemGuid_;
+    /// <summary>
+    /// 消耗武器guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong ItemGuid {
@@ -8211,6 +8436,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, uint>.Codec _map_affixLevelMap_codec
         = new pbc::MapField<uint, uint>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForUInt32(16, 0), 58);
     private readonly pbc::MapField<uint, uint> affixLevelMap_ = new pbc::MapField<uint, uint>();
+    /// <summary>
+    /// 要升级的词缀ID=>升级次数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, uint> AffixLevelMap {
@@ -8220,6 +8448,9 @@ namespace Proto {
     /// <summary>Field number for the "target_weapon_guid" field.</summary>
     public const int TargetWeaponGuidFieldNumber = 9;
     private ulong targetWeaponGuid_;
+    /// <summary>
+    /// 要觉醒的武器guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong TargetWeaponGuid {
@@ -8480,6 +8711,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 10;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 所属角色的guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -8494,6 +8728,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, uint>.Codec _map_oldAffixLevelMap_codec
         = new pbc::MapField<uint, uint>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForUInt32(16, 0), 34);
     private readonly pbc::MapField<uint, uint> oldAffixLevelMap_ = new pbc::MapField<uint, uint>();
+    /// <summary>
+    /// 要升级词缀的旧的等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, uint> OldAffixLevelMap {
@@ -8515,6 +8752,9 @@ namespace Proto {
     /// <summary>Field number for the "target_weapon_guid" field.</summary>
     public const int TargetWeaponGuidFieldNumber = 15;
     private ulong targetWeaponGuid_;
+    /// <summary>
+    /// 觉醒的武器guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong TargetWeaponGuid {
@@ -8529,6 +8769,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, uint>.Codec _map_curAffixLevelMap_codec
         = new pbc::MapField<uint, uint>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForUInt32(16, 0), 90);
     private readonly pbc::MapField<uint, uint> curAffixLevelMap_ = new pbc::MapField<uint, uint>();
+    /// <summary>
+    /// 要升级词缀的新的等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, uint> CurAffixLevelMap {
@@ -8783,6 +9026,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 道具CD组，登录或使用道具后通知（S-C）
+  /// </summary>
   public sealed partial class ItemCdGroupTimeNotify : pb::IMessage<ItemCdGroupTimeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -8832,6 +9078,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, ulong>.Codec _map_itemCdMap_codec
         = new pbc::MapField<uint, ulong>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForUInt64(16, 0UL), 74);
     private readonly pbc::MapField<uint, ulong> itemCdMap_ = new pbc::MapField<uint, ulong>();
+    /// <summary>
+    /// CdGroup => 道具使用冷却的结束时间
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, ulong> ItemCdMap {
@@ -8976,6 +9225,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 获得掉落道具提示（只做展示）
+  /// </summary>
   public sealed partial class DropHintNotify : pb::IMessage<DropHintNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -9024,6 +9276,9 @@ namespace Proto {
     /// <summary>Field number for the "position" field.</summary>
     public const int PositionFieldNumber = 7;
     private global::Proto.Vector position_;
+    /// <summary>
+    /// 获取物品的场景位置
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector Position {
@@ -9038,6 +9293,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_itemIdList_codec
         = pb::FieldCodec.ForUInt32(114);
     private readonly pbc::RepeatedField<uint> itemIdList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 道具ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> ItemIdList {
@@ -9217,6 +9475,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 道具合成请求
+  /// </summary>
   public sealed partial class CombineReq : pb::IMessage<CombineReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -9266,6 +9527,9 @@ namespace Proto {
     /// <summary>Field number for the "combine_count" field.</summary>
     public const int CombineCountFieldNumber = 12;
     private uint combineCount_;
+    /// <summary>
+    /// 合成几份
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CombineCount {
@@ -9278,6 +9542,9 @@ namespace Proto {
     /// <summary>Field number for the "combine_id" field.</summary>
     public const int CombineIdFieldNumber = 9;
     private uint combineId_;
+    /// <summary>
+    /// 合成ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CombineId {
@@ -9290,6 +9557,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 14;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色的唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -9553,6 +9823,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ItemParam> _repeated_costItemList_codec
         = pb::FieldCodec.ForMessage(26, global::Proto.ItemParam.Parser);
     private readonly pbc::RepeatedField<global::Proto.ItemParam> costItemList_ = new pbc::RepeatedField<global::Proto.ItemParam>();
+    /// <summary>
+    /// 一份消耗的材料
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ItemParam> CostItemList {
@@ -9576,6 +9849,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ItemParam> _repeated_totalExtraItemList_codec
         = pb::FieldCodec.ForMessage(50, global::Proto.ItemParam.Parser);
     private readonly pbc::RepeatedField<global::Proto.ItemParam> totalExtraItemList_ = new pbc::RepeatedField<global::Proto.ItemParam>();
+    /// <summary>
+    /// （得意技影响）总共的额外产物，包括概率多倍获得的产物和概率获得的额外产物
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ItemParam> TotalExtraItemList {
@@ -9585,6 +9861,9 @@ namespace Proto {
     /// <summary>Field number for the "combine_id" field.</summary>
     public const int CombineIdFieldNumber = 11;
     private uint combineId_;
+    /// <summary>
+    /// 合成ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CombineId {
@@ -9599,6 +9878,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ItemParam> _repeated_totalRandomItemList_codec
         = pb::FieldCodec.ForMessage(74, global::Proto.ItemParam.Parser);
     private readonly pbc::RepeatedField<global::Proto.ItemParam> totalRandomItemList_ = new pbc::RepeatedField<global::Proto.ItemParam>();
+    /// <summary>
+    /// 总共的随机产物
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ItemParam> TotalRandomItemList {
@@ -9610,6 +9892,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ItemParam> _repeated_resultItemList_codec
         = pb::FieldCodec.ForMessage(18, global::Proto.ItemParam.Parser);
     private readonly pbc::RepeatedField<global::Proto.ItemParam> resultItemList_ = new pbc::RepeatedField<global::Proto.ItemParam>();
+    /// <summary>
+    /// 一份的固定产物
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ItemParam> ResultItemList {
@@ -9619,6 +9904,9 @@ namespace Proto {
     /// <summary>Field number for the "combine_count" field.</summary>
     public const int CombineCountFieldNumber = 13;
     private uint combineCount_;
+    /// <summary>
+    /// 合成几份
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CombineCount {
@@ -9633,6 +9921,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ItemParam> _repeated_totalReturnItemList_codec
         = pb::FieldCodec.ForMessage(98, global::Proto.ItemParam.Parser);
     private readonly pbc::RepeatedField<global::Proto.ItemParam> totalReturnItemList_ = new pbc::RepeatedField<global::Proto.ItemParam>();
+    /// <summary>
+    /// （得意技影响）总共返还的原材料
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ItemParam> TotalReturnItemList {
@@ -9642,6 +9933,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 10;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色的唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -9941,6 +10235,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 锻造队列数据（一个锻造队列一次只能处理一个锻造ID）
+  /// </summary>
   public sealed partial class ForgeQueueData : pb::IMessage<ForgeQueueData>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -9994,6 +10291,9 @@ namespace Proto {
     /// <summary>Field number for the "finish_count" field.</summary>
     public const int FinishCountFieldNumber = 13;
     private uint finishCount_;
+    /// <summary>
+    /// 几份可领取
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint FinishCount {
@@ -10006,6 +10306,9 @@ namespace Proto {
     /// <summary>Field number for the "total_finish_timestamp" field.</summary>
     public const int TotalFinishTimestampFieldNumber = 14;
     private uint totalFinishTimestamp_;
+    /// <summary>
+    /// 全部完成的时间戳
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TotalFinishTimestamp {
@@ -10018,6 +10321,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_id" field.</summary>
     public const int AvatarIdFieldNumber = 7;
     private uint avatarId_;
+    /// <summary>
+    /// 角色ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AvatarId {
@@ -10030,6 +10336,9 @@ namespace Proto {
     /// <summary>Field number for the "queue_id" field.</summary>
     public const int QueueIdFieldNumber = 1;
     private uint queueId_;
+    /// <summary>
+    /// 锻造队列ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QueueId {
@@ -10042,6 +10351,9 @@ namespace Proto {
     /// <summary>Field number for the "unfinish_count" field.</summary>
     public const int UnfinishCountFieldNumber = 10;
     private uint unfinishCount_;
+    /// <summary>
+    /// 还剩几份未完成
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint UnfinishCount {
@@ -10054,6 +10366,9 @@ namespace Proto {
     /// <summary>Field number for the "next_finish_timestamp" field.</summary>
     public const int NextFinishTimestampFieldNumber = 11;
     private uint nextFinishTimestamp_;
+    /// <summary>
+    /// 下一份的完成时间戳
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint NextFinishTimestamp {
@@ -10066,6 +10381,9 @@ namespace Proto {
     /// <summary>Field number for the "forge_id" field.</summary>
     public const int ForgeIdFieldNumber = 15;
     private uint forgeId_;
+    /// <summary>
+    /// 锻造ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ForgeId {
@@ -10352,6 +10670,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 锻造队列数据变化（开始锻造后/锻造部分或全部完成时/领取锻造产出后）发送
+  /// </summary>
   public sealed partial class ForgeQueueDataNotify : pb::IMessage<ForgeQueueDataNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10402,6 +10723,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, global::Proto.ForgeQueueData>.Codec _map_forgeQueueMap_codec
         = new pbc::MapField<uint, global::Proto.ForgeQueueData>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForMessage(18, global::Proto.ForgeQueueData.Parser), 58);
     private readonly pbc::MapField<uint, global::Proto.ForgeQueueData> forgeQueueMap_ = new pbc::MapField<uint, global::Proto.ForgeQueueData>();
+    /// <summary>
+    /// 新增或发生变化的锻造队列
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, global::Proto.ForgeQueueData> ForgeQueueMap {
@@ -10413,6 +10737,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_removedForgeQueueList_codec
         = pb::FieldCodec.ForUInt32(50);
     private readonly pbc::RepeatedField<uint> removedForgeQueueList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 删除的锻造队列
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> RemovedForgeQueueList {
@@ -10574,6 +10901,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 请求锻造数据
+  /// </summary>
   public sealed partial class ForgeGetQueueDataReq : pb::IMessage<ForgeGetQueueDataReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10814,6 +11144,9 @@ namespace Proto {
     /// <summary>Field number for the "max_queue_num" field.</summary>
     public const int MaxQueueNumFieldNumber = 6;
     private uint maxQueueNum_;
+    /// <summary>
+    /// 最大锻造队列数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MaxQueueNum {
@@ -11009,6 +11342,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 请求开始锻造
+  /// </summary>
   public sealed partial class ForgeStartReq : pb::IMessage<ForgeStartReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -11058,6 +11394,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_id" field.</summary>
     public const int AvatarIdFieldNumber = 7;
     private uint avatarId_;
+    /// <summary>
+    /// 协助角色
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AvatarId {
@@ -11070,6 +11409,9 @@ namespace Proto {
     /// <summary>Field number for the "forge_id" field.</summary>
     public const int ForgeIdFieldNumber = 4;
     private uint forgeId_;
+    /// <summary>
+    /// 锻造配方ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ForgeId {
@@ -11082,6 +11424,9 @@ namespace Proto {
     /// <summary>Field number for the "forge_count" field.</summary>
     public const int ForgeCountFieldNumber = 6;
     private uint forgeCount_;
+    /// <summary>
+    /// 锻造数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ForgeCount {
@@ -11492,6 +11837,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 请求领取锻造产出或终止锻造
+  /// </summary>
   public sealed partial class ForgeQueueManipulateReq : pb::IMessage<ForgeQueueManipulateReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -11540,6 +11888,9 @@ namespace Proto {
     /// <summary>Field number for the "forge_queue_id" field.</summary>
     public const int ForgeQueueIdFieldNumber = 5;
     private uint forgeQueueId_;
+    /// <summary>
+    /// 锻造队列ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ForgeQueueId {
@@ -11552,6 +11903,9 @@ namespace Proto {
     /// <summary>Field number for the "manipulate_type" field.</summary>
     public const int ManipulateTypeFieldNumber = 13;
     private global::Proto.ForgeQueueManipulateType manipulateType_ = global::Proto.ForgeQueueManipulateType.ReceiveOutput;
+    /// <summary>
+    /// 操作类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.ForgeQueueManipulateType ManipulateType {
@@ -11785,6 +12139,9 @@ namespace Proto {
     /// <summary>Field number for the "manipulate_type" field.</summary>
     public const int ManipulateTypeFieldNumber = 4;
     private global::Proto.ForgeQueueManipulateType manipulateType_ = global::Proto.ForgeQueueManipulateType.ReceiveOutput;
+    /// <summary>
+    /// 操作类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.ForgeQueueManipulateType ManipulateType {
@@ -11799,6 +12156,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ItemParam> _repeated_extraOutputItemList_codec
         = pb::FieldCodec.ForMessage(106, global::Proto.ItemParam.Parser);
     private readonly pbc::RepeatedField<global::Proto.ItemParam> extraOutputItemList_ = new pbc::RepeatedField<global::Proto.ItemParam>();
+    /// <summary>
+    /// 额外额外道具
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ItemParam> ExtraOutputItemList {
@@ -11810,6 +12170,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ItemParam> _repeated_returnItemList_codec
         = pb::FieldCodec.ForMessage(82, global::Proto.ItemParam.Parser);
     private readonly pbc::RepeatedField<global::Proto.ItemParam> returnItemList_ = new pbc::RepeatedField<global::Proto.ItemParam>();
+    /// <summary>
+    /// 返还的材料
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ItemParam> ReturnItemList {
@@ -11833,6 +12196,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ItemParam> _repeated_outputItemList_codec
         = pb::FieldCodec.ForMessage(74, global::Proto.ItemParam.Parser);
     private readonly pbc::RepeatedField<global::Proto.ItemParam> outputItemList_ = new pbc::RepeatedField<global::Proto.ItemParam>();
+    /// <summary>
+    /// 主产出道具
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ItemParam> OutputItemList {
@@ -12053,6 +12419,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 树脂增加通知
+  /// </summary>
   public sealed partial class ResinChangeNotify : pb::IMessage<ResinChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -12102,6 +12471,9 @@ namespace Proto {
     /// <summary>Field number for the "next_add_timestamp" field.</summary>
     public const int NextAddTimestampFieldNumber = 6;
     private uint nextAddTimestamp_;
+    /// <summary>
+    /// 下一次增加时间戳
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint NextAddTimestamp {
@@ -12114,6 +12486,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_buy_count" field.</summary>
     public const int CurBuyCountFieldNumber = 4;
     private uint curBuyCount_;
+    /// <summary>
+    /// 当日已购买次数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CurBuyCount {
@@ -12126,6 +12501,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_value" field.</summary>
     public const int CurValueFieldNumber = 12;
     private uint curValue_;
+    /// <summary>
+    /// 当前值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CurValue {
@@ -12331,6 +12709,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 购买树脂
+  /// </summary>
   public sealed partial class BuyResinReq : pb::IMessage<BuyResinReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -12547,6 +12928,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_value" field.</summary>
     public const int CurValueFieldNumber = 10;
     private uint curValue_;
+    /// <summary>
+    /// 当前树脂
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CurValue {
@@ -12792,6 +13176,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, uint>.Codec _map_returnItemMap_codec
         = new pbc::MapField<uint, uint>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForUInt32(16, 0), 42);
     private readonly pbc::MapField<uint, uint> returnItemMap_ = new pbc::MapField<uint, uint>();
+    /// <summary>
+    /// 返还道具: ID -> Num 映射
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, uint> ReturnItemMap {
@@ -12815,6 +13202,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, uint>.Codec _map_deleteMaterialMap_codec
         = new pbc::MapField<uint, uint>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForUInt32(16, 0), 50);
     private readonly pbc::MapField<uint, uint> deleteMaterialMap_ = new pbc::MapField<uint, uint>();
+    /// <summary>
+    /// 删除材料: ID -> Num 映射
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, uint> DeleteMaterialMap {

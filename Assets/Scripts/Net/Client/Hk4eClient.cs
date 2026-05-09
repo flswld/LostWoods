@@ -1,4 +1,4 @@
-// hk4e-go 的登录状态机。
+// lost-woods-go 的登录状态机。
 // 持有单个 KcpClient,把解码后的消息路由到分发器,驱动整个握手流程:
 //   [ec2b key]   -> GetPlayerTokenReq
 //                  <- GetPlayerTokenRsp           (xorKey 切换为 KeyBlock(seed))
@@ -67,6 +67,21 @@ namespace LostWoods.Net.Client
         public uint Uid { get; private set; }
         public string AccountUid => _accountUid;
         public int Rtt => _kcp?.Rtt ?? 0;
+        // 最近一次 PlayerEnterSceneNotify 的关键字段快照(服务端权威值)。
+        // HostUid: 当前所在世界的房主 UID。单人世界 == Uid;MP 加入别人世界时 == 房主 PlayerId。
+        // LastEnterType / LastSceneId: 最近一次进场的类型和场景 id,给 OnReEnterScene 监听方做更精细判断。
+        public uint HostUid { get; private set; }
+        public Proto.EnterType LastEnterType { get; private set; }
+        public uint LastSceneId { get; private set; }
+        // 服务端 EnterScenePeerNotify 下发的"世界内编号"(1-based)。1=房主, 2/3/4=客人按加入顺序。
+        // 服务端在每次 EnterSceneReadyReq 之后、EnterSceneReadyRsp 之前发(player_scene.go:143/161),
+        // 所以首登、MP 加入、传送、副本都会刷新。PeerId == 0 表示尚未收到(刚启动 / 重连握手中)。
+        public uint PeerId { get; private set; }
+        public uint HostPeerId { get; private set; }
+        // 当前所在世界是否多人模式。来源 WorldDataNotify.WorldPropMap[2] (IS_IN_MP_MODE)。
+        // 服务端在进场和 HostEnterMpWorld 时刷新。单人世界用 PeerId 无法区分(自己永远是 1P),
+        // 必须靠这个字段判断"是否多人"。
+        public bool IsMultiplayer { get; private set; }
 
         public event Action<Hk4eClientState, Hk4eClientState> OnStateChanged;
         public event Action OnBornDataRequired;         // 首次登录账号 — UI 需要弹昵称对话框
@@ -113,7 +128,7 @@ namespace LostWoods.Net.Client
             _kcp.OnReceived      += OnKcpReceived;
 
             TransitionTo(Hk4eClientState.Connecting);
-            // 服务端握手 magic 校验 — data 字段由 hk4e-go 的 gate 服务验证。
+            // 服务端握手 magic 校验 — data 字段由 lost-woods-go 的 gate 服务验证。
             if (!_kcp.Connect(ip, port, token: 0, data: 1234567890u))
             {
                 Fail($"KcpClient.Connect({ip}:{port}) rejected by DLL");
@@ -258,10 +273,8 @@ namespace LostWoods.Net.Client
                 return;
             }
 
-            // 所有入站消息先触发 OnMessage,让上层有机会观察。
-            try { OnMessage?.Invoke(msg.CmdId, parsed); }
-            catch (Exception e) { Debug.LogException(e); }
-
+            // 先 switch 更新自己的状态字段(PeerId / IsMultiplayer / HostUid 等),再触发 OnMessage —
+            // 这样监听方读 Hk4eClient 的属性能拿到这条消息已经 apply 后的最新值,不会读到 stale 值。
             switch (parsed)
             {
                 case Proto.GetPlayerTokenRsp rsp:        HandleGetPlayerTokenRsp(rsp); break;
@@ -273,11 +286,17 @@ namespace LostWoods.Net.Client
                 case Proto.SceneInitFinishRsp  r:        HandleSceneInitFinishRsp(r);  break;
                 case Proto.EnterSceneDoneRsp   r:        HandleEnterSceneDoneRsp(r);   break;
                 case Proto.PostEnterSceneRsp   r:        HandlePostEnterSceneRsp(r);   break;
+                case Proto.EnterScenePeerNotify peer:    HandleEnterScenePeer(peer);   break;
+                case Proto.WorldDataNotify worldData:    HandleWorldData(worldData);   break;
                 default:
                     // 登录期间还会收到一堆其它 notify(属性、avatar、世界状态……),
                     // 我们暂时不处理,留给后续移植阶段。
                     break;
             }
+
+            // 所有入站消息触发 OnMessage,让上层观察。此时 Hk4eClient 自身状态已经更新到最新。
+            try { OnMessage?.Invoke(msg.CmdId, parsed); }
+            catch (Exception e) { Debug.LogException(e); }
         }
 
         private void HandleGetPlayerTokenRsp(Proto.GetPlayerTokenRsp rsp)
@@ -339,14 +358,23 @@ namespace LostWoods.Net.Client
             // "重新进入"(已在场景中,例如 MP 加入或传送)。
             var prev = State;
             _enterSceneToken = notify.EnterSceneToken;
+            HostUid       = notify.TargetUid;   // MP 加入时这是房主 PlayerId,单人世界 == 自己 Uid
+            LastEnterType = notify.Type;
+            LastSceneId   = notify.SceneId;
             TransitionTo(Hk4eClientState.EnteredScene);
+
+            // 服务端字段汇总(调试用): 房主 / 进场类型 / 出生位置 / 世界等级 / 是否首登
+            string fields = $"type={notify.Type}, hostUid={notify.TargetUid}, sceneId={notify.SceneId}, "
+                          + $"pos=({notify.Pos?.X:F1},{notify.Pos?.Y:F1},{notify.Pos?.Z:F1}), "
+                          + $"worldLevel={notify.WorldLevel}, isFirstLogin={notify.IsFirstLoginEnterScene}, "
+                          + $"token={_enterSceneToken}";
 
             if (_reconnectActive)
             {
                 var attempt = _reconnectAttempt;
                 _reconnectActive  = false;
                 _reconnectAttempt = 0;
-                Debug.Log($"[Hk4eClient] reconnected after {attempt} attempt(s) — token={_enterSceneToken}");
+                Debug.Log($"[Hk4eClient] reconnected after {attempt} attempt(s) — {fields}");
                 try { OnReconnected?.Invoke(); }
                 catch (Exception e) { Debug.LogException(e); }
                 // 重连时 Unity 场景不会重新加载 — 我们自己驱动 4 个包的握手。
@@ -362,7 +390,10 @@ namespace LostWoods.Net.Client
                 // Hk4eClientRunner 的 sceneLoaded 钩子不会触发。这里跟重连一样自己链式
                 // 驱动 4 个包的握手,同时让监听方(EntityManager 等)在新一波
                 // SceneEntityAppearNotify 到来前清掉过期的世界状态。
-                Debug.Log($"[Hk4eClient] PlayerEnterSceneNotify (re-enter, sceneId={notify.SceneId}, token={_enterSceneToken})");
+                // 服务端字段 IsFirstLoginEnterScene=false 验证这条不是登录引发的(防御性 sanity check)。
+                if (notify.IsFirstLoginEnterScene)
+                    Debug.LogWarning($"[Hk4eClient] re-enter while IsFirstLoginEnterScene=true — unexpected, prev={prev}");
+                Debug.Log($"[Hk4eClient] PlayerEnterSceneNotify (re-enter) — {fields}");
                 try { OnReEnterScene?.Invoke(notify); }
                 catch (Exception e) { Debug.LogException(e); }
                 _autoDriveSceneEntry = true;
@@ -372,7 +403,10 @@ namespace LostWoods.Net.Client
 
             // 首次登录路径 — 外部驱动(登录 UI + Hk4eClientRunner)负责:
             // LoadScene(BigWorld) 之前发 Ready,sceneLoaded 时发 InitFinish,首帧之后发 Done。
-            Debug.Log($"[Hk4eClient] PlayerEnterSceneNotify received (uid={Uid}, token={_enterSceneToken}) — entering scene");
+            // 这里 IsFirstLoginEnterScene 理论上一定是 true(服务端只在 OnLogin 路径发首登 notify)。
+            if (!notify.IsFirstLoginEnterScene)
+                Debug.LogWarning($"[Hk4eClient] login enter while IsFirstLoginEnterScene=false — unexpected");
+            Debug.Log($"[Hk4eClient] PlayerEnterSceneNotify (login) — {fields}");
             _autoDriveSceneEntry = false;
             try { OnLoginSucceeded?.Invoke(notify); }
             catch (Exception e) { Debug.LogException(e); }
@@ -436,6 +470,27 @@ namespace LostWoods.Net.Client
             }
             _autoDriveSceneEntry = false;
             Debug.Log("[Hk4eClient] scene-entry handshake complete (token=" + _enterSceneToken + ")");
+        }
+
+        // EnterScenePeerNotify 服务端在 EnterSceneReadyReq 之后、EnterSceneReadyRsp 之前下发,
+        // 携带"我在当前世界的编号"(1=房主, 2/3/4=客人按加入顺序)。监听方读 PeerId 属性即可。
+        private void HandleEnterScenePeer(Proto.EnterScenePeerNotify peer)
+        {
+            PeerId     = peer.PeerId;
+            HostPeerId = peer.HostPeerId;
+            Debug.Log($"[Hk4eClient] EnterScenePeerNotify — peerId={PeerId}, hostPeerId={HostPeerId}, destSceneId={peer.DestSceneId}");
+        }
+
+        // WorldDataNotify.WorldPropMap[2] = IS_IN_MP_MODE,值 0=单人 / 1=多人。
+        // 服务端在玩家进场 (player_scene.go:244) 和 HostEnterMpWorld (player_multiplayer.go:498) 时发。
+        // PropValue 用 oneof,Ival 才是 lost-woods-go 写入的整数值(同 SetPlayerPropReq 双填约定)。
+        private void HandleWorldData(Proto.WorldDataNotify ntf)
+        {
+            if (ntf.WorldPropMap != null && ntf.WorldPropMap.TryGetValue(2, out var prop) && prop != null)
+            {
+                IsMultiplayer = prop.Ival != 0;
+                Debug.Log($"[Hk4eClient] WorldDataNotify — isMultiplayer={IsMultiplayer}");
+            }
         }
 
         // ---- 辅助方法 --------------------------------------------------------------------

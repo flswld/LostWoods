@@ -407,6 +407,9 @@ namespace Proto {
 
   }
   #region Messages
+  /// <summary>
+  /// 玩家的角色增加通知
+  /// </summary>
   public sealed partial class AvatarAddNotify : pb::IMessage<AvatarAddNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -455,6 +458,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar" field.</summary>
     public const int AvatarFieldNumber = 13;
     private global::Proto.AvatarInfo avatar_;
+    /// <summary>
+    /// 新增角色
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.AvatarInfo Avatar {
@@ -657,6 +663,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家的角色删除通知(仅用于测试)
+  /// </summary>
   public sealed partial class AvatarDelNotify : pb::IMessage<AvatarDelNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -706,6 +715,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<ulong> _repeated_avatarGuidList_codec
         = pb::FieldCodec.ForUInt64(106);
     private readonly pbc::RepeatedField<ulong> avatarGuidList_ = new pbc::RepeatedField<ulong>();
+    /// <summary>
+    /// 删除角色列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<ulong> AvatarGuidList {
@@ -852,6 +864,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色队伍
+  /// </summary>
   public sealed partial class AvatarTeam : pb::IMessage<AvatarTeam>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -902,6 +917,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<ulong> _repeated_avatarGuidList_codec
         = pb::FieldCodec.ForUInt64(58);
     private readonly pbc::RepeatedField<ulong> avatarGuidList_ = new pbc::RepeatedField<ulong>();
+    /// <summary>
+    /// 角色列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<ulong> AvatarGuidList {
@@ -1069,6 +1087,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 设置角色队伍
+  /// </summary>
   public sealed partial class SetUpAvatarTeamReq : pb::IMessage<SetUpAvatarTeamReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1118,6 +1139,9 @@ namespace Proto {
     /// <summary>Field number for the "team_id" field.</summary>
     public const int TeamIdFieldNumber = 3;
     private uint teamId_;
+    /// <summary>
+    /// 队伍ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TeamId {
@@ -1132,6 +1156,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<ulong> _repeated_avatarTeamGuidList_codec
         = pb::FieldCodec.ForUInt64(58);
     private readonly pbc::RepeatedField<ulong> avatarTeamGuidList_ = new pbc::RepeatedField<ulong>();
+    /// <summary>
+    /// 队伍成员
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<ulong> AvatarTeamGuidList {
@@ -1141,6 +1168,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_avatar_guid" field.</summary>
     public const int CurAvatarGuidFieldNumber = 5;
     private ulong curAvatarGuid_;
+    /// <summary>
+    /// 当前上场角色, 设置当前队伍时需要使用
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong CurAvatarGuid {
@@ -1391,6 +1421,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<ulong> _repeated_avatarTeamGuidList_codec
         = pb::FieldCodec.ForUInt64(10);
     private readonly pbc::RepeatedField<ulong> avatarTeamGuidList_ = new pbc::RepeatedField<ulong>();
+    /// <summary>
+    /// 队伍成员
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<ulong> AvatarTeamGuidList {
@@ -1400,6 +1433,9 @@ namespace Proto {
     /// <summary>Field number for the "team_id" field.</summary>
     public const int TeamIdFieldNumber = 6;
     private uint teamId_;
+    /// <summary>
+    /// 队伍ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TeamId {
@@ -1424,6 +1460,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_avatar_guid" field.</summary>
     public const int CurAvatarGuidFieldNumber = 13;
     private ulong curAvatarGuid_;
+    /// <summary>
+    /// 当前上场角色, 设置当前队伍时需要使用
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong CurAvatarGuid {
@@ -1645,6 +1684,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 选择当前出战的队伍, 默认切换成第一个角色
+  /// </summary>
   public sealed partial class ChooseCurAvatarTeamReq : pb::IMessage<ChooseCurAvatarTeamReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1692,6 +1734,9 @@ namespace Proto {
     /// <summary>Field number for the "team_id" field.</summary>
     public const int TeamIdFieldNumber = 9;
     private uint teamId_;
+    /// <summary>
+    /// 队伍ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TeamId {
@@ -1898,6 +1943,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_team_id" field.</summary>
     public const int CurTeamIdFieldNumber = 1;
     private uint curTeamId_;
+    /// <summary>
+    /// 当前出战的队伍ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CurTeamId {
@@ -2091,6 +2139,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 更换角色
+  /// </summary>
   public sealed partial class ChangeAvatarReq : pb::IMessage<ChangeAvatarReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2153,6 +2204,9 @@ namespace Proto {
     /// <summary>Field number for the "skill_id" field.</summary>
     public const int SkillIdFieldNumber = 2;
     private uint skillId_;
+    /// <summary>
+    /// 换人技能ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SkillId {
@@ -2165,6 +2219,9 @@ namespace Proto {
     /// <summary>Field number for the "guid" field.</summary>
     public const int GuidFieldNumber = 7;
     private ulong guid_;
+    /// <summary>
+    /// 角色的唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong Guid {
@@ -2465,6 +2522,9 @@ namespace Proto {
     /// <summary>Field number for the "skill_id" field.</summary>
     public const int SkillIdFieldNumber = 3;
     private uint skillId_;
+    /// <summary>
+    /// 换人技能ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SkillId {
@@ -2489,6 +2549,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_guid" field.</summary>
     public const int CurGuidFieldNumber = 4;
     private ulong curGuid_;
+    /// <summary>
+    /// 当前的角色
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong CurGuid {
@@ -2694,6 +2757,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色突破
+  /// </summary>
   public sealed partial class AvatarPromoteReq : pb::IMessage<AvatarPromoteReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2741,6 +2807,9 @@ namespace Proto {
     /// <summary>Field number for the "guid" field.</summary>
     public const int GuidFieldNumber = 5;
     private ulong guid_;
+    /// <summary>
+    /// 角色的guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong Guid {
@@ -2947,6 +3016,9 @@ namespace Proto {
     /// <summary>Field number for the "guid" field.</summary>
     public const int GuidFieldNumber = 11;
     private ulong guid_;
+    /// <summary>
+    /// 角色的guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong Guid {
@@ -3140,6 +3212,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 泉水使用
+  /// </summary>
   public sealed partial class SpringUseReq : pb::IMessage<SpringUseReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3187,6 +3262,9 @@ namespace Proto {
     /// <summary>Field number for the "guid" field.</summary>
     public const int GuidFieldNumber = 11;
     private ulong guid_;
+    /// <summary>
+    /// 角色的guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong Guid {
@@ -3393,6 +3471,9 @@ namespace Proto {
     /// <summary>Field number for the "guid" field.</summary>
     public const int GuidFieldNumber = 3;
     private ulong guid_;
+    /// <summary>
+    /// 角色的guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong Guid {
@@ -3586,6 +3667,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 刷新后台角色
+  /// </summary>
   public sealed partial class RefreshBackgroundAvatarReq : pb::IMessage<RefreshBackgroundAvatarReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3804,6 +3888,9 @@ namespace Proto {
     private static readonly pbc::MapField<ulong, uint>.Codec _map_hpFullTimeMap_codec
         = new pbc::MapField<ulong, uint>.Codec(pb::FieldCodec.ForUInt64(8, 0UL), pb::FieldCodec.ForUInt32(16, 0), 122);
     private readonly pbc::MapField<ulong, uint> hpFullTimeMap_ = new pbc::MapField<ulong, uint>();
+    /// <summary>
+    /// 各个血量不满的角色回满血的剩余时间(单位：秒)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<ulong, uint> HpFullTimeMap {
@@ -3984,6 +4071,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 差量同步角色保存的队伍
+  /// </summary>
   public sealed partial class AvatarTeamUpdateNotify : pb::IMessage<AvatarTeamUpdateNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4034,6 +4124,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, global::Proto.AvatarTeam>.Codec _map_avatarTeamMap_codec
         = new pbc::MapField<uint, global::Proto.AvatarTeam>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForMessage(18, global::Proto.AvatarTeam.Parser), 18);
     private readonly pbc::MapField<uint, global::Proto.AvatarTeam> avatarTeamMap_ = new pbc::MapField<uint, global::Proto.AvatarTeam>();
+    /// <summary>
+    /// 所有保存的角色队伍
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, global::Proto.AvatarTeam> AvatarTeamMap {
@@ -4045,6 +4138,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<ulong> _repeated_tempAvatarGuidList_codec
         = pb::FieldCodec.ForUInt64(106);
     private readonly pbc::RepeatedField<ulong> tempAvatarGuidList_ = new pbc::RepeatedField<ulong>();
+    /// <summary>
+    /// 临时队伍 guid列表, 上场时会和当前队伍拼在一起
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<ulong> TempAvatarGuidList {
@@ -4205,6 +4301,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色数据全量推送 S->C
+  /// </summary>
   public sealed partial class AvatarDataNotify : pb::IMessage<AvatarDataNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4273,6 +4372,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<ulong> _repeated_tempAvatarGuidList_codec
         = pb::FieldCodec.ForUInt64(98);
     private readonly pbc::RepeatedField<ulong> tempAvatarGuidList_ = new pbc::RepeatedField<ulong>();
+    /// <summary>
+    /// 临时队伍中的角色GUID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<ulong> TempAvatarGuidList {
@@ -4284,6 +4386,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.AvatarInfo> _repeated_avatarList_codec
         = pb::FieldCodec.ForMessage(50, global::Proto.AvatarInfo.Parser);
     private readonly pbc::RepeatedField<global::Proto.AvatarInfo> avatarList_ = new pbc::RepeatedField<global::Proto.AvatarInfo>();
+    /// <summary>
+    /// 所有角色的列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.AvatarInfo> AvatarList {
@@ -4293,6 +4398,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_avatar_team_id" field.</summary>
     public const int CurAvatarTeamIdFieldNumber = 2;
     private uint curAvatarTeamId_;
+    /// <summary>
+    /// 当前出战的队伍ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CurAvatarTeamId {
@@ -4340,6 +4448,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, global::Proto.AvatarTeam>.Codec _map_avatarTeamMap_codec
         = new pbc::MapField<uint, global::Proto.AvatarTeam>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForMessage(18, global::Proto.AvatarTeam.Parser), 58);
     private readonly pbc::MapField<uint, global::Proto.AvatarTeam> avatarTeamMap_ = new pbc::MapField<uint, global::Proto.AvatarTeam>();
+    /// <summary>
+    /// 所有的角色队伍
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, global::Proto.AvatarTeam> AvatarTeamMap {
@@ -4349,6 +4460,9 @@ namespace Proto {
     /// <summary>Field number for the "choose_avatar_guid" field.</summary>
     public const int ChooseAvatarGuidFieldNumber = 8;
     private ulong chooseAvatarGuid_;
+    /// <summary>
+    /// 一开始选择的角色
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong ChooseAvatarGuid {
@@ -4636,6 +4750,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色升级协议
+  /// </summary>
   public sealed partial class AvatarUpgradeReq : pb::IMessage<AvatarUpgradeReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4685,6 +4802,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 6;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 道具使用的目标角色
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -4697,6 +4817,9 @@ namespace Proto {
     /// <summary>Field number for the "count" field.</summary>
     public const int CountFieldNumber = 2;
     private uint count_;
+    /// <summary>
+    /// 使用个数(只针对可堆叠类道具)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Count {
@@ -4709,6 +4832,9 @@ namespace Proto {
     /// <summary>Field number for the "item_id" field.</summary>
     public const int ItemIdFieldNumber = 5;
     private uint itemId_;
+    /// <summary>
+    /// 经验材料ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ItemId {
@@ -4915,6 +5041,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色升级响应
+  /// </summary>
   public sealed partial class AvatarUpgradeRsp : pb::IMessage<AvatarUpgradeRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4967,6 +5096,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_level" field.</summary>
     public const int CurLevelFieldNumber = 6;
     private uint curLevel_;
+    /// <summary>
+    /// 升级后等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CurLevel {
@@ -4979,6 +5111,9 @@ namespace Proto {
     /// <summary>Field number for the "old_level" field.</summary>
     public const int OldLevelFieldNumber = 13;
     private uint oldLevel_;
+    /// <summary>
+    /// 升级前等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint OldLevel {
@@ -4993,6 +5128,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, float>.Codec _map_oldFightPropMap_codec
         = new pbc::MapField<uint, float>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForFloat(21, 0F), 82);
     private readonly pbc::MapField<uint, float> oldFightPropMap_ = new pbc::MapField<uint, float>();
+    /// <summary>
+    /// 升级前的战斗属性
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, float> OldFightPropMap {
@@ -5016,6 +5154,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, float>.Codec _map_curFightPropMap_codec
         = new pbc::MapField<uint, float>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForFloat(21, 0F), 34);
     private readonly pbc::MapField<uint, float> curFightPropMap_ = new pbc::MapField<uint, float>();
+    /// <summary>
+    /// 升级后的战斗属性
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, float> CurFightPropMap {
@@ -5025,6 +5166,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 15;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -5282,6 +5426,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 角色死亡并播完死亡动画后，请求服务器更换新角色
+  /// </summary>
   public sealed partial class AvatarDieAnimationEndReq : pb::IMessage<AvatarDieAnimationEndReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -5331,6 +5478,9 @@ namespace Proto {
     /// <summary>Field number for the "reborn_pos" field.</summary>
     public const int RebornPosFieldNumber = 3;
     private global::Proto.Vector rebornPos_;
+    /// <summary>
+    /// 重生位置(客户端选择)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector RebornPos {
@@ -5343,6 +5493,9 @@ namespace Proto {
     /// <summary>Field number for the "die_guid" field.</summary>
     public const int DieGuidFieldNumber = 7;
     private ulong dieGuid_;
+    /// <summary>
+    /// 死亡的角色
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong DieGuid {
@@ -5355,6 +5508,9 @@ namespace Proto {
     /// <summary>Field number for the "skill_id" field.</summary>
     public const int SkillIdFieldNumber = 8;
     private uint skillId_;
+    /// <summary>
+    /// 换人技能ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SkillId {
@@ -5619,6 +5775,9 @@ namespace Proto {
     /// <summary>Field number for the "skill_id" field.</summary>
     public const int SkillIdFieldNumber = 13;
     private uint skillId_;
+    /// <summary>
+    /// 换人技能ID, 来自req
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SkillId {
@@ -5643,6 +5802,9 @@ namespace Proto {
     /// <summary>Field number for the "die_guid" field.</summary>
     public const int DieGuidFieldNumber = 15;
     private ulong dieGuid_;
+    /// <summary>
+    /// 死亡的角色, 来自req
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong DieGuid {
@@ -5848,6 +6010,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// avatar元素类型切换
+  /// </summary>
   public sealed partial class AvatarChangeElementTypeReq : pb::IMessage<AvatarChangeElementTypeReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -6343,6 +6508,9 @@ namespace Proto {
     private static readonly pbc::MapField<ulong, global::Proto.AvatarFetterInfo>.Codec _map_fetterInfoMap_codec
         = new pbc::MapField<ulong, global::Proto.AvatarFetterInfo>.Codec(pb::FieldCodec.ForUInt64(8, 0UL), pb::FieldCodec.ForMessage(18, global::Proto.AvatarFetterInfo.Parser), 122);
     private readonly pbc::MapField<ulong, global::Proto.AvatarFetterInfo> fetterInfoMap_ = new pbc::MapField<ulong, global::Proto.AvatarFetterInfo>();
+    /// <summary>
+    /// 羁绊信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<ulong, global::Proto.AvatarFetterInfo> FetterInfoMap {
@@ -6536,6 +6704,9 @@ namespace Proto {
     private static readonly pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo>.Codec _map_expeditionInfoMap_codec
         = new pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo>.Codec(pb::FieldCodec.ForUInt64(8, 0UL), pb::FieldCodec.ForMessage(18, global::Proto.AvatarExpeditionInfo.Parser), 50);
     private readonly pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo> expeditionInfoMap_ = new pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo>();
+    /// <summary>
+    /// 羁绊信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo> ExpeditionInfoMap {
@@ -6900,6 +7071,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_openExpeditionList_codec
         = pb::FieldCodec.ForUInt32(26);
     private readonly pbc::RepeatedField<uint> openExpeditionList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 开启的线路
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> OpenExpeditionList {
@@ -6921,6 +7095,9 @@ namespace Proto {
     /// <summary>Field number for the "expedition_count_limit" field.</summary>
     public const int ExpeditionCountLimitFieldNumber = 12;
     private uint expeditionCountLimit_;
+    /// <summary>
+    /// 探索数量限制
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ExpeditionCountLimit {
@@ -6935,6 +7112,9 @@ namespace Proto {
     private static readonly pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo>.Codec _map_expeditionInfoMap_codec
         = new pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo>.Codec(pb::FieldCodec.ForUInt64(8, 0UL), pb::FieldCodec.ForMessage(18, global::Proto.AvatarExpeditionInfo.Parser), 34);
     private readonly pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo> expeditionInfoMap_ = new pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo>();
+    /// <summary>
+    /// 羁绊信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo> ExpeditionInfoMap {
@@ -7472,6 +7652,9 @@ namespace Proto {
     private static readonly pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo>.Codec _map_expeditionInfoMap_codec
         = new pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo>.Codec(pb::FieldCodec.ForUInt64(8, 0UL), pb::FieldCodec.ForMessage(18, global::Proto.AvatarExpeditionInfo.Parser), 18);
     private readonly pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo> expeditionInfoMap_ = new pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo>();
+    /// <summary>
+    /// 羁绊信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo> ExpeditionInfoMap {
@@ -7898,6 +8081,9 @@ namespace Proto {
     private static readonly pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo>.Codec _map_expeditionInfoMap_codec
         = new pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo>.Codec(pb::FieldCodec.ForUInt64(8, 0UL), pb::FieldCodec.ForMessage(18, global::Proto.AvatarExpeditionInfo.Parser), 74);
     private readonly pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo> expeditionInfoMap_ = new pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo>();
+    /// <summary>
+    /// 羁绊信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo> ExpeditionInfoMap {
@@ -8357,6 +8543,9 @@ namespace Proto {
     private static readonly pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo>.Codec _map_expeditionInfoMap_codec
         = new pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo>.Codec(pb::FieldCodec.ForUInt64(8, 0UL), pb::FieldCodec.ForMessage(18, global::Proto.AvatarExpeditionInfo.Parser), 98);
     private readonly pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo> expeditionInfoMap_ = new pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo>();
+    /// <summary>
+    /// 羁绊信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<ulong, global::Proto.AvatarExpeditionInfo> ExpeditionInfoMap {
@@ -9067,6 +9256,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 更改队伍名称请求
+  /// </summary>
   public sealed partial class ChangeTeamNameReq : pb::IMessage<ChangeTeamNameReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -9661,6 +9853,10 @@ namespace Proto {
     /// <summary>Field number for the "avatar_info" field.</summary>
     public const int AvatarInfoFieldNumber = 8;
     private global::Proto.AvatarInfo avatarInfo_;
+    /// <summary>
+    /// 联机时候才需要使用的一些角色信息,
+    /// TODO: 精简整理
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.AvatarInfo AvatarInfo {
@@ -9685,6 +9881,9 @@ namespace Proto {
     /// <summary>Field number for the "entity_id" field.</summary>
     public const int EntityIdFieldNumber = 9;
     private uint entityId_;
+    /// <summary>
+    /// 角色在所处场景上的EntityId
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EntityId {
@@ -9697,6 +9896,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_guid" field.</summary>
     public const int AvatarGuidFieldNumber = 15;
     private ulong avatarGuid_;
+    /// <summary>
+    /// 角色Guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong AvatarGuid {
@@ -9709,6 +9911,9 @@ namespace Proto {
     /// <summary>Field number for the "scene_id" field.</summary>
     public const int SceneIdFieldNumber = 1;
     private uint sceneId_;
+    /// <summary>
+    /// 角色所处场景ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SceneId {
@@ -9781,6 +9986,9 @@ namespace Proto {
     /// <summary>Field number for the "player_uid" field.</summary>
     public const int PlayerUidFieldNumber = 14;
     private uint playerUid_;
+    /// <summary>
+    /// 玩家uid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PlayerUid {
@@ -10374,6 +10582,10 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 全量同步
+  /// 发给玩家当前使用的场景队伍
+  /// </summary>
   public sealed partial class SceneTeamUpdateNotify : pb::IMessage<SceneTeamUpdateNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10433,6 +10645,9 @@ namespace Proto {
     /// <summary>Field number for the "is_in_mp" field.</summary>
     public const int IsInMpFieldNumber = 15;
     private bool isInMp_;
+    /// <summary>
+    /// 是否在联机中
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsInMp {
@@ -10604,6 +10819,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 关注avatar（类似于置顶）
+  /// </summary>
   public sealed partial class FocusAvatarReq : pb::IMessage<FocusAvatarReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10664,6 +10882,9 @@ namespace Proto {
     /// <summary>Field number for the "is_focus" field.</summary>
     public const int IsFocusFieldNumber = 8;
     private bool isFocus_;
+    /// <summary>
+    /// 是否是关注状态
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsFocus {
@@ -10907,6 +11128,9 @@ namespace Proto {
     /// <summary>Field number for the "is_focus" field.</summary>
     public const int IsFocusFieldNumber = 11;
     private bool isFocus_;
+    /// <summary>
+    /// 是否是关注状态
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsFocus {

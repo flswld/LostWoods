@@ -112,6 +112,9 @@ namespace Proto {
   #endregion
 
   #region Messages
+  /// <summary>
+  /// 新邮件/邮件数据变化/删除邮件时通知 S->C
+  /// </summary>
   public sealed partial class MailChangeNotify : pb::IMessage<MailChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -162,6 +165,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.MailData> _repeated_mailList_codec
         = pb::FieldCodec.ForMessage(114, global::Proto.MailData.Parser);
     private readonly pbc::RepeatedField<global::Proto.MailData> mailList_ = new pbc::RepeatedField<global::Proto.MailData>();
+    /// <summary>
+    /// 增加或字段变化的邮件
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.MailData> MailList {
@@ -173,6 +179,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_delMailIdList_codec
         = pb::FieldCodec.ForUInt32(66);
     private readonly pbc::RepeatedField<uint> delMailIdList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 删除的邮件
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> DelMailIdList {
@@ -333,6 +342,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 读邮件通知服务端 C->S
+  /// </summary>
   public sealed partial class ReadMailNotify : pb::IMessage<ReadMailNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -529,6 +541,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 获取邮件附件
+  /// </summary>
   public sealed partial class GetMailItemReq : pb::IMessage<GetMailItemReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -799,6 +814,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.EquipParam> _repeated_itemList_codec
         = pb::FieldCodec.ForMessage(18, global::Proto.EquipParam.Parser);
     private readonly pbc::RepeatedField<global::Proto.EquipParam> itemList_ = new pbc::RepeatedField<global::Proto.EquipParam>();
+    /// <summary>
+    /// 获得的道具
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.EquipParam> ItemList {
@@ -983,6 +1001,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 删除邮件
+  /// </summary>
   public sealed partial class DelMailReq : pb::IMessage<DelMailReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1411,6 +1432,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 加密信息获取
+  /// </summary>
   public sealed partial class GetAuthkeyReq : pb::IMessage<GetAuthkeyReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1460,6 +1484,9 @@ namespace Proto {
     /// <summary>Field number for the "auth_appid" field.</summary>
     public const int AuthAppidFieldNumber = 14;
     private string authAppid_ = "";
+    /// <summary>
+    /// appid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AuthAppid {
@@ -1472,6 +1499,9 @@ namespace Proto {
     /// <summary>Field number for the "sign_type" field.</summary>
     public const int SignTypeFieldNumber = 7;
     private uint signType_;
+    /// <summary>
+    /// 加密类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SignType {
@@ -1484,6 +1514,9 @@ namespace Proto {
     /// <summary>Field number for the "authkey_ver" field.</summary>
     public const int AuthkeyVerFieldNumber = 13;
     private uint authkeyVer_;
+    /// <summary>
+    /// 密钥版本
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AuthkeyVer {
@@ -1742,6 +1775,9 @@ namespace Proto {
     /// <summary>Field number for the "auth_appid" field.</summary>
     public const int AuthAppidFieldNumber = 4;
     private string authAppid_ = "";
+    /// <summary>
+    /// appid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AuthAppid {
@@ -1754,6 +1790,9 @@ namespace Proto {
     /// <summary>Field number for the "sign_type" field.</summary>
     public const int SignTypeFieldNumber = 15;
     private uint signType_;
+    /// <summary>
+    /// 加密类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint SignType {
@@ -1778,6 +1817,9 @@ namespace Proto {
     /// <summary>Field number for the "authkey_ver" field.</summary>
     public const int AuthkeyVerFieldNumber = 9;
     private uint authkeyVer_;
+    /// <summary>
+    /// 密钥版本
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AuthkeyVer {
@@ -1790,6 +1832,9 @@ namespace Proto {
     /// <summary>Field number for the "game_biz" field.</summary>
     public const int GameBizFieldNumber = 11;
     private string gameBiz_ = "";
+    /// <summary>
+    /// 运营要求的game_biz
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string GameBiz {
@@ -1802,6 +1847,9 @@ namespace Proto {
     /// <summary>Field number for the "authkey" field.</summary>
     public const int AuthkeyFieldNumber = 3;
     private string authkey_ = "";
+    /// <summary>
+    /// 加密串
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Authkey {
@@ -2079,6 +2127,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 通知是否有新邮件，登录时通知 S->C
+  /// </summary>
   public sealed partial class ClientNewMailNotify : pb::IMessage<ClientNewMailNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2127,6 +2178,9 @@ namespace Proto {
     /// <summary>Field number for the "not_read_num" field.</summary>
     public const int NotReadNumFieldNumber = 7;
     private uint notReadNum_;
+    /// <summary>
+    /// 未读邮件数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint NotReadNum {
@@ -2139,6 +2193,9 @@ namespace Proto {
     /// <summary>Field number for the "not_got_attachment_num" field.</summary>
     public const int NotGotAttachmentNumFieldNumber = 2;
     private uint notGotAttachmentNum_;
+    /// <summary>
+    /// 未领取的邮件的数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint NotGotAttachmentNum {
@@ -2320,6 +2377,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 请求拉取所有邮件数据 C->S
+  /// </summary>
   public sealed partial class GetAllMailReq : pb::IMessage<GetAllMailReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2525,6 +2585,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 请求拉取所有邮件数据的回复 S->C
+  /// </summary>
   public sealed partial class GetAllMailRsp : pb::IMessage<GetAllMailRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2589,6 +2652,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.MailData> _repeated_mailList_codec
         = pb::FieldCodec.ForMessage(114, global::Proto.MailData.Parser);
     private readonly pbc::RepeatedField<global::Proto.MailData> mailList_ = new pbc::RepeatedField<global::Proto.MailData>();
+    /// <summary>
+    /// 所有邮件的列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.MailData> MailList {

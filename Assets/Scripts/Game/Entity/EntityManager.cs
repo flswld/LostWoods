@@ -71,6 +71,13 @@ namespace LostWoods.Game
             _entities.Clear();
         }
 
+        // 每帧推进所有远端角色的 transform 插值(Lerp/Slerp 在 InterpDuration 秒内
+        // 把 hard-set 平滑成一段过渡)。本地角色由 PlayerMover 驱动,Tick 内部 IsLocal 短路。
+        private void Update()
+        {
+            foreach (var v in _entities.Values) v.Tick();
+        }
+
         // 重新进入场景(多人加入 / 传送 / 副本)复用同一个 Unity BigWorld 场景,但服务端会给我们一份
         // 全新的世界。这里把所有实体状态清掉,让接下来的 SceneEntityAppearNotify 波次从零开始。
         // 优先触发 OnLocalAvatarDespawning,让相机 / BigWorldMap 在旧本地角色销毁前先解绑。
@@ -170,7 +177,19 @@ namespace LostWoods.Game
 
         private void HandleAppear(SceneEntityAppearNotify notify)
         {
-            Debug.Log($"[EntityManager] SceneEntityAppearNotify type={notify.AppearType} count={notify.EntityList.Count}");
+            // VisionType 的含义来自服务端实际下发的语义,不只是 logging hint:
+            //   VISION_BORN   — 实体首次 spawn(进场全量同步 / NPC/monster 生成)
+            //   VISION_MEET   — 新玩家/实体进入视野(其他客户端首次"看见"我)
+            //   VISION_REPLACE— 角色切换(SetUpAvatarTeam/ChooseCurAvatarTeam/ChangeMpTeamAvatar),
+            //                    Param 字段携带被替换的旧 entity id
+            // 服务端发 REPLACE 之前会先发 SceneEntityDisappearNotify{VISION_REPLACE, [Param]},
+            // 所以旧 entity 已经 DespawnOne,这里只需要 spawn 新 entity。本地角色切换的 promote
+            // 依靠先到的 SceneTeamUpdateNotify(_activeAvatarEntityId 已更新成新 id),SpawnOne
+            // 内部的 shouldBeLocal 判定会拿到 true。
+            string suffix = notify.AppearType == VisionType.VisionReplace && notify.Param != 0
+                ? $", replacedEntityId={notify.Param}"
+                : string.Empty;
+            Debug.Log($"[EntityManager] SceneEntityAppearNotify type={notify.AppearType} count={notify.EntityList.Count}{suffix}");
             foreach (var info in notify.EntityList)
             {
                 SpawnOne(info);
@@ -179,6 +198,7 @@ namespace LostWoods.Game
 
         private void HandleDisappear(SceneEntityDisappearNotify notify)
         {
+            // VISION_REPLACE 在 Disappear 这边表示"被替换掉的旧 entity"(后面会有一条 Appear)。
             Debug.Log($"[EntityManager] SceneEntityDisappearNotify type={notify.DisappearType} ids=[{string.Join(",", notify.EntityList)}]");
             foreach (var id in notify.EntityList)
             {

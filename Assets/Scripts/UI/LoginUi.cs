@@ -1,4 +1,4 @@
-// 登录 UI — 驱动 hk4e-go 的完整登录握手,分三步:
+// 登录 UI — 驱动 lost-woods-go 的完整登录握手,分三步:
 //   1) HTTP dispatch: DispatchHttp.Fetch 打 {regionListUrl}(一级 dispatch),从响应里读出
 //      服务端下发的 DispatchUrl,再打它(二级 dispatch)拿回 gate 的 KCP ip/port + ec2b xor key。
 //   2) HTTP 账号登录: AccountLoginHttp.Login 打 {loginSdkUrl} 两次 — apiLogin 用 RSA 加密的密码
@@ -24,11 +24,11 @@ namespace LostWoods.UI
         // 二级 URL 从响应里的 RegionSimpleInfo.DispatchUrl 字段取。
         [FormerlySerializedAs("serverHost")]
         [FormerlySerializedAs("dispatchHttpUrl")]
-        [SerializeField] private string regionListUrl = "http://192.168.111.233:8080/query_region_list";
-        // hk4e-go dispatch 二进制的 sdk 路由基址(单二进制部署时跟 regionListUrl 同 host;
+        [SerializeField] private string regionListUrl = "http://192.168.111.222:8080/query_region_list";
+        // lost-woods-go dispatch 二进制的 sdk 路由基址(单二进制部署时跟 regionListUrl 同 host;
         // 拆分部署时不同)。不带尾斜杠 — 客户端会自己追加
         // "/hk4e_global/mdk/shield/api/login" 和 "/hk4e_global/combo/granter/login/v2/login"。
-        [SerializeField] private string loginSdkUrl   = "http://192.168.111.233:8080";
+        [SerializeField] private string loginSdkUrl   = "http://192.168.111.222:8080";
         [SerializeField] private string clientVersion = "LostWoodsDev3.2.0";
         [SerializeField] private string keyId         = "5"; // 对应 StreamingAssets/Keys/region_enc_key_{keyId}.txt
         [SerializeField] private int    bigWorldSceneIndex = 1;

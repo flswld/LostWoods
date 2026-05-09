@@ -194,6 +194,9 @@ namespace Proto {
 
   }
   #region Messages
+  /// <summary>
+  /// 队伍镜像
+  /// </summary>
   public sealed partial class TowerTeam : pb::IMessage<TowerTeam>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -242,6 +245,9 @@ namespace Proto {
     /// <summary>Field number for the "tower_team_id" field.</summary>
     public const int TowerTeamIdFieldNumber = 3;
     private uint towerTeamId_;
+    /// <summary>
+    /// 第几个爬塔队伍
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TowerTeamId {
@@ -256,6 +262,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<ulong> _repeated_avatarGuidList_codec
         = pb::FieldCodec.ForUInt64(114);
     private readonly pbc::RepeatedField<ulong> avatarGuidList_ = new pbc::RepeatedField<ulong>();
+    /// <summary>
+    /// 队员guid，第一个角色就是上场角色
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<ulong> AvatarGuidList {
@@ -411,6 +420,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 关卡记录
+  /// </summary>
   public sealed partial class TowerLevelRecord : pb::IMessage<TowerLevelRecord>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -461,6 +473,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_satisfiedCondList_codec
         = pb::FieldCodec.ForUInt32(106);
     private readonly pbc::RepeatedField<uint> satisfiedCondList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 完成了的星级条件序号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> SatisfiedCondList {
@@ -470,6 +485,9 @@ namespace Proto {
     /// <summary>Field number for the "level_id" field.</summary>
     public const int LevelIdFieldNumber = 10;
     private uint levelId_;
+    /// <summary>
+    /// 关卡ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint LevelId {
@@ -628,6 +646,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 爬塔进度
+  /// </summary>
   public sealed partial class TowerFloorRecord : pb::IMessage<TowerFloorRecord>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -678,6 +699,9 @@ namespace Proto {
     /// <summary>Field number for the "floor_star_reward_progress" field.</summary>
     public const int FloorStarRewardProgressFieldNumber = 15;
     private uint floorStarRewardProgress_;
+    /// <summary>
+    /// 星级奖励领取进度（1~3分别表示5星/10星/15星)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint FloorStarRewardProgress {
@@ -692,6 +716,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, uint>.Codec _map_passedLevelMap_codec
         = new pbc::MapField<uint, uint>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForUInt32(16, 0), 66);
     private readonly pbc::MapField<uint, uint> passedLevelMap_ = new pbc::MapField<uint, uint>();
+    /// <summary>
+    /// 完成了的关卡的记录，也是首通奖励发过的关卡（key:关卡ID value:关卡星数）
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, uint> PassedLevelMap {
@@ -701,6 +728,9 @@ namespace Proto {
     /// <summary>Field number for the "floor_id" field.</summary>
     public const int FloorIdFieldNumber = 12;
     private uint floorId_;
+    /// <summary>
+    /// 层ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint FloorId {
@@ -715,6 +745,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.TowerLevelRecord> _repeated_passedLevelRecordList_codec
         = pb::FieldCodec.ForMessage(18, global::Proto.TowerLevelRecord.Parser);
     private readonly pbc::RepeatedField<global::Proto.TowerLevelRecord> passedLevelRecordList_ = new pbc::RepeatedField<global::Proto.TowerLevelRecord>();
+    /// <summary>
+    /// 完成了的关卡的记录，也是首通奖励发过的关卡
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.TowerLevelRecord> PassedLevelRecordList {
@@ -906,6 +939,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 爬塔暂存信息
+  /// </summary>
   public sealed partial class TowerCurLevelRecord : pb::IMessage<TowerCurLevelRecord>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -960,6 +996,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.TowerTeam> _repeated_towerTeamList_codec
         = pb::FieldCodec.ForMessage(66, global::Proto.TowerTeam.Parser);
     private readonly pbc::RepeatedField<global::Proto.TowerTeam> towerTeamList_ = new pbc::RepeatedField<global::Proto.TowerTeam>();
+    /// <summary>
+    /// 队伍镜像，guid是镜像角色的guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.TowerTeam> TowerTeamList {
@@ -969,6 +1008,9 @@ namespace Proto {
     /// <summary>Field number for the "is_empty" field.</summary>
     public const int IsEmptyFieldNumber = 6;
     private bool isEmpty_;
+    /// <summary>
+    /// 是否没有暂存信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsEmpty {
@@ -983,6 +1025,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_buffIdList_codec
         = pb::FieldCodec.ForUInt32(34);
     private readonly pbc::RepeatedField<uint> buffIdList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 本层生效的爬塔增益buff
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> BuffIdList {
@@ -1004,6 +1049,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_level_index" field.</summary>
     public const int CurLevelIndexFieldNumber = 1;
     private uint curLevelIndex_;
+    /// <summary>
+    /// 关卡组内序号，当前能打的关卡
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CurLevelIndex {
@@ -1016,6 +1064,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_floor_id" field.</summary>
     public const int CurFloorIdFieldNumber = 15;
     private uint curFloorId_;
+    /// <summary>
+    /// 第几层
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CurFloorId {
@@ -1260,6 +1311,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 爬塔所有信息，登录或爬塔排期变化时通知（S->C）
+  /// </summary>
   public sealed partial class TowerBriefDataNotify : pb::IMessage<TowerBriefDataNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1313,6 +1367,9 @@ namespace Proto {
     /// <summary>Field number for the "total_star_num" field.</summary>
     public const int TotalStarNumFieldNumber = 11;
     private uint totalStarNum_;
+    /// <summary>
+    /// 当前爬塔排期的总星数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TotalStarNum {
@@ -1325,6 +1382,9 @@ namespace Proto {
     /// <summary>Field number for the "last_floor_index" field.</summary>
     public const int LastFloorIndexFieldNumber = 8;
     private uint lastFloorIndex_;
+    /// <summary>
+    /// 当前排期内打到的最高层是第几层
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint LastFloorIndex {
@@ -1349,6 +1409,9 @@ namespace Proto {
     /// <summary>Field number for the "next_schedule_change_time" field.</summary>
     public const int NextScheduleChangeTimeFieldNumber = 6;
     private uint nextScheduleChangeTime_;
+    /// <summary>
+    /// 下一个爬塔排期变化时间戳，没有的话为0
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint NextScheduleChangeTime {
@@ -1373,6 +1436,9 @@ namespace Proto {
     /// <summary>Field number for the "last_level_index" field.</summary>
     public const int LastLevelIndexFieldNumber = 4;
     private uint lastLevelIndex_;
+    /// <summary>
+    /// 当前排期内打到的最高层的最后一关是第几关
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint LastLevelIndex {
@@ -1385,6 +1451,9 @@ namespace Proto {
     /// <summary>Field number for the "tower_schedule_id" field.</summary>
     public const int TowerScheduleIdFieldNumber = 5;
     private uint towerScheduleId_;
+    /// <summary>
+    /// 当前爬塔排期ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TowerScheduleId {
@@ -1686,6 +1755,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 每层的进度变化，一关第一次完成、星数变化、领取星级奖励、发放首通奖励后通知（S->C）
+  /// </summary>
   public sealed partial class TowerFloorRecordChangeNotify : pb::IMessage<TowerFloorRecordChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1916,6 +1988,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 爬塔暂离记录变化通知，设置队伍、一关完成或失败后通知（S->C）
+  /// </summary>
   public sealed partial class TowerCurLevelRecordChangeNotify : pb::IMessage<TowerCurLevelRecordChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1963,6 +2038,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_level_record" field.</summary>
     public const int CurLevelRecordFieldNumber = 10;
     private global::Proto.TowerCurLevelRecord curLevelRecord_;
+    /// <summary>
+    /// 其中的is_empty为true表示没有当前关卡进度
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.TowerCurLevelRecord CurLevelRecord {
@@ -2129,6 +2207,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 爬塔每日奖励进度变化通知
+  /// </summary>
   public sealed partial class TowerDailyRewardProgressChangeNotify : pb::IMessage<TowerDailyRewardProgressChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2177,6 +2258,9 @@ namespace Proto {
     /// <summary>Field number for the "daily_floor_id" field.</summary>
     public const int DailyFloorIdFieldNumber = 15;
     private uint dailyFloorId_;
+    /// <summary>
+    /// 今日最好成绩到第几层
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint DailyFloorId {
@@ -2189,6 +2273,9 @@ namespace Proto {
     /// <summary>Field number for the "daily_level_index" field.</summary>
     public const int DailyLevelIndexFieldNumber = 9;
     private uint dailyLevelIndex_;
+    /// <summary>
+    /// 今日最好成绩到第几关（按前一关发奖）
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint DailyLevelIndex {
@@ -2370,6 +2457,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 设置爬塔队伍，只能在非暂离状态设置，设置后进入暂离状态（C->S）
+  /// </summary>
   public sealed partial class TowerTeamSelectReq : pb::IMessage<TowerTeamSelectReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2420,6 +2510,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.TowerTeam> _repeated_towerTeamList_codec
         = pb::FieldCodec.ForMessage(90, global::Proto.TowerTeam.Parser);
     private readonly pbc::RepeatedField<global::Proto.TowerTeam> towerTeamList_ = new pbc::RepeatedField<global::Proto.TowerTeam>();
+    /// <summary>
+    /// 要设置的队伍，guid是正式角色的guid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.TowerTeam> TowerTeamList {
@@ -2429,6 +2522,9 @@ namespace Proto {
     /// <summary>Field number for the "floor_id" field.</summary>
     public const int FloorIdFieldNumber = 10;
     private uint floorId_;
+    /// <summary>
+    /// 只有在非暂离状态下才需要填这个字段
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint FloorId {
@@ -2601,6 +2697,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 设置爬塔队伍的回复（S->C）
+  /// </summary>
   public sealed partial class TowerTeamSelectRsp : pb::IMessage<TowerTeamSelectRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2805,6 +2904,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 请求爬塔所有信息
+  /// </summary>
   public sealed partial class TowerAllDataReq : pb::IMessage<TowerAllDataReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3310,6 +3412,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 爬塔所有信息的回复
+  /// </summary>
   public sealed partial class TowerAllDataRsp : pb::IMessage<TowerAllDataRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3373,6 +3478,9 @@ namespace Proto {
     /// <summary>Field number for the "tower_schedule_id" field.</summary>
     public const int TowerScheduleIdFieldNumber = 10;
     private uint towerScheduleId_;
+    /// <summary>
+    /// 当前爬塔排期ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TowerScheduleId {
@@ -3385,6 +3493,9 @@ namespace Proto {
     /// <summary>Field number for the "daily_level_index" field.</summary>
     public const int DailyLevelIndexFieldNumber = 9;
     private uint dailyLevelIndex_;
+    /// <summary>
+    /// 今日最好成绩到第几关（按前一关发奖）
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint DailyLevelIndex {
@@ -3434,6 +3545,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.TowerFloorRecord> _repeated_towerFloorRecordList_codec
         = pb::FieldCodec.ForMessage(42, global::Proto.TowerFloorRecord.Parser);
     private readonly pbc::RepeatedField<global::Proto.TowerFloorRecord> towerFloorRecordList_ = new pbc::RepeatedField<global::Proto.TowerFloorRecord>();
+    /// <summary>
+    /// 爬塔每月进度中的每层记录（哪些层可以打）
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.TowerFloorRecord> TowerFloorRecordList {
@@ -3443,6 +3557,9 @@ namespace Proto {
     /// <summary>Field number for the "daily_floor_id" field.</summary>
     public const int DailyFloorIdFieldNumber = 11;
     private uint dailyFloorId_;
+    /// <summary>
+    /// 今日最好成绩到第几层
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint DailyFloorId {
@@ -3479,6 +3596,9 @@ namespace Proto {
     /// <summary>Field number for the "next_schedule_change_time" field.</summary>
     public const int NextScheduleChangeTimeFieldNumber = 6;
     private uint nextScheduleChangeTime_;
+    /// <summary>
+    /// 当前排期的结束时间或下一个爬塔排期开始时间，0表示没有
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint NextScheduleChangeTime {
@@ -3517,6 +3637,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, uint>.Codec _map_floorOpenTimeMap_codec
         = new pbc::MapField<uint, uint>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForUInt32(16, 0), 34);
     private readonly pbc::MapField<uint, uint> floorOpenTimeMap_ = new pbc::MapField<uint, uint>();
+    /// <summary>
+    /// 每层开启时间，0表示已经开启；key是floor_id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, uint> FloorOpenTimeMap {
@@ -3526,6 +3649,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_level_record" field.</summary>
     public const int CurLevelRecordFieldNumber = 15;
     private global::Proto.TowerCurLevelRecord curLevelRecord_;
+    /// <summary>
+    /// 爬塔暂存信息，这个字段的is_empty为true的话表示非暂离状态
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.TowerCurLevelRecord CurLevelRecord {
@@ -4100,6 +4226,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 进入爬塔关卡，只能在暂离状态时进入（C->S）
+  /// </summary>
   public sealed partial class TowerEnterLevelReq : pb::IMessage<TowerEnterLevelReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4147,6 +4276,9 @@ namespace Proto {
     /// <summary>Field number for the "enter_point_id" field.</summary>
     public const int EnterPointIdFieldNumber = 3;
     private uint enterPointId_;
+    /// <summary>
+    /// 地城入口点ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint EnterPointId {
@@ -4305,6 +4437,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 进入爬塔关卡的返回（S->C）
+  /// </summary>
   public sealed partial class TowerEnterLevelRsp : pb::IMessage<TowerEnterLevelRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4357,6 +4492,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_towerBuffIdList_codec
         = pb::FieldCodec.ForUInt32(82);
     private readonly pbc::RepeatedField<uint> towerBuffIdList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 可选buff
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> TowerBuffIdList {
@@ -4378,6 +4516,9 @@ namespace Proto {
     /// <summary>Field number for the "level_index" field.</summary>
     public const int LevelIndexFieldNumber = 14;
     private uint levelIndex_;
+    /// <summary>
+    /// 关卡组内序号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint LevelIndex {
@@ -4390,6 +4531,9 @@ namespace Proto {
     /// <summary>Field number for the "floor_id" field.</summary>
     public const int FloorIdFieldNumber = 5;
     private uint floorId_;
+    /// <summary>
+    /// 层ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint FloorId {
@@ -4611,6 +4755,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 选择buff（C->S）
+  /// </summary>
   public sealed partial class TowerBuffSelectReq : pb::IMessage<TowerBuffSelectReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4816,6 +4963,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 选择buff的返回（C->S）
+  /// </summary>
   public sealed partial class TowerBuffSelectRsp : pb::IMessage<TowerBuffSelectRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -5057,6 +5207,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 放弃爬塔请求，可以在关卡内或暂离状态时放弃（C->S）
+  /// </summary>
   public sealed partial class TowerSurrenderReq : pb::IMessage<TowerSurrenderReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -5225,6 +5378,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 放弃爬塔挑战的回复（S->C）
+  /// </summary>
   public sealed partial class TowerSurrenderRsp : pb::IMessage<TowerSurrenderRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -5429,6 +5585,10 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 领取星级奖励（C->S）
+  /// 剩下的首通奖励、每日奖励、每月奖励暂时都通过邮件发送
+  /// </summary>
   public sealed partial class TowerGetFloorStarRewardReq : pb::IMessage<TowerGetFloorStarRewardReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -5476,6 +5636,9 @@ namespace Proto {
     /// <summary>Field number for the "floor_id" field.</summary>
     public const int FloorIdFieldNumber = 15;
     private uint floorId_;
+    /// <summary>
+    /// 如果同时有多个星级可以领奖，会同时领
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint FloorId {
@@ -5634,6 +5797,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 领取星级奖励的回复（S->C）
+  /// </summary>
   public sealed partial class TowerGetFloorStarRewardRsp : pb::IMessage<TowerGetFloorStarRewardRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -5875,6 +6041,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 战斗结束通知（S->C）
+  /// </summary>
   public sealed partial class TowerLevelEndNotify : pb::IMessage<TowerLevelEndNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -5926,6 +6095,9 @@ namespace Proto {
     /// <summary>Field number for the "next_floor_id" field.</summary>
     public const int NextFloorIdFieldNumber = 4;
     private uint nextFloorId_;
+    /// <summary>
+    /// 如果打赢了一层的最后一关，且下一层可以打（开放时间、当前层的星数、当前层不是最后一层），下一层的floor_id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint NextFloorId {
@@ -5940,6 +6112,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.ItemParam> _repeated_rewardItemList_codec
         = pb::FieldCodec.ForMessage(98, global::Proto.ItemParam.Parser);
     private readonly pbc::RepeatedField<global::Proto.ItemParam> rewardItemList_ = new pbc::RepeatedField<global::Proto.ItemParam>();
+    /// <summary>
+    /// 奖励
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.ItemParam> RewardItemList {
@@ -5949,6 +6124,9 @@ namespace Proto {
     /// <summary>Field number for the "continue_state" field.</summary>
     public const int ContinueStateFieldNumber = 15;
     private uint continueState_;
+    /// <summary>
+    /// 0:不能继续 1:能打下一关 2:能进下一层
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ContinueState {
@@ -5975,6 +6153,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_finishedStarCondList_codec
         = pb::FieldCodec.ForUInt32(50);
     private readonly pbc::RepeatedField<uint> finishedStarCondList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 如果通关的话，完成了哪些星级评价（TowerLevelExcelConfig.conds里从1开始的序号）
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> FinishedStarCondList {
@@ -6275,6 +6456,9 @@ namespace Proto {
     /// <summary>Field number for the "cond_value" field.</summary>
     public const int CondValueFieldNumber = 9;
     private uint condValue_;
+    /// <summary>
+    /// 进度值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CondValue {
@@ -6287,6 +6471,9 @@ namespace Proto {
     /// <summary>Field number for the "is_pause" field.</summary>
     public const int IsPauseFieldNumber = 13;
     private bool isPause_;
+    /// <summary>
+    /// 如果是正计时，是否暂停计时
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsPause {
@@ -6299,6 +6486,9 @@ namespace Proto {
     /// <summary>Field number for the "star_cond_index" field.</summary>
     public const int StarCondIndexFieldNumber = 6;
     private uint starCondIndex_;
+    /// <summary>
+    /// 第几个星级评价条件，目前只会通知正计时的进度
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint StarCondIndex {
@@ -6513,6 +6703,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 关卡进度变化通知
+  /// </summary>
   public sealed partial class TowerLevelStarCondNotify : pb::IMessage<TowerLevelStarCondNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -6780,6 +6973,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 中场换人通知
+  /// </summary>
   public sealed partial class TowerMiddleLevelChangeTeamNotify : pb::IMessage<TowerMiddleLevelChangeTeamNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage

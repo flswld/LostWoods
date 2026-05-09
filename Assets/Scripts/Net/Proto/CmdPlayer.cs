@@ -613,6 +613,9 @@ namespace Proto {
   #endregion
 
   #region Messages
+  /// <summary>
+  /// 获取玩家token
+  /// </summary>
   public sealed partial class GetPlayerTokenReq : pb::IMessage<GetPlayerTokenReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -681,6 +684,9 @@ namespace Proto {
     /// <summary>Field number for the "account_ext" field.</summary>
     public const int AccountExtFieldNumber = 9;
     private string accountExt_ = "";
+    /// <summary>
+    /// 额外信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AccountExt {
@@ -693,6 +699,9 @@ namespace Proto {
     /// <summary>Field number for the "account_token" field.</summary>
     public const int AccountTokenFieldNumber = 10;
     private string accountToken_ = "";
+    /// <summary>
+    /// token,服务器用来做二次身份验证
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AccountToken {
@@ -717,6 +726,9 @@ namespace Proto {
     /// <summary>Field number for the "is_guest" field.</summary>
     public const int IsGuestFieldNumber = 6;
     private bool isGuest_;
+    /// <summary>
+    /// 客户端登入时，平台的返回值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsGuest {
@@ -753,6 +765,9 @@ namespace Proto {
     /// <summary>Field number for the "account_uid" field.</summary>
     public const int AccountUidFieldNumber = 11;
     private string accountUid_ = "";
+    /// <summary>
+    /// 对应账号的uid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AccountUid {
@@ -777,6 +792,9 @@ namespace Proto {
     /// <summary>Field number for the "account_type" field.</summary>
     public const int AccountTypeFieldNumber = 1;
     private uint accountType_;
+    /// <summary>
+    /// 账号类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AccountType {
@@ -789,6 +807,9 @@ namespace Proto {
     /// <summary>Field number for the "cloud_client_ip" field.</summary>
     public const int CloudClientIpFieldNumber = 14;
     private uint cloudClientIp_;
+    /// <summary>
+    /// 玩家通过云游戏APP登录时使用，玩家的真实IP
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CloudClientIp {
@@ -813,6 +834,9 @@ namespace Proto {
     /// <summary>Field number for the "uid" field.</summary>
     public const int UidFieldNumber = 2;
     private uint uid_;
+    /// <summary>
+    /// 指定登录某个UID，当该字段被赋值后，account字段会被忽略
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Uid {
@@ -1709,6 +1733,9 @@ namespace Proto {
     /// <summary>Field number for the "account_uid" field.</summary>
     public const int AccountUidFieldNumber = 12;
     private string accountUid_ = "";
+    /// <summary>
+    /// 对应账号的uid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AccountUid {
@@ -1745,6 +1772,9 @@ namespace Proto {
     /// <summary>Field number for the "black_uid_end_time" field.</summary>
     public const int BlackUidEndTimeFieldNumber = 14;
     private uint blackUidEndTime_;
+    /// <summary>
+    /// 黑名单结束原因
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint BlackUidEndTime {
@@ -1805,6 +1835,9 @@ namespace Proto {
     /// <summary>Field number for the "token" field.</summary>
     public const int TokenFieldNumber = 11;
     private string token_ = "";
+    /// <summary>
+    /// 也是account_token
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Token {
@@ -1865,6 +1898,9 @@ namespace Proto {
     /// <summary>Field number for the "secret_key_seed" field.</summary>
     public const int SecretKeySeedFieldNumber = 13;
     private ulong secretKeySeed_;
+    /// <summary>
+    /// 协议加密密钥种子
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong SecretKeySeed {
@@ -1877,6 +1913,9 @@ namespace Proto {
     /// <summary>Field number for the "account_type" field.</summary>
     public const int AccountTypeFieldNumber = 5;
     private uint accountType_;
+    /// <summary>
+    /// 账号类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AccountType {
@@ -1889,6 +1928,9 @@ namespace Proto {
     /// <summary>Field number for the "msg" field.</summary>
     public const int MsgFieldNumber = 7;
     private string msg_ = "";
+    /// <summary>
+    /// 提示信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Msg {
@@ -1924,6 +1966,9 @@ namespace Proto {
     /// <summary>Field number for the "secret_key" field.</summary>
     public const int SecretKeyFieldNumber = 15;
     private string secretKey_ = "";
+    /// <summary>
+    /// 协议加密密钥
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string SecretKey {
@@ -1960,6 +2005,9 @@ namespace Proto {
     /// <summary>Field number for the "uid" field.</summary>
     public const int UidFieldNumber = 1;
     private uint uid_;
+    /// <summary>
+    /// 游戏内的UID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Uid {
@@ -1972,6 +2020,9 @@ namespace Proto {
     /// <summary>Field number for the "is_proficient_player" field.</summary>
     public const int IsProficientPlayerFieldNumber = 9;
     private bool isProficientPlayer_;
+    /// <summary>
+    /// 是否是一个老玩家
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsProficientPlayer {
@@ -2032,6 +2083,9 @@ namespace Proto {
     /// <summary>Field number for the "gm_uid" field.</summary>
     public const int GmUidFieldNumber = 10;
     private uint gmUid_;
+    /// <summary>
+    /// 免密登入的原始运营uid(仅服务端内部使用)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GmUid {
@@ -3731,6 +3785,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家登陆请求
+  /// </summary>
   public sealed partial class PlayerLoginReq : pb::IMessage<PlayerLoginReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3819,6 +3876,9 @@ namespace Proto {
     /// <summary>Field number for the "language_type" field.</summary>
     public const int LanguageTypeFieldNumber = 6;
     private uint languageType_;
+    /// <summary>
+    /// 客户端的语言
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint LanguageType {
@@ -3855,6 +3915,9 @@ namespace Proto {
     /// <summary>Field number for the "account_type" field.</summary>
     public const int AccountTypeFieldNumber = 13;
     private uint accountType_;
+    /// <summary>
+    /// 账号类型, gateserver填充
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AccountType {
@@ -3867,6 +3930,9 @@ namespace Proto {
     /// <summary>Field number for the "token" field.</summary>
     public const int TokenFieldNumber = 15;
     private string token_ = "";
+    /// <summary>
+    /// == account_token
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Token {
@@ -3915,6 +3981,9 @@ namespace Proto {
     /// <summary>Field number for the "account_uid" field.</summary>
     public const int AccountUidFieldNumber = 2;
     private string accountUid_ = "";
+    /// <summary>
+    /// 对应账号的uid, gateserver填充
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string AccountUid {
@@ -3927,6 +3996,9 @@ namespace Proto {
     /// <summary>Field number for the "client_version" field.</summary>
     public const int ClientVersionFieldNumber = 12;
     private string clientVersion_ = "";
+    /// <summary>
+    /// 客户端版本号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ClientVersion {
@@ -3987,6 +4059,9 @@ namespace Proto {
     /// <summary>Field number for the "device_name" field.</summary>
     public const int DeviceNameFieldNumber = 9;
     private string deviceName_ = "";
+    /// <summary>
+    /// 设备名称
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string DeviceName {
@@ -4011,6 +4086,9 @@ namespace Proto {
     /// <summary>Field number for the "login_rand" field.</summary>
     public const int LoginRandFieldNumber = 3;
     private ulong loginRand_;
+    /// <summary>
+    /// 登入随机数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong LoginRand {
@@ -4071,6 +4149,9 @@ namespace Proto {
     /// <summary>Field number for the "is_guest" field.</summary>
     public const int IsGuestFieldNumber = 5;
     private bool isGuest_;
+    /// <summary>
+    /// 客户端填充, TODO...替换Token中的is_guest
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsGuest {
@@ -4107,6 +4188,9 @@ namespace Proto {
     /// <summary>Field number for the "is_editor" field.</summary>
     public const int IsEditorFieldNumber = 8;
     private bool isEditor_;
+    /// <summary>
+    /// 是否是unity客户端, gateserver填充
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsEditor {
@@ -4167,6 +4251,9 @@ namespace Proto {
     /// <summary>Field number for the "device_uuid" field.</summary>
     public const int DeviceUuidFieldNumber = 4;
     private string deviceUuid_ = "";
+    /// <summary>
+    /// 设备唯一ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string DeviceUuid {
@@ -4203,6 +4290,9 @@ namespace Proto {
     /// <summary>Field number for the "target_uid" field.</summary>
     public const int TargetUidFieldNumber = 11;
     private uint targetUid_;
+    /// <summary>
+    /// 进入别人的世界的uid, 服务端设置，客户端不要填充
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TargetUid {
@@ -4215,6 +4305,9 @@ namespace Proto {
     /// <summary>Field number for the "device_info" field.</summary>
     public const int DeviceInfoFieldNumber = 1;
     private string deviceInfo_ = "";
+    /// <summary>
+    /// 设备信息，例如samsung SM-G9250
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string DeviceInfo {
@@ -4251,6 +4344,9 @@ namespace Proto {
     /// <summary>Field number for the "platform_type" field.</summary>
     public const int PlatformTypeFieldNumber = 14;
     private uint platformType_;
+    /// <summary>
+    /// 平台类型，PlatformType，如果玩家通过云游戏平台登录，该字段应该是CLOUD_ANDROID或CLOUD_IOS
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PlatformType {
@@ -4275,6 +4371,9 @@ namespace Proto {
     /// <summary>Field number for the "cloud_client_ip" field.</summary>
     public const int CloudClientIpFieldNumber = 1335;
     private uint cloudClientIp_;
+    /// <summary>
+    /// 玩家通过云游戏APP登录时使用，玩家的真实IP
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CloudClientIp {
@@ -4287,6 +4386,9 @@ namespace Proto {
     /// <summary>Field number for the "gm_uid" field.</summary>
     public const int GmUidFieldNumber = 612;
     private uint gmUid_;
+    /// <summary>
+    /// 免密登入的原始运营uid(gateserver填充)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GmUid {
@@ -4299,6 +4401,9 @@ namespace Proto {
     /// <summary>Field number for the "system_version" field.</summary>
     public const int SystemVersionFieldNumber = 10;
     private string systemVersion_ = "";
+    /// <summary>
+    /// 系统版本号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string SystemVersion {
@@ -4311,6 +4416,9 @@ namespace Proto {
     /// <summary>Field number for the "platform" field.</summary>
     public const int PlatformFieldNumber = 7;
     private string platform_ = "";
+    /// <summary>
+    /// 平台，例如android，ios，pc
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Platform {
@@ -5778,6 +5886,9 @@ namespace Proto {
     /// <summary>Field number for the "client_data_version" field.</summary>
     public const int ClientDataVersionFieldNumber = 1;
     private uint clientDataVersion_;
+    /// <summary>
+    /// gameserver的数值版本号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ClientDataVersion {
@@ -5816,6 +5927,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, global::Proto.BlockInfo>.Codec _map_blockInfoMap_codec
         = new pbc::MapField<uint, global::Proto.BlockInfo>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForMessage(18, global::Proto.BlockInfo.Parser), 4570);
     private readonly pbc::MapField<uint, global::Proto.BlockInfo> blockInfoMap_ = new pbc::MapField<uint, global::Proto.BlockInfo>();
+    /// <summary>
+    /// 当从save wait加载的时候 会携带部分block数据
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, global::Proto.BlockInfo> BlockInfoMap {
@@ -5849,6 +5963,9 @@ namespace Proto {
     /// <summary>Field number for the "client_silence_md5" field.</summary>
     public const int ClientSilenceMd5FieldNumber = 1746;
     private string clientSilenceMd5_ = "";
+    /// <summary>
+    /// 静默数值Md5
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ClientSilenceMd5 {
@@ -5873,6 +5990,9 @@ namespace Proto {
     /// <summary>Field number for the "client_silence_data_version" field.</summary>
     public const int ClientSilenceDataVersionFieldNumber = 6;
     private uint clientSilenceDataVersion_;
+    /// <summary>
+    /// uint32 res_version_ex = 12;        // 小包资源版本号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ClientSilenceDataVersion {
@@ -5885,6 +6005,9 @@ namespace Proto {
     /// <summary>Field number for the "login_rand" field.</summary>
     public const int LoginRandFieldNumber = 4;
     private ulong loginRand_;
+    /// <summary>
+    /// 登入随机数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong LoginRand {
@@ -5897,6 +6020,9 @@ namespace Proto {
     /// <summary>Field number for the "is_new_player" field.</summary>
     public const int IsNewPlayerFieldNumber = 8;
     private bool isNewPlayer_;
+    /// <summary>
+    /// 是否为新创建的账号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsNewPlayer {
@@ -5921,6 +6047,9 @@ namespace Proto {
     /// <summary>Field number for the "game_biz" field.</summary>
     public const int GameBizFieldNumber = 5;
     private string gameBiz_ = "";
+    /// <summary>
+    /// 运营要求的game_biz
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string GameBiz {
@@ -5945,6 +6074,9 @@ namespace Proto {
     /// <summary>Field number for the "is_relogin" field.</summary>
     public const int IsReloginFieldNumber = 10;
     private bool isRelogin_;
+    /// <summary>
+    /// 是否为重新登陆(服务器还有玩家数据的缓存)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsRelogin {
@@ -5993,6 +6125,9 @@ namespace Proto {
     /// <summary>Field number for the "ability_hash_code" field.</summary>
     public const int AbilityHashCodeFieldNumber = 12;
     private int abilityHashCode_;
+    /// <summary>
+    /// 技能配置hash码
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int AbilityHashCode {
@@ -6029,6 +6164,9 @@ namespace Proto {
     /// <summary>Field number for the "is_use_ability_hash" field.</summary>
     public const int IsUseAbilityHashFieldNumber = 2;
     private bool isUseAbilityHash_;
+    /// <summary>
+    /// 是否使用技能hash码
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsUseAbilityHash {
@@ -6043,6 +6181,9 @@ namespace Proto {
     private static readonly pbc::MapField<string, int>.Codec _map_abilityHashMap_codec
         = new pbc::MapField<string, int>.Codec(pb::FieldCodec.ForString(10, ""), pb::FieldCodec.ForInt32(16, 0), 90);
     private readonly pbc::MapField<string, int> abilityHashMap_ = new pbc::MapField<string, int>();
+    /// <summary>
+    /// 所有技能的hash码，Debug模式下才有效
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<string, int> AbilityHashMap {
@@ -6063,6 +6204,9 @@ namespace Proto {
     /// <summary>Field number for the "client_md5" field.</summary>
     public const int ClientMd5FieldNumber = 1830;
     private string clientMd5_ = "";
+    /// <summary>
+    /// 客户端数值Md5
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ClientMd5 {
@@ -6099,6 +6243,9 @@ namespace Proto {
     /// <summary>Field number for the "res_version_config" field.</summary>
     public const int ResVersionConfigFieldNumber = 1969;
     private global::Proto.ResVersionConfig resVersionConfig_;
+    /// <summary>
+    /// TODO...删除res_version/res_md5/is_res_need_relogin
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.ResVersionConfig ResVersionConfig {
@@ -6134,6 +6281,9 @@ namespace Proto {
     /// <summary>Field number for the "target_uid" field.</summary>
     public const int TargetUidFieldNumber = 14;
     private uint targetUid_;
+    /// <summary>
+    /// 进入别人的世界的uid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TargetUid {
@@ -6146,6 +6296,9 @@ namespace Proto {
     /// <summary>Field number for the "player_data" field.</summary>
     public const int PlayerDataFieldNumber = 13;
     private pb::ByteString playerData_ = pb::ByteString.Empty;
+    /// <summary>
+    /// 账号数据(服务器内部数据)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pb::ByteString PlayerData {
@@ -6182,6 +6335,9 @@ namespace Proto {
     /// <summary>Field number for the "player_data_version" field.</summary>
     public const int PlayerDataVersionFieldNumber = 7;
     private uint playerDataVersion_;
+    /// <summary>
+    /// 消息里再放一份，方便登录的时候校验
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PlayerDataVersion {
@@ -7133,6 +7289,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家登出请求
+  /// </summary>
   public sealed partial class PlayerLogoutReq : pb::IMessage<PlayerLogoutReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -7180,6 +7339,9 @@ namespace Proto {
     /// <summary>Field number for the "reason" field.</summary>
     public const int ReasonFieldNumber = 6;
     private global::Proto.PlayerLogoutReq.Types.Reason reason_ = global::Proto.PlayerLogoutReq.Types.Reason.Disconnect;
+    /// <summary>
+    /// 退出游戏的原因
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.PlayerLogoutReq.Types.Reason Reason {
@@ -7333,13 +7495,37 @@ namespace Proto {
         [pbr::OriginalName("IS_ALLOW_CLIENT", PreferredAlias = false)] IsAllowClient = 1,
       }
 
+      /// <summary>
+      /// 登出原因
+      /// </summary>
       public enum Reason {
+        /// <summary>
+        /// 断线
+        /// </summary>
         [pbr::OriginalName("DISCONNECT")] Disconnect = 0,
+        /// <summary>
+        /// 客户端主动请求退出
+        /// </summary>
         [pbr::OriginalName("CLIENT_REQ")] ClientReq = 1,
+        /// <summary>
+        /// 连接超时
+        /// </summary>
         [pbr::OriginalName("TIMEOUT")] Timeout = 2,
+        /// <summary>
+        /// 管理员强制退出
+        /// </summary>
         [pbr::OriginalName("ADMIN_REQ")] AdminReq = 3,
+        /// <summary>
+        /// 关闭服务
+        /// </summary>
         [pbr::OriginalName("SERVER_CLOSE")] ServerClose = 4,
+        /// <summary>
+        /// GM CLEAR ALL
+        /// </summary>
         [pbr::OriginalName("GM_CLEAR")] GmClear = 5,
+        /// <summary>
+        /// 玩家迁移
+        /// </summary>
         [pbr::OriginalName("PLAYER_TRANSFER")] PlayerTransfer = 6,
         [pbr::OriginalName("CLIENT_CHECKSUM_INVALID")] ClientChecksumInvalid = 7,
       }
@@ -7553,6 +7739,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 服务器->客户端掉线通知
+  /// </summary>
   public sealed partial class PlayerLogoutNotify : pb::IMessage<PlayerLogoutNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -7755,6 +7944,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家数据通知
+  /// </summary>
   public sealed partial class PlayerDataNotify : pb::IMessage<PlayerDataNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -7806,6 +7998,9 @@ namespace Proto {
     /// <summary>Field number for the "server_time" field.</summary>
     public const int ServerTimeFieldNumber = 7;
     private ulong serverTime_;
+    /// <summary>
+    /// 服务器时间(1970.1.1开始的毫秒数)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong ServerTime {
@@ -7830,6 +8025,9 @@ namespace Proto {
     /// <summary>Field number for the "is_first_login_today" field.</summary>
     public const int IsFirstLoginTodayFieldNumber = 12;
     private bool isFirstLoginToday_;
+    /// <summary>
+    /// 是否是当日的首次登陆
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsFirstLoginToday {
@@ -7842,6 +8040,9 @@ namespace Proto {
     /// <summary>Field number for the "region_id" field.</summary>
     public const int RegionIdFieldNumber = 6;
     private uint regionId_;
+    /// <summary>
+    /// 分区ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint RegionId {
@@ -7856,6 +8057,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, global::Proto.PropValue>.Codec _map_propMap_codec
         = new pbc::MapField<uint, global::Proto.PropValue>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForMessage(18, global::Proto.PropValue.Parser), 122);
     private readonly pbc::MapField<uint, global::Proto.PropValue> propMap_ = new pbc::MapField<uint, global::Proto.PropValue>();
+    /// <summary>
+    /// 玩家属性列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, global::Proto.PropValue> PropMap {
@@ -8096,6 +8300,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 修改游戏时间
+  /// </summary>
   public sealed partial class ChangeGameTimeReq : pb::IMessage<ChangeGameTimeReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -8145,6 +8352,9 @@ namespace Proto {
     /// <summary>Field number for the "game_time" field.</summary>
     public const int GameTimeFieldNumber = 6;
     private uint gameTime_;
+    /// <summary>
+    /// 游戏时间
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GameTime {
@@ -8157,6 +8367,9 @@ namespace Proto {
     /// <summary>Field number for the "is_force_set" field.</summary>
     public const int IsForceSetFieldNumber = 11;
     private bool isForceSet_;
+    /// <summary>
+    /// 是否无视时间锁，强制设置时间
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsForceSet {
@@ -8448,6 +8661,9 @@ namespace Proto {
     /// <summary>Field number for the "cur_game_time" field.</summary>
     public const int CurGameTimeFieldNumber = 14;
     private uint curGameTime_;
+    /// <summary>
+    /// 当前的游戏时间
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CurGameTime {
@@ -8653,6 +8869,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家的游戏时间通知
+  /// </summary>
   public sealed partial class PlayerGameTimeNotify : pb::IMessage<PlayerGameTimeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -8702,6 +8921,9 @@ namespace Proto {
     /// <summary>Field number for the "uid" field.</summary>
     public const int UidFieldNumber = 7;
     private uint uid_;
+    /// <summary>
+    /// 所属玩家的uid
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Uid {
@@ -8714,6 +8936,9 @@ namespace Proto {
     /// <summary>Field number for the "game_time" field.</summary>
     public const int GameTimeFieldNumber = 3;
     private uint gameTime_;
+    /// <summary>
+    /// 当前游戏时间(首次登录当天0点开始的秒数，离线后不计时)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint GameTime {
@@ -8932,6 +9157,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家的属性通知(改变后通知)
+  /// </summary>
   public sealed partial class PlayerPropNotify : pb::IMessage<PlayerPropNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -8981,6 +9209,9 @@ namespace Proto {
     private static readonly pbc::MapField<uint, global::Proto.PropValue>.Codec _map_propMap_codec
         = new pbc::MapField<uint, global::Proto.PropValue>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForMessage(18, global::Proto.PropValue.Parser), 106);
     private readonly pbc::MapField<uint, global::Proto.PropValue> propMap_ = new pbc::MapField<uint, global::Proto.PropValue>();
+    /// <summary>
+    /// 属性列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::MapField<uint, global::Proto.PropValue> PropMap {
@@ -9125,6 +9356,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 客户端触发事件通知(C->S)
+  /// </summary>
   public sealed partial class ClientTriggerEventNotify : pb::IMessage<ClientTriggerEventNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -9367,6 +9601,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 设置玩家属性(允许客户端修改的才能通过)
+  /// </summary>
   public sealed partial class SetPlayerPropReq : pb::IMessage<SetPlayerPropReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -9416,6 +9653,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.PropValue> _repeated_propList_codec
         = pb::FieldCodec.ForMessage(58, global::Proto.PropValue.Parser);
     private readonly pbc::RepeatedField<global::Proto.PropValue> propList_ = new pbc::RepeatedField<global::Proto.PropValue>();
+    /// <summary>
+    /// 改变的属性列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.PropValue> PropList {
@@ -9765,6 +10005,10 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 设置玩家出生数据
+  /// TODO 临时方案，以后会做成正式的角色性别选取
+  /// </summary>
   public sealed partial class SetPlayerBornDataReq : pb::IMessage<SetPlayerBornDataReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10211,6 +10455,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 通知客户端进行新账号初始化 S->C
+  /// </summary>
   public sealed partial class DoSetPlayerBornDataNotify : pb::IMessage<DoSetPlayerBornDataNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10378,6 +10625,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 经验变化时用于同步变化量，客户端用来做表现
+  /// </summary>
   public sealed partial class PlayerPropChangeNotify : pb::IMessage<PlayerPropChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -10426,6 +10676,9 @@ namespace Proto {
     /// <summary>Field number for the "prop_delta" field.</summary>
     public const int PropDeltaFieldNumber = 13;
     private uint propDelta_;
+    /// <summary>
+    /// 变化量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PropDelta {
@@ -10438,6 +10691,9 @@ namespace Proto {
     /// <summary>Field number for the "prop_type" field.</summary>
     public const int PropTypeFieldNumber = 12;
     private uint propType_;
+    /// <summary>
+    /// 属性类型（目前只有经验）
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint PropType {
@@ -10619,6 +10875,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 设置玩家名字
+  /// </summary>
   public sealed partial class SetPlayerNameReq : pb::IMessage<SetPlayerNameReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -11971,6 +12230,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 烹饪
+  /// </summary>
   public sealed partial class PlayerCookReq : pb::IMessage<PlayerCookReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -12033,6 +12295,9 @@ namespace Proto {
     /// <summary>Field number for the "qte_quality" field.</summary>
     public const int QteQualityFieldNumber = 12;
     private uint qteQuality_;
+    /// <summary>
+    /// QTE的结果, 0表示自动烹饪
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QteQuality {
@@ -12045,6 +12310,9 @@ namespace Proto {
     /// <summary>Field number for the "recipe_id" field.</summary>
     public const int RecipeIdFieldNumber = 8;
     private uint recipeId_;
+    /// <summary>
+    /// 食谱编号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint RecipeId {
@@ -12057,6 +12325,9 @@ namespace Proto {
     /// <summary>Field number for the "assist_avatar" field.</summary>
     public const int AssistAvatarFieldNumber = 14;
     private uint assistAvatar_;
+    /// <summary>
+    /// 辅助avatar
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AssistAvatar {
@@ -12385,6 +12656,9 @@ namespace Proto {
     /// <summary>Field number for the "qte_quality" field.</summary>
     public const int QteQualityFieldNumber = 5;
     private uint qteQuality_;
+    /// <summary>
+    /// QTE的结果
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QteQuality {
@@ -12397,6 +12671,9 @@ namespace Proto {
     /// <summary>Field number for the "recipe_data" field.</summary>
     public const int RecipeDataFieldNumber = 7;
     private global::Proto.CookRecipeData recipeData_;
+    /// <summary>
+    /// 食谱数据
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.CookRecipeData RecipeData {
@@ -12663,6 +12940,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 乱炖
+  /// </summary>
   public sealed partial class PlayerRandomCookReq : pb::IMessage<PlayerRandomCookReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -13061,6 +13341,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 烹饪全部数据
+  /// </summary>
   public sealed partial class CookRecipeData : pb::IMessage<CookRecipeData>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -13109,6 +13392,9 @@ namespace Proto {
     /// <summary>Field number for the "proficiency" field.</summary>
     public const int ProficiencyFieldNumber = 13;
     private uint proficiency_;
+    /// <summary>
+    /// 熟练度
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Proficiency {
@@ -13337,6 +13623,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.CookRecipeData> _repeated_recipeDataList_codec
         = pb::FieldCodec.ForMessage(18, global::Proto.CookRecipeData.Parser);
     private readonly pbc::RepeatedField<global::Proto.CookRecipeData> recipeDataList_ = new pbc::RepeatedField<global::Proto.CookRecipeData>();
+    /// <summary>
+    /// 全部的食谱数据,包括默认解锁的食谱id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.CookRecipeData> RecipeDataList {
@@ -13346,6 +13635,9 @@ namespace Proto {
     /// <summary>Field number for the "grade" field.</summary>
     public const int GradeFieldNumber = 11;
     private uint grade_;
+    /// <summary>
+    /// 段位
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Grade {
@@ -13517,6 +13809,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 食谱数据变更
+  /// </summary>
   public sealed partial class CookRecipeDataNotify : pb::IMessage<CookRecipeDataNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -13564,6 +13859,9 @@ namespace Proto {
     /// <summary>Field number for the "recipe_data" field.</summary>
     public const int RecipeDataFieldNumber = 4;
     private global::Proto.CookRecipeData recipeData_;
+    /// <summary>
+    /// 变更的食谱数据
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.CookRecipeData RecipeData {
@@ -13730,6 +14028,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 烹饪段位同步
+  /// </summary>
   public sealed partial class CookGradeDataNotify : pb::IMessage<CookGradeDataNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -13934,6 +14235,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 材料合成
+  /// </summary>
   public sealed partial class PlayerCompoundMaterialReq : pb::IMessage<PlayerCompoundMaterialReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -13982,6 +14286,9 @@ namespace Proto {
     /// <summary>Field number for the "count" field.</summary>
     public const int CountFieldNumber = 11;
     private uint count_;
+    /// <summary>
+    /// 合成数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Count {
@@ -14176,6 +14483,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 合成生产线数据
+  /// </summary>
   public sealed partial class CompoundQueueData : pb::IMessage<CompoundQueueData>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -14226,6 +14536,9 @@ namespace Proto {
     /// <summary>Field number for the "output_count" field.</summary>
     public const int OutputCountFieldNumber = 1;
     private uint outputCount_;
+    /// <summary>
+    /// 已经完成的数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint OutputCount {
@@ -14250,6 +14563,9 @@ namespace Proto {
     /// <summary>Field number for the "output_time" field.</summary>
     public const int OutputTimeFieldNumber = 14;
     private uint outputTime_;
+    /// <summary>
+    /// 下一个完成合成的时间
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint OutputTime {
@@ -14262,6 +14578,9 @@ namespace Proto {
     /// <summary>Field number for the "wait_count" field.</summary>
     public const int WaitCountFieldNumber = 8;
     private uint waitCount_;
+    /// <summary>
+    /// 等待合成的数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint WaitCount {
@@ -14726,6 +15045,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 领取合成结果
+  /// </summary>
   public sealed partial class TakeCompoundOutputReq : pb::IMessage<TakeCompoundOutputReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -15198,6 +15520,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 合成组件的全部数据
+  /// </summary>
   public sealed partial class CompoundDataNotify : pb::IMessage<CompoundDataNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -15248,6 +15573,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_unlockCompoundList_codec
         = pb::FieldCodec.ForUInt32(10);
     private readonly pbc::RepeatedField<uint> unlockCompoundList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 包括默认解锁的合成id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> UnlockCompoundList {
@@ -15419,6 +15747,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 客户端主动拉取合成数据
+  /// </summary>
   public sealed partial class GetCompoundDataReq : pb::IMessage<GetCompoundDataReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -15650,6 +15981,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_unlockCompoundList_codec
         = pb::FieldCodec.ForUInt32(90);
     private readonly pbc::RepeatedField<uint> unlockCompoundList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 包括默认解锁的合成id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> UnlockCompoundList {
@@ -15845,6 +16179,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家个人时间同步
+  /// </summary>
   public sealed partial class PlayerTimeNotify : pb::IMessage<PlayerTimeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -15894,6 +16231,9 @@ namespace Proto {
     /// <summary>Field number for the "server_time" field.</summary>
     public const int ServerTimeFieldNumber = 5;
     private ulong serverTime_;
+    /// <summary>
+    /// 服务器时间(1970.1.1开始的毫秒数)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong ServerTime {
@@ -15906,6 +16246,9 @@ namespace Proto {
     /// <summary>Field number for the "player_time" field.</summary>
     public const int PlayerTimeFieldNumber = 11;
     private ulong playerTime_;
+    /// <summary>
+    /// 玩家个人时间
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong PlayerTime {
@@ -16123,6 +16466,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家暂停请求
+  /// </summary>
   public sealed partial class PlayerSetPauseReq : pb::IMessage<PlayerSetPauseReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -16328,6 +16674,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 玩家暂停响应
+  /// </summary>
   public sealed partial class PlayerSetPauseRsp : pb::IMessage<PlayerSetPauseRsp>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -17020,6 +17369,9 @@ namespace Proto {
     /// <summary>Field number for the "res_version_config" field.</summary>
     public const int ResVersionConfigFieldNumber = 9;
     private global::Proto.ResVersionConfig resVersionConfig_;
+    /// <summary>
+    /// TODO...删除res_version/res_md5/is_res_need_relogin
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.ResVersionConfig ResVersionConfig {
@@ -17056,6 +17408,9 @@ namespace Proto {
     /// <summary>Field number for the "client_data_version" field.</summary>
     public const int ClientDataVersionFieldNumber = 2;
     private uint clientDataVersion_;
+    /// <summary>
+    /// 客户端非静默数值版本
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ClientDataVersion {
@@ -17080,6 +17435,9 @@ namespace Proto {
     /// <summary>Field number for the "client_silence_data_version" field.</summary>
     public const int ClientSilenceDataVersionFieldNumber = 1;
     private uint clientSilenceDataVersion_;
+    /// <summary>
+    /// 客户端静默数值版本
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ClientSilenceDataVersion {
@@ -17092,6 +17450,9 @@ namespace Proto {
     /// <summary>Field number for the "client_md5" field.</summary>
     public const int ClientMd5FieldNumber = 14;
     private string clientMd5_ = "";
+    /// <summary>
+    /// uint32 res_version_ex = 4;              // 小包资源版本号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ClientMd5 {
@@ -17507,6 +17868,9 @@ namespace Proto {
     /// <summary>Field number for the "reward_id" field.</summary>
     public const int RewardIdFieldNumber = 3;
     private uint rewardId_;
+    /// <summary>
+    /// 客户端展示用的reward_id
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint RewardId {
@@ -17519,6 +17883,9 @@ namespace Proto {
     /// <summary>Field number for the "progress" field.</summary>
     public const int ProgressFieldNumber = 13;
     private uint progress_;
+    /// <summary>
+    /// 当前进度
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Progress {
@@ -17531,6 +17898,9 @@ namespace Proto {
     /// <summary>Field number for the "finish_progress" field.</summary>
     public const int FinishProgressFieldNumber = 10;
     private uint finishProgress_;
+    /// <summary>
+    /// 完成需要的进度
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint FinishProgress {
@@ -17555,6 +17925,9 @@ namespace Proto {
     /// <summary>Field number for the "is_finished" field.</summary>
     public const int IsFinishedFieldNumber = 14;
     private bool isFinished_;
+    /// <summary>
+    /// 是否完成
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsFinished {
@@ -17842,6 +18215,10 @@ namespace Proto {
     /// <summary>Field number for the "score_reward_id" field.</summary>
     public const int ScoreRewardIdFieldNumber = 11;
     private uint scoreRewardId_;
+    /// <summary>
+    /// repeated DailyTaskInfo task_list = 1;   // 今天的事件列表
+    /// repeated uint32 finished_task_list = 2; // 已经完成的事件列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ScoreRewardId {
@@ -17854,6 +18231,9 @@ namespace Proto {
     /// <summary>Field number for the "finished_num" field.</summary>
     public const int FinishedNumFieldNumber = 4;
     private uint finishedNum_;
+    /// <summary>
+    /// 完成次数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint FinishedNum {
@@ -17866,6 +18246,9 @@ namespace Proto {
     /// <summary>Field number for the "is_taken_score_reward" field.</summary>
     public const int IsTakenScoreRewardFieldNumber = 9;
     private bool isTakenScoreReward_;
+    /// <summary>
+    /// 是否领取了积分奖励
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsTakenScoreReward {
@@ -18284,6 +18667,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 积分奖励的通知
+  /// </summary>
   public sealed partial class DailyTaskScoreRewardNotify : pb::IMessage<DailyTaskScoreRewardNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -18488,6 +18874,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 主机同步给客机的固定事件
+  /// </summary>
   public sealed partial class WorldOwnerDailyTaskNotify : pb::IMessage<WorldOwnerDailyTaskNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -18539,6 +18928,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.DailyTaskInfo> _repeated_taskList_codec
         = pb::FieldCodec.ForMessage(10, global::Proto.DailyTaskInfo.Parser);
     private readonly pbc::RepeatedField<global::Proto.DailyTaskInfo> taskList_ = new pbc::RepeatedField<global::Proto.DailyTaskInfo>();
+    /// <summary>
+    /// 主机事件列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.DailyTaskInfo> TaskList {
@@ -18756,6 +19148,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 通知客户端增加一个随机事件
+  /// </summary>
   public sealed partial class AddRandTaskInfoNotify : pb::IMessage<AddRandTaskInfoNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -19006,6 +19401,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 通知客户端移除一个随机事件
+  /// </summary>
   public sealed partial class RemoveRandTaskInfoNotify : pb::IMessage<RemoveRandTaskInfoNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -19274,8 +19672,17 @@ namespace Proto {
     public static partial class Types {
       public enum FinishReason {
         [pbr::OriginalName("DEFAULT")] Default = 0,
+        /// <summary>
+        /// GM指令清理
+        /// </summary>
         [pbr::OriginalName("CLEAR")] Clear = 1,
+        /// <summary>
+        /// 远距离销毁
+        /// </summary>
         [pbr::OriginalName("DISTANCE")] Distance = 2,
+        /// <summary>
+        /// 玩家完成
+        /// </summary>
         [pbr::OriginalName("FINISH")] Finish = 3,
       }
 
@@ -19291,6 +19698,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 领取等级奖励
+  /// </summary>
   public sealed partial class TakePlayerLevelRewardReq : pb::IMessage<TakePlayerLevelRewardReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -19969,6 +20379,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 道具交付记录
+  /// </summary>
   public sealed partial class GivingRecord : pb::IMessage<GivingRecord>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -20369,6 +20782,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 登录时通知所有交付记录
+  /// </summary>
   public sealed partial class GivingRecordNotify : pb::IMessage<GivingRecordNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -20562,6 +20978,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 交付记录变化通知
+  /// </summary>
   public sealed partial class GivingRecordChangeNotify : pb::IMessage<GivingRecordChangeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -20812,6 +21231,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 请求交付道具
+  /// </summary>
   public sealed partial class ItemGivingReq : pb::IMessage<ItemGivingReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -21389,6 +21811,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 烹饪开始时请求相关参数
+  /// </summary>
   public sealed partial class PlayerCookArgsReq : pb::IMessage<PlayerCookArgsReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -21437,6 +21862,9 @@ namespace Proto {
     /// <summary>Field number for the "assist_avatar" field.</summary>
     public const int AssistAvatarFieldNumber = 10;
     private uint assistAvatar_;
+    /// <summary>
+    /// 辅助avatar
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AssistAvatar {
@@ -21449,6 +21877,9 @@ namespace Proto {
     /// <summary>Field number for the "recipe_id" field.</summary>
     public const int RecipeIdFieldNumber = 11;
     private uint recipeId_;
+    /// <summary>
+    /// 食谱ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint RecipeId {
@@ -21691,6 +22122,9 @@ namespace Proto {
     /// <summary>Field number for the "qte_range_ratio" field.</summary>
     public const int QteRangeRatioFieldNumber = 12;
     private float qteRangeRatio_;
+    /// <summary>
+    /// QTE完美玩法增加系数：生效的得意技能加的最大值
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float QteRangeRatio {
@@ -21872,6 +22306,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 通知客户端执行luashell G --> C
+  /// </summary>
   public sealed partial class PlayerLuaShellNotify : pb::IMessage<PlayerLuaShellNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -21934,6 +22371,9 @@ namespace Proto {
     /// <summary>Field number for the "id" field.</summary>
     public const int IdFieldNumber = 5;
     private uint id_;
+    /// <summary>
+    /// 对应添加到数据库里面的id 唯一标识
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Id {
@@ -21946,6 +22386,9 @@ namespace Proto {
     /// <summary>Field number for the "lua_shell" field.</summary>
     public const int LuaShellFieldNumber = 12;
     private pb::ByteString luaShell_ = pb::ByteString.Empty;
+    /// <summary>
+    /// lua 内容
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pb::ByteString LuaShell {
@@ -22234,6 +22677,9 @@ namespace Proto {
     /// <summary>Field number for the "data" field.</summary>
     public const int DataFieldNumber = 10;
     private uint data_;
+    /// <summary>
+    /// ENetReason
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Data {

@@ -3,7 +3,7 @@ using Proto;
 
 namespace LostWoods.Game
 {
-    // hk4e-go 的位置以 (X, Y, Z) 米为单位,旋转以欧拉角度数表示。
+    // lost-woods-go 的位置以 (X, Y, Z) 米为单位,旋转以欧拉角度数表示。
     public static class MotionConverter
     {
         public static Vector3 ToUnityVector3(Proto.Vector v)

@@ -169,24 +169,51 @@ namespace Proto {
 
   }
   #region Enums
+  /// <summary>
+  /// 服务器消息ID(todo: 消息增多后，移动到单独的文件中)
+  /// </summary>
   public enum SvrMsgId {
     [pbr::OriginalName("MSG_UNKNOWN")] MsgUnknown = 0,
+    /// <summary>
+    /// 怪物即将刷新
+    /// </summary>
     [pbr::OriginalName("MSG_BLOCK_REFRESH_COUNTDOWN")] MsgBlockRefreshCountdown = 1,
+    /// <summary>
+    /// 女神像复活角色
+    /// </summary>
     [pbr::OriginalName("MSG_AVATAR_REVIVE_BY_STATUE")] MsgAvatarReviveByStatue = 2,
+    /// <summary>
+    /// 固定事件奖励次数到达上限
+    /// </summary>
     [pbr::OriginalName("MSG_DAILY_TASK_REWARD_MAX_NUM")] MsgDailyTaskRewardMaxNum = 3,
     [pbr::OriginalName("MSG_ROUTINE_TYPE_NOT_OPEN")] MsgRoutineTypeNotOpen = 4,
     [pbr::OriginalName("MSG_ROUTINE_TYPE_REWARD_MAX_NUM")] MsgRoutineTypeRewardMaxNum = 5,
     [pbr::OriginalName("MSG_MECHANICUS_COIN_LIMIT")] MsgMechanicusCoinLimit = 6,
   }
 
+  /// <summary>
+  /// 服务器日志类型
+  /// </summary>
   public enum ServerLogType {
     [pbr::OriginalName("SERVER_LOG_NONE")] ServerLogNone = 0,
+    /// <summary>
+    /// Ability日志
+    /// </summary>
     [pbr::OriginalName("SERVER_LOG_ABILITY")] ServerLogAbility = 1,
+    /// <summary>
+    /// 关卡日志
+    /// </summary>
     [pbr::OriginalName("SERVER_LOG_LEVEL")] ServerLogLevel = 2,
+    /// <summary>
+    /// Entity日志
+    /// </summary>
     [pbr::OriginalName("SERVER_LOG_ENTITY")] ServerLogEntity = 3,
     [pbr::OriginalName("SERVER_LOG_LUA")] ServerLogLua = 4,
   }
 
+  /// <summary>
+  /// 服务器日志等级
+  /// </summary>
   public enum ServerLogLevel {
     [pbr::OriginalName("LOG_LEVEL_NONE")] LogLevelNone = 0,
     [pbr::OriginalName("LOG_LEVEL_DEBUG")] LogLevelDebug = 1,
@@ -197,12 +224,18 @@ namespace Proto {
 
   public enum ClientReconnectReason {
     [pbr::OriginalName("CLIENT_RECONNNECT_NONE")] ClientReconnnectNone = 0,
+    /// <summary>
+    /// 退出联机
+    /// </summary>
     [pbr::OriginalName("CLIENT_RECONNNECT_QUIT_MP")] ClientReconnnectQuitMp = 1,
   }
 
   #endregion
 
   #region Messages
+  /// <summary>
+  /// 心跳包，不需要任何字段
+  /// </summary>
   public sealed partial class KeepAliveNotify : pb::IMessage<KeepAliveNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -370,6 +403,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// GmTalk调试命令
+  /// </summary>
   public sealed partial class GmTalkReq : pb::IMessage<GmTalkReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -417,6 +453,9 @@ namespace Proto {
     /// <summary>Field number for the "msg" field.</summary>
     public const int MsgFieldNumber = 13;
     private string msg_ = "";
+    /// <summary>
+    /// 调试信息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Msg {
@@ -636,6 +675,9 @@ namespace Proto {
     /// <summary>Field number for the "retmsg" field.</summary>
     public const int RetmsgFieldNumber = 3;
     private string retmsg_ = "";
+    /// <summary>
+    /// 返回消息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Retmsg {
@@ -648,6 +690,9 @@ namespace Proto {
     /// <summary>Field number for the "msg" field.</summary>
     public const int MsgFieldNumber = 13;
     private string msg_ = "";
+    /// <summary>
+    /// 成功时返回原消息
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Msg {
@@ -853,6 +898,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 消息参数
+  /// </summary>
   public sealed partial class MsgParam : pb::IMessage<MsgParam>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -910,6 +958,9 @@ namespace Proto {
 
     /// <summary>Field number for the "int_param" field.</summary>
     public const int IntParamFieldNumber = 9;
+    /// <summary>
+    /// 整形参数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint IntParam {
@@ -922,6 +973,9 @@ namespace Proto {
 
     /// <summary>Field number for the "flt_param" field.</summary>
     public const int FltParamFieldNumber = 7;
+    /// <summary>
+    /// 浮点型参数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public float FltParam {
@@ -934,6 +988,9 @@ namespace Proto {
 
     /// <summary>Field number for the "str_param" field.</summary>
     public const int StrParamFieldNumber = 4;
+    /// <summary>
+    /// 字符串参数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string StrParam {
@@ -1152,6 +1209,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 在客户端显示消息(S->C)
+  /// </summary>
   public sealed partial class ShowMessageNotify : pb::IMessage<ShowMessageNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1200,6 +1260,9 @@ namespace Proto {
     /// <summary>Field number for the "msg_id" field.</summary>
     public const int MsgIdFieldNumber = 14;
     private global::Proto.SvrMsgId msgId_ = global::Proto.SvrMsgId.MsgUnknown;
+    /// <summary>
+    /// 消息ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.SvrMsgId MsgId {
@@ -1214,6 +1277,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.MsgParam> _repeated_params_codec
         = pb::FieldCodec.ForMessage(106, global::Proto.MsgParam.Parser);
     private readonly pbc::RepeatedField<global::Proto.MsgParam> params_ = new pbc::RepeatedField<global::Proto.MsgParam>();
+    /// <summary>
+    /// 参数列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.MsgParam> Params {
@@ -1382,6 +1448,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 连接探测
+  /// </summary>
   public sealed partial class PingReq : pb::IMessage<PingReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1433,6 +1502,9 @@ namespace Proto {
     /// <summary>Field number for the "client_time" field.</summary>
     public const int ClientTimeFieldNumber = 12;
     private uint clientTime_;
+    /// <summary>
+    /// 客户端的时间戳
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ClientTime {
@@ -1481,6 +1553,9 @@ namespace Proto {
     /// <summary>Field number for the "seq" field.</summary>
     public const int SeqFieldNumber = 3;
     private uint seq_;
+    /// <summary>
+    /// 序列号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Seq {
@@ -1784,6 +1859,9 @@ namespace Proto {
     /// <summary>Field number for the "client_time" field.</summary>
     public const int ClientTimeFieldNumber = 15;
     private uint clientTime_;
+    /// <summary>
+    /// 转发req里面的client_time
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint ClientTime {
@@ -1808,6 +1886,9 @@ namespace Proto {
     /// <summary>Field number for the "seq" field.</summary>
     public const int SeqFieldNumber = 13;
     private uint seq_;
+    /// <summary>
+    /// 序列号
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Seq {
@@ -2013,6 +2094,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 获取在线玩家列表，DEBUG功能
+  /// </summary>
   public sealed partial class GetOnlinePlayerListReq : pb::IMessage<GetOnlinePlayerListReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2448,6 +2532,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 服务器时间，定时推送给客户端对时
+  /// </summary>
   public sealed partial class ServerTimeNotify : pb::IMessage<ServerTimeNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2495,6 +2582,9 @@ namespace Proto {
     /// <summary>Field number for the "server_time" field.</summary>
     public const int ServerTimeFieldNumber = 5;
     private ulong serverTime_;
+    /// <summary>
+    /// 服务器时间(1970.1.1开始的毫秒数)
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ulong ServerTime {
@@ -2652,6 +2742,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 服务器日志通知
+  /// </summary>
   public sealed partial class ServerLogNotify : pb::IMessage<ServerLogNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2701,6 +2794,9 @@ namespace Proto {
     /// <summary>Field number for the "server_log" field.</summary>
     public const int ServerLogFieldNumber = 7;
     private string serverLog_ = "";
+    /// <summary>
+    /// 服务器日志
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string ServerLog {
@@ -2713,6 +2809,9 @@ namespace Proto {
     /// <summary>Field number for the "log_type" field.</summary>
     public const int LogTypeFieldNumber = 9;
     private global::Proto.ServerLogType logType_ = global::Proto.ServerLogType.ServerLogNone;
+    /// <summary>
+    /// 日志类型
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.ServerLogType LogType {
@@ -2725,6 +2824,9 @@ namespace Proto {
     /// <summary>Field number for the "log_level" field.</summary>
     public const int LogLevelFieldNumber = 15;
     private global::Proto.ServerLogLevel logLevel_ = global::Proto.ServerLogLevel.LogLevelNone;
+    /// <summary>
+    /// 日志等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.ServerLogLevel LogLevel {
@@ -2930,6 +3032,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 服务器通知客户端重连一次
+  /// </summary>
   public sealed partial class ClientReconnectNotify : pb::IMessage<ClientReconnectNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3134,6 +3239,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 推送PlayerDataBin，仅供robot使用
+  /// </summary>
   public sealed partial class RobotPushPlayerDataNotify : pb::IMessage<RobotPushPlayerDataNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage

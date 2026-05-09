@@ -31,6 +31,7 @@ namespace LostWoods.UI
     
         private Hk4eClient _client;
         private Text       _pingText;
+        private Text       _uidText;  // 右下角 UID 标签;MP 加入别人世界时显示 "UID: 自己 @ 房主"
         private float      _pingTimer;
         private DateTime   _pingSendTime;
         private uint       _pingSeqSend = 1;
@@ -101,7 +102,6 @@ namespace LostWoods.UI
             rt.anchoredPosition = new Vector2(-20f, 20f);    // 离右下各 20px
             rt.sizeDelta = new Vector2(360f, 40f);
             var text = go.AddComponent<Text>();
-            text.text = "UID: " + _client.Uid;
             text.font = _pingText != null && _pingText.font != null
                 ? _pingText.font
                 : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -109,12 +109,26 @@ namespace LostWoods.UI
             text.alignment = TextAnchor.MiddleRight;
             text.color = Color.white;
             text.raycastTarget = false;     // 不阻挡 Canvas 上其他 UI 的点击
+            _uidText = text;
+            RefreshUidLabel();
+        }
+
+        // 多人世界(WorldDataNotify.WorldPropMap[2] = IS_IN_MP_MODE = 1)时在 UID 后追加 "@ NP",
+        // 包括房主自己 (1P)。N 来自 EnterScenePeerNotify.peer_id(1=房主,2/3/4=客人按加入顺序)。
+        // 单人世界 / 握手未完成(PeerId==0)时只显示 UID。
+        // 这两个信号(IsMultiplayer / PeerId)由 Hk4eClient 监听对应 notify 自动维护。
+        private void RefreshUidLabel()
+        {
+            if (_uidText == null || _client == null) return;
+            _uidText.text = _client.IsMultiplayer && _client.PeerId > 0
+                ? $"UID: {_client.Uid}  @ {_client.PeerId}P"
+                : $"UID: {_client.Uid}";
         }
 
         // 把多人世界权限设为"直接加入",免去申请/对方确认弹窗流程(开发期简化)。
         // PROP_PLAYER_MP_SETTING_TYPE = 10017: 0=禁止加入, 1=直接加入, 2=需要申请。
         // 这个 PlayerProp enum 没在 .proto 里暴露,只能写魔法数字。
-        // PropValue 同时填 Val(field 4) 和 Ival(oneof field 2): hk4e-go 服务端按
+        // PropValue 同时填 Val(field 4) 和 Ival(oneof field 2): lost-woods-go 服务端按
         // oneof 判断"用户是否设置了值",Val 是独立字段不影响 oneof case,只填 Val 不生效。
         private void SendDirectJoinSetting()
         {
@@ -332,6 +346,12 @@ namespace LostWoods.UI
                 case PingRsp rsp:                 HandlePingRsp(rsp); break;
                 case ClientReconnectNotify rec:   ForceLogout($"server requested reconnect (reason={rec.Reason})"); break;
                 case PlayerLogoutNotify logout:   ForceLogout($"server-side logout (retcode={logout.Retcode})"); break;
+                // 任一信号变化都重刷 UID 标签:
+                //   EnterScenePeerNotify → Hk4eClient.PeerId 更新(我在世界里几号位)
+                //   WorldDataNotify      → Hk4eClient.IsMultiplayer 更新(是否多人世界)
+                // 两条 notify 各自 timing 不同,都触发刷新,最终状态会收敛到正确显示。
+                case EnterScenePeerNotify _:      RefreshUidLabel(); break;
+                case WorldDataNotify _:           RefreshUidLabel(); break;
             }
         }
     

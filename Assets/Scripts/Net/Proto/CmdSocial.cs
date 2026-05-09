@@ -385,13 +385,31 @@ namespace Proto {
 
   }
   #region Enums
+  /// <summary>
+  /// 好友在线状态
+  /// </summary>
   public enum FriendOnlineState {
+    /// <summary>
+    /// 离线
+    /// </summary>
     [pbr::OriginalName("FREIEND_DISCONNECT")] FreiendDisconnect = 0,
+    /// <summary>
+    /// 在线
+    /// </summary>
     [pbr::OriginalName("FRIEND_ONLINE")] FriendOnline = 1,
   }
 
+  /// <summary>
+  /// 处理添加好友结果
+  /// </summary>
   public enum DealAddFriendResultType {
+    /// <summary>
+    /// 拒绝
+    /// </summary>
     [pbr::OriginalName("DEAL_ADD_FRIEND_REJECT")] DealAddFriendReject = 0,
+    /// <summary>
+    /// 同意
+    /// </summary>
     [pbr::OriginalName("DEAL_ADD_FRIEND_ACCEPT")] DealAddFriendAccept = 1,
   }
 
@@ -661,6 +679,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 好友详情页
+  /// </summary>
   public sealed partial class SocialDetail : pb::IMessage<SocialDetail>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -745,6 +766,9 @@ namespace Proto {
     /// <summary>Field number for the "nickname" field.</summary>
     public const int NicknameFieldNumber = 2;
     private string nickname_ = "";
+    /// <summary>
+    /// 昵称
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Nickname {
@@ -757,6 +781,9 @@ namespace Proto {
     /// <summary>Field number for the "level" field.</summary>
     public const int LevelFieldNumber = 3;
     private uint level_;
+    /// <summary>
+    /// 冒险等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Level {
@@ -769,6 +796,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_id" field.</summary>
     public const int AvatarIdFieldNumber = 4;
     private uint avatarId_;
+    /// <summary>
+    /// 头像
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AvatarId {
@@ -781,6 +811,9 @@ namespace Proto {
     /// <summary>Field number for the "signature" field.</summary>
     public const int SignatureFieldNumber = 5;
     private string signature_ = "";
+    /// <summary>
+    /// 签名
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Signature {
@@ -793,6 +826,9 @@ namespace Proto {
     /// <summary>Field number for the "birthday" field.</summary>
     public const int BirthdayFieldNumber = 6;
     private global::Proto.Birthday birthday_;
+    /// <summary>
+    /// 生日
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Birthday Birthday {
@@ -805,6 +841,9 @@ namespace Proto {
     /// <summary>Field number for the "world_level" field.</summary>
     public const int WorldLevelFieldNumber = 7;
     private uint worldLevel_;
+    /// <summary>
+    /// 世界等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint WorldLevel {
@@ -819,6 +858,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_reservedList_codec
         = pb::FieldCodec.ForUInt32(66);
     private readonly pbc::RepeatedField<uint> reservedList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 保留项
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> ReservedList {
@@ -828,6 +870,9 @@ namespace Proto {
     /// <summary>Field number for the "online_state" field.</summary>
     public const int OnlineStateFieldNumber = 9;
     private global::Proto.FriendOnlineState onlineState_ = global::Proto.FriendOnlineState.FreiendDisconnect;
+    /// <summary>
+    /// 在线状态
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.FriendOnlineState OnlineState {
@@ -1764,6 +1809,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 好友列表
+  /// </summary>
   public sealed partial class FriendBrief : pb::IMessage<FriendBrief>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1844,6 +1892,9 @@ namespace Proto {
     /// <summary>Field number for the "nickname" field.</summary>
     public const int NicknameFieldNumber = 2;
     private string nickname_ = "";
+    /// <summary>
+    /// 昵称
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Nickname {
@@ -1856,6 +1907,9 @@ namespace Proto {
     /// <summary>Field number for the "level" field.</summary>
     public const int LevelFieldNumber = 3;
     private uint level_;
+    /// <summary>
+    /// 冒险等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Level {
@@ -1868,6 +1922,9 @@ namespace Proto {
     /// <summary>Field number for the "avatar_id" field.</summary>
     public const int AvatarIdFieldNumber = 4;
     private uint avatarId_;
+    /// <summary>
+    /// 头像
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint AvatarId {
@@ -1880,6 +1937,9 @@ namespace Proto {
     /// <summary>Field number for the "world_level" field.</summary>
     public const int WorldLevelFieldNumber = 5;
     private uint worldLevel_;
+    /// <summary>
+    /// 大世界等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint WorldLevel {
@@ -1892,6 +1952,9 @@ namespace Proto {
     /// <summary>Field number for the "signature" field.</summary>
     public const int SignatureFieldNumber = 6;
     private string signature_ = "";
+    /// <summary>
+    /// 签名
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public string Signature {
@@ -1904,6 +1967,9 @@ namespace Proto {
     /// <summary>Field number for the "online_state" field.</summary>
     public const int OnlineStateFieldNumber = 7;
     private global::Proto.FriendOnlineState onlineState_ = global::Proto.FriendOnlineState.FreiendDisconnect;
+    /// <summary>
+    /// 在线状态
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.FriendOnlineState OnlineState {
@@ -1916,6 +1982,9 @@ namespace Proto {
     /// <summary>Field number for the "param" field.</summary>
     public const int ParamFieldNumber = 8;
     private uint param_;
+    /// <summary>
+    /// 参数
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Param {
@@ -2908,6 +2977,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 获取好友列表
+  /// </summary>
   public sealed partial class GetPlayerFriendListReq : pb::IMessage<GetPlayerFriendListReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3139,6 +3211,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.FriendBrief> _repeated_askFriendList_codec
         = pb::FieldCodec.ForMessage(66, global::Proto.FriendBrief.Parser);
     private readonly pbc::RepeatedField<global::Proto.FriendBrief> askFriendList_ = new pbc::RepeatedField<global::Proto.FriendBrief>();
+    /// <summary>
+    /// 好友列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.FriendBrief> AskFriendList {
@@ -3150,6 +3225,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<global::Proto.FriendBrief> _repeated_friendList_codec
         = pb::FieldCodec.ForMessage(114, global::Proto.FriendBrief.Parser);
     private readonly pbc::RepeatedField<global::Proto.FriendBrief> friendList_ = new pbc::RepeatedField<global::Proto.FriendBrief>();
+    /// <summary>
+    /// 好友列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<global::Proto.FriendBrief> FriendList {
@@ -3333,6 +3411,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 请求加好友
+  /// </summary>
   public sealed partial class AskAddFriendReq : pb::IMessage<AskAddFriendReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3817,6 +3898,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 加好友
+  /// </summary>
   public sealed partial class DealAddFriendReq : pb::IMessage<DealAddFriendReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -3865,6 +3949,9 @@ namespace Proto {
     /// <summary>Field number for the "deal_add_friend_result" field.</summary>
     public const int DealAddFriendResultFieldNumber = 12;
     private global::Proto.DealAddFriendResultType dealAddFriendResult_ = global::Proto.DealAddFriendResultType.DealAddFriendReject;
+    /// <summary>
+    /// 添加好友结果
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.DealAddFriendResultType DealAddFriendResult {
@@ -4338,6 +4425,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 请求玩家Social详情页
+  /// </summary>
   public sealed partial class GetPlayerSocialDetailReq : pb::IMessage<GetPlayerSocialDetailReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -4793,6 +4883,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 删除好友请求
+  /// </summary>
   public sealed partial class DeleteFriendReq : pb::IMessage<DeleteFriendReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage

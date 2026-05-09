@@ -171,6 +171,9 @@ namespace Proto {
     /// <summary>Field number for the "total_progress" field.</summary>
     public const int TotalProgressFieldNumber = 5;
     private uint totalProgress_;
+    /// <summary>
+    /// 总进度
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint TotalProgress {
@@ -183,6 +186,9 @@ namespace Proto {
     /// <summary>Field number for the "state" field.</summary>
     public const int StateFieldNumber = 2;
     private global::Proto.Investigation.Types.State state_ = global::Proto.Investigation.Types.State.Invalid;
+    /// <summary>
+    /// 调查当前的状态
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Investigation.Types.State State {
@@ -195,6 +201,9 @@ namespace Proto {
     /// <summary>Field number for the "progress" field.</summary>
     public const int ProgressFieldNumber = 13;
     private uint progress_;
+    /// <summary>
+    /// 调查当前进度
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Progress {
@@ -207,6 +216,9 @@ namespace Proto {
     /// <summary>Field number for the "id" field.</summary>
     public const int IdFieldNumber = 9;
     private uint id_;
+    /// <summary>
+    /// 调查ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Id {
@@ -425,9 +437,21 @@ namespace Proto {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static partial class Types {
       public enum State {
+        /// <summary>
+        /// 非法
+        /// </summary>
         [pbr::OriginalName("INVALID")] Invalid = 0,
+        /// <summary>
+        /// 进行中
+        /// </summary>
         [pbr::OriginalName("IN_PROGRESS")] InProgress = 1,
+        /// <summary>
+        /// 已完成
+        /// </summary>
         [pbr::OriginalName("COMPLETE")] Complete = 2,
+        /// <summary>
+        /// 已领奖
+        /// </summary>
         [pbr::OriginalName("REWARD_TAKEN")] RewardTaken = 3,
       }
 
@@ -487,6 +511,9 @@ namespace Proto {
     /// <summary>Field number for the "quest_id" field.</summary>
     public const int QuestIdFieldNumber = 15;
     private uint questId_;
+    /// <summary>
+    /// 对应的子任务ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QuestId {
@@ -499,6 +526,9 @@ namespace Proto {
     /// <summary>Field number for the "state" field.</summary>
     public const int StateFieldNumber = 2;
     private global::Proto.InvestigationTarget.Types.State state_ = global::Proto.InvestigationTarget.Types.State.Invalid;
+    /// <summary>
+    /// 当前的状态
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.InvestigationTarget.Types.State State {
@@ -535,6 +565,9 @@ namespace Proto {
     /// <summary>Field number for the "investigation_id" field.</summary>
     public const int InvestigationIdFieldNumber = 3;
     private uint investigationId_;
+    /// <summary>
+    /// 对应的调查ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint InvestigationId {
@@ -777,9 +810,21 @@ namespace Proto {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static partial class Types {
       public enum State {
+        /// <summary>
+        /// 非法
+        /// </summary>
         [pbr::OriginalName("INVALID")] Invalid = 0,
+        /// <summary>
+        /// 进行中
+        /// </summary>
         [pbr::OriginalName("IN_PROGRESS")] InProgress = 1,
+        /// <summary>
+        /// 已完成
+        /// </summary>
         [pbr::OriginalName("COMPLETE")] Complete = 2,
+        /// <summary>
+        /// 已领奖
+        /// </summary>
         [pbr::OriginalName("REWARD_TAKEN")] RewardTaken = 3,
       }
 
@@ -1007,6 +1052,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 领取调查的奖励
+  /// </summary>
   public sealed partial class TakeInvestigationRewardReq : pb::IMessage<TakeInvestigationRewardReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1054,6 +1102,9 @@ namespace Proto {
     /// <summary>Field number for the "id" field.</summary>
     public const int IdFieldNumber = 5;
     private uint id_;
+    /// <summary>
+    /// 要领取奖励的调查ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Id {
@@ -1272,6 +1323,9 @@ namespace Proto {
     /// <summary>Field number for the "id" field.</summary>
     public const int IdFieldNumber = 12;
     private uint id_;
+    /// <summary>
+    /// 领取奖励的调查ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Id {
@@ -1453,6 +1507,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 领取调查目标任务的奖励
+  /// </summary>
   public sealed partial class TakeInvestigationTargetRewardReq : pb::IMessage<TakeInvestigationTargetRewardReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1500,6 +1557,9 @@ namespace Proto {
     /// <summary>Field number for the "quest_id" field.</summary>
     public const int QuestIdFieldNumber = 11;
     private uint questId_;
+    /// <summary>
+    /// 要领取奖励的调查任务ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QuestId {
@@ -1718,6 +1778,9 @@ namespace Proto {
     /// <summary>Field number for the "quest_id" field.</summary>
     public const int QuestIdFieldNumber = 2;
     private uint questId_;
+    /// <summary>
+    /// 领取奖励的调查任务ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint QuestId {
@@ -1899,6 +1962,9 @@ namespace Proto {
 
   }
 
+  /// <summary>
+  /// 拉取调查怪物的信息
+  /// </summary>
   public sealed partial class GetInvestigationMonsterReq : pb::IMessage<GetInvestigationMonsterReq>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -1949,6 +2015,9 @@ namespace Proto {
     private static readonly pb::FieldCodec<uint> _repeated_cityIdList_codec
         = pb::FieldCodec.ForUInt32(26);
     private readonly pbc::RepeatedField<uint> cityIdList_ = new pbc::RepeatedField<uint>();
+    /// <summary>
+    /// 请求查询的city_id列表
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public pbc::RepeatedField<uint> CityIdList {
@@ -2195,6 +2264,9 @@ namespace Proto {
     /// <summary>Field number for the "is_alive" field.</summary>
     public const int IsAliveFieldNumber = 9;
     private bool isAlive_;
+    /// <summary>
+    /// 怪物是否活着
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool IsAlive {
@@ -2207,6 +2279,9 @@ namespace Proto {
     /// <summary>Field number for the "refresh_interval" field.</summary>
     public const int RefreshIntervalFieldNumber = 3;
     private uint refreshInterval_;
+    /// <summary>
+    /// 总共刷新需要的时间间隔
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint RefreshInterval {
@@ -2219,6 +2294,9 @@ namespace Proto {
     /// <summary>Field number for the "id" field.</summary>
     public const int IdFieldNumber = 13;
     private uint id_;
+    /// <summary>
+    /// 配置ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Id {
@@ -2231,6 +2309,9 @@ namespace Proto {
     /// <summary>Field number for the "level" field.</summary>
     public const int LevelFieldNumber = 5;
     private uint level_;
+    /// <summary>
+    /// 怪物等级
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint Level {
@@ -2243,6 +2324,9 @@ namespace Proto {
     /// <summary>Field number for the "boss_chest_num" field.</summary>
     public const int BossChestNumFieldNumber = 1;
     private uint bossChestNum_;
+    /// <summary>
+    /// 已经领取的boss宝箱数量
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint BossChestNum {
@@ -2279,6 +2363,9 @@ namespace Proto {
     /// <summary>Field number for the "pos" field.</summary>
     public const int PosFieldNumber = 14;
     private global::Proto.Vector pos_;
+    /// <summary>
+    /// 位置
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.Vector Pos {
@@ -2303,6 +2390,9 @@ namespace Proto {
     /// <summary>Field number for the "max_boss_chest_num" field.</summary>
     public const int MaxBossChestNumFieldNumber = 4;
     private uint maxBossChestNum_;
+    /// <summary>
+    /// boss宝箱领取数量限制
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint MaxBossChestNum {
@@ -2315,6 +2405,9 @@ namespace Proto {
     /// <summary>Field number for the "next_refresh_time" field.</summary>
     public const int NextRefreshTimeFieldNumber = 11;
     private uint nextRefreshTime_;
+    /// <summary>
+    /// 下次刷新时间戳
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint NextRefreshTime {
@@ -2363,6 +2456,9 @@ namespace Proto {
     /// <summary>Field number for the "lock_state" field.</summary>
     public const int LockStateFieldNumber = 2;
     private global::Proto.InvestigationMonster.Types.LockState lockState_ = global::Proto.InvestigationMonster.Types.LockState.LockNone;
+    /// <summary>
+    /// 锁定状态，展示用
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public global::Proto.InvestigationMonster.Types.LockState LockState {
@@ -2387,6 +2483,9 @@ namespace Proto {
     /// <summary>Field number for the "city_id" field.</summary>
     public const int CityIdFieldNumber = 6;
     private uint cityId_;
+    /// <summary>
+    /// 所属城市ID
+    /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public uint CityId {
@@ -2935,7 +3034,13 @@ namespace Proto {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static partial class Types {
       public enum LockState {
+        /// <summary>
+        /// 无锁定
+        /// </summary>
         [pbr::OriginalName("LOCK_NONE")] LockNone = 0,
+        /// <summary>
+        /// 任务锁定
+        /// </summary>
         [pbr::OriginalName("LOCK_QUEST")] LockQuest = 1,
       }
 
