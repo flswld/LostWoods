@@ -7,7 +7,7 @@ using System;
 using System.Collections.Generic;
 using Google.Protobuf;
 
-namespace LostWoods.Net.Client
+namespace LostWoods.Net
 {
     public struct Hk4eMsg
     {

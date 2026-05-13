@@ -15,7 +15,7 @@ using System;
 using System.Collections.Generic;
 using Google.Protobuf;
 using UnityEngine;
-using LostWoods.Net.Client;
+using LostWoods.Net;
 using Proto;
 
 namespace LostWoods.Game
@@ -26,6 +26,7 @@ namespace LostWoods.Game
         private readonly Dictionary<uint, EntityView> _entities = new Dictionary<uint, EntityView>();
         private uint _activeAvatarEntityId;
         private readonly HashSet<uint> _teamAvatarEntityIds = new HashSet<uint>();
+        private readonly HashSet<uint> _localTeamAvatarEntityIds = new HashSet<uint>();
         private bool _teamInfoReady;
 
         // 跟踪本地角色的最后一次 transform,角色切换瞬间相机/隐身组件可以定格在该处。
@@ -95,6 +96,7 @@ namespace LostWoods.Game
             _entities.Clear();
             _activeAvatarEntityId = 0;
             _teamAvatarEntityIds.Clear();
+            _localTeamAvatarEntityIds.Clear();
             _teamInfoReady = false;
             Debug.Log($"[EntityManager] re-enter scene (sceneId={notify.SceneId}) — entity state reset");
         }
@@ -148,15 +150,35 @@ namespace LostWoods.Game
 
         private void HandleTeamUpdate(SceneTeamUpdateNotify notify)
         {
+            var oldTeamIds = new List<uint>(_teamAvatarEntityIds);
+            var teamAvatarSnapshot = new List<SceneTeamAvatar>(notify.SceneTeamAvatarList.Count);
             _teamAvatarEntityIds.Clear();
+            _localTeamAvatarEntityIds.Clear();
             uint newActive = 0;
             foreach (var ta in notify.SceneTeamAvatarList)
             {
-                if (ta.EntityId != 0) _teamAvatarEntityIds.Add(ta.EntityId);
+                if (ta.EntityId != 0)
+                {
+                    _teamAvatarEntityIds.Add(ta.EntityId);
+                    teamAvatarSnapshot.Add(ta);
+                }
+                if (ta.PlayerUid == _client.Uid && ta.EntityId != 0)
+                    _localTeamAvatarEntityIds.Add(ta.EntityId);
                 if (ta.IsPlayerCurAvatar && ta.PlayerUid == _client.Uid)
+                {
                     newActive = ta.EntityId;
+                }
             }
             _teamInfoReady = true;
+
+            // 3.2 客户端路径下切角不一定有配套的 VISION_REPLACE appear/disappear。
+            // SceneTeamUpdateNotify 在 MP 中是整份 world avatar roster:谁不在新快照里,
+            // 本地就必须清掉谁,否则远端玩家切角/退出后旧实体会卡在最后一帧。
+            foreach (uint oldId in oldTeamIds)
+            {
+                if (oldId != 0 && !_teamAvatarEntityIds.Contains(oldId))
+                    DespawnOne(oldId);
+            }
 
             if (newActive != _activeAvatarEntityId)
             {
@@ -171,6 +193,15 @@ namespace LostWoods.Game
                 {
                     PromoteToLocal(newView);
                 }
+            }
+
+            // 3.2 切角没有 VISION_REPLACE 时,本机和远端新角色都靠 SceneTeamAvatar.SceneEntityInfo
+            // 补 spawn。_activeAvatarEntityId 已经更新,所以 SpawnOne 能正确区分本地/远端。
+            foreach (var ta in teamAvatarSnapshot)
+            {
+                if (ta.EntityId == 0 || _entities.ContainsKey(ta.EntityId) || ta.SceneEntityInfo == null)
+                    continue;
+                SpawnOne(ta.SceneEntityInfo);
             }
             Debug.Log($"[EntityManager] SceneTeamUpdateNotify — active={_activeAvatarEntityId}, team=[{string.Join(",", _teamAvatarEntityIds)}]");
         }
@@ -233,6 +264,13 @@ namespace LostWoods.Game
             }
 
             var go = SpawnMmdAvatar(prefab);
+            // 先关掉 prefab 自带的 PlayerMover / CharacterController,再写入服务端位姿。
+            // Android build target 下复用已加载角色时,CC 内部位置可能还停在 prefab 原点,
+            // 如果下一帧 Move 先跑,会把刚设置好的 transform 拉回 (0,0,0)。
+            DisableLocalControls(go);
+            // normal 模型的材质/Shader 需要额外补光;桌面 Mmd4m 分支不挂这套组件。
+            if (AvatarPrefabTable.UsesNormalPrefabs)
+                NormalAvatarPointLight.Ensure(go);
             var view = new EntityView(info.EntityId, info.EntityType, avatarId, isLocal: false, root: go);
             view.ApplyMotion(info.MotionInfo);
             _entities[info.EntityId] = view;
@@ -248,8 +286,6 @@ namespace LostWoods.Game
             }
             else
             {
-                // 远端角色:如果 prefab 自带本地控制脚本,先禁用掉。
-                DisableLocalControls(go);
                 // 应用服务端 cache 的隐身状态 — 让新加入的玩家进场时直接看到对方
                 // 当前的渲染状态(EntityRendererChangedInfo.ChangedRenderers 非空 = 隐身)。
                 // 这个字段的填充依赖于发送方的 IsServerCache=true 和服务端的 cache 逻辑。

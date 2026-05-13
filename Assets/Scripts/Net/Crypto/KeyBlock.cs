@@ -1,7 +1,7 @@
 // 移植自 lost-woods-go/pkg/random/hk4e_mt19937.go NewKeyBlock。
 // 由 64 位 seed (例如 GetPlayerTokenRsp.SecretKeySeed) 生成 4096 字节的会话 XorKey。
 // 注意: KeyBlock 以大端序写 uint64 — 跟 Ec2b 的小端序不同。
-namespace LostWoods.Net.Crypto
+namespace LostWoods.Net
 {
     /// <summary>从 GetPlayerTokenRsp 之后的服务端 seed 推导出的会话 XorKey。</summary>
     public static class KeyBlock

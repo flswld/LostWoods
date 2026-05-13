@@ -5,7 +5,7 @@
 //      鼠标拖动/单指拖动 → 改 X/Z 坐标(平移地图)。
 // 不绕任何轴旋转 — 始终保持正俯视,跟传统游戏小地图体验一致。
 //
-// 平台分流: Application.platform runtime 判据(跟 CameraFollow 同套路) —
+// 平台分流: `#if UNITY_ANDROID && !UNITY_EDITOR` 编译期宏(跟 CameraFollow 同套路) —
 // PC/Editor 用鼠标输入,Android 真机用 Touch API。
 //
 // Touch 输入(Android)的状态机抽在 TouchInputHelper 里,跟 CameraFollow 共用同一份实现。
@@ -21,8 +21,12 @@ namespace LostWoods.Game
         // 比 CameraFollow 的 ScrollSpeed 大 100 倍 — 因为大地图视野是几百米尺度,
         // 滚轮转一格要能明显改变高度才有手感
         public float ScrollSpeed = 100.0f;
+        // 滚轮是离散输入,直接改 Y 会一格一跳;用 SmoothDamp 追目标高度能跟主相机缩放手感一致。
+        public float ScrollSmoothTime = 0.1f;
         // 鼠标/触摸每单位位移对地图平移的距离倍率(单位:米/输入单位)
         public float MoveSpeed = 10.0f;
+        private float _targetHeight;
+        private float _heightVelocity;
         void Start()
         {
             // 初始相机姿态: 地图正中央(Terrain 是 1000×1000m,中心约在 500/500)上空 500m,
@@ -30,6 +34,7 @@ namespace LostWoods.Game
             // (世界 +Z)显示在屏幕上方,跟玩家方向感对齐。
             transform.position = new Vector3(500.0f, 500.0f, 500.0f);
             transform.eulerAngles = new Vector3(90.0f, 0.0f, 90.0f);
+            _targetHeight = transform.position.y;
         }
         void Update()
         {
@@ -41,35 +46,31 @@ namespace LostWoods.Game
         void ScrollMap()
         {
             // 地图缩放: PC 滚轮 / Android 双指捏合
-            float cameScroll = 0.0f;
-            if (Application.platform == RuntimePlatform.WindowsPlayer || Application.platform == RuntimePlatform.WindowsEditor)
-            {
-                cameScroll = Input.GetAxis("Mouse ScrollWheel");
-            }
-            else if (Application.platform == RuntimePlatform.Android)
-            {
-                cameScroll = _touch.SamplePinch();
-            }
-            float y = transform.position.y;
-            y -= cameScroll * ScrollSpeed;
+            float cameScroll;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            cameScroll = _touch.SamplePinch();
+#else
+            cameScroll = Input.GetAxis("Mouse ScrollWheel");
+#endif
+            if (Mathf.Abs(cameScroll) > 0.0001f)
+                _targetHeight -= cameScroll * ScrollSpeed;
+
+            float y = Mathf.SmoothDamp(transform.position.y, _targetHeight, ref _heightVelocity, ScrollSmoothTime);
             transform.position = new Vector3(transform.position.x, y, transform.position.z);
         }
         void MoveMap()
         {
             // 地图平移: PC 鼠标 / Android 单指拖动
-            float cameMoveX = 0.0f;
-            float cameMoveY = 0.0f;
-            if (Application.platform == RuntimePlatform.WindowsPlayer || Application.platform == RuntimePlatform.WindowsEditor)
-            {
-                cameMoveX = Input.GetAxis("Mouse X");
-                cameMoveY = Input.GetAxis("Mouse Y");
-            }
-            else if (Application.platform == RuntimePlatform.Android)
-            {
-                Vector2 drag = _touch.SampleDrag();
-                cameMoveX = drag.x;
-                cameMoveY = drag.y;
-            }
+            float cameMoveX;
+            float cameMoveY;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            Vector2 drag = _touch.SampleDrag();
+            cameMoveX = drag.x;
+            cameMoveY = drag.y;
+#else
+            cameMoveX = Input.GetAxis("Mouse X");
+            cameMoveY = Input.GetAxis("Mouse Y");
+#endif
             float x = transform.position.x;
             float z = transform.position.z;
             x += cameMoveY * MoveSpeed;

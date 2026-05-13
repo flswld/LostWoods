@@ -5,7 +5,7 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using LostWoods.Net.Client;
+using LostWoods.Net;
 
 namespace LostWoods.UI
 {

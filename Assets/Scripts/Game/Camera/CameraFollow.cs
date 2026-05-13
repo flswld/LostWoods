@@ -9,7 +9,7 @@
 // 跟 CursorLocker 协作: PC 上玩家按住左 Alt 时 CursorLocker.IsViewLocked=true,
 // RotateView 会直接 return — 视角暂停转动,玩家可以点 UI 按钮。
 //
-// 平台分流: 用 Application.platform runtime 判据 — Editor 调试期不论是否切到
+// 平台分流: 用 `#if UNITY_ANDROID && !UNITY_EDITOR` 编译期宏 — Editor 不论是否切到
 // Android Build Target 都走鼠标分支(方便桌面调试),只有 Android 真机才走 Touch API。
 //
 // Touch 输入(Android): 双指捏合 → 缩放视角距离;单指拖动 → 转动视角。
@@ -136,15 +136,12 @@ namespace LostWoods.Game
         void ScrollView()
         {
             // 视角缩放: PC 滚轮 / Android 双指捏合
-            float cameScroll = 0.0f;
-            if (Application.platform == RuntimePlatform.WindowsPlayer || Application.platform == RuntimePlatform.WindowsEditor)
-            {
-                cameScroll = Input.GetAxis("Mouse ScrollWheel");
-            }
-            else if (Application.platform == RuntimePlatform.Android)
-            {
-                cameScroll = _touch.SamplePinch();
-            }
+            float cameScroll;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            cameScroll = _touch.SamplePinch();
+#else
+            cameScroll = Input.GetAxis("Mouse ScrollWheel");
+#endif
             // 第一次跑 ScrollView(或 Despawn 后重新 Spawn)时 _targetDistance 仍是 0,
             // 同步成当前距离避免首帧 SmoothDamp 把镜头瞬移到 0。
             if (_targetDistance <= 0f) _targetDistance = CameOffsetVct.magnitude;
@@ -183,19 +180,16 @@ namespace LostWoods.Game
             if (CursorLocker.IsViewLocked) return;
 
             // 视角旋转: PC 鼠标 / Android 单指拖动
-            float cameMoveX = 0.0f;
-            float cameMoveY = 0.0f;
-            if (Application.platform == RuntimePlatform.WindowsPlayer || Application.platform == RuntimePlatform.WindowsEditor)
-            {
-                cameMoveX = Input.GetAxis("Mouse X");
-                cameMoveY = Input.GetAxis("Mouse Y");
-            }
-            else if (Application.platform == RuntimePlatform.Android)
-            {
-                Vector2 drag = _touch.SampleDrag();
-                cameMoveX = drag.x;
-                cameMoveY = drag.y;
-            }
+            float cameMoveX;
+            float cameMoveY;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            Vector2 drag = _touch.SampleDrag();
+            cameMoveX = drag.x;
+            cameMoveY = drag.y;
+#else
+            cameMoveX = Input.GetAxis("Mouse X");
+            cameMoveY = Input.GetAxis("Mouse Y");
+#endif
             // 绕角色Y轴旋转
             transform.RotateAround(GetPlayerPosition(), Vector3.up, RotateSpeed * cameMoveX);
             Vector3 originPosition = transform.position;

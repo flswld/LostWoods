@@ -10,15 +10,14 @@
 // 客户端版本 >= 275(我们用 "LostWoodsDev3.2.0",对应 320)时,服务端要求第 2 步带 key_id;
 // 我们把 5 个 PEM 私钥都放在 StreamingAssets/Keys 下,按 id 选。
 using System;
+using LostWoods.Core;
 using System.Collections;
 using System.Text;
 using Google.Protobuf;
-using LostWoods;
-using LostWoods.Net.Crypto;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace LostWoods.Net.Client
+namespace LostWoods.Net
 {
     public sealed class DispatchResult
     {
@@ -33,8 +32,8 @@ namespace LostWoods.Net.Client
 
     public static class DispatchHttp
     {
-        // 5 个加密 key + 1 个签名 key 都放在 Assets/StreamingAssets/Keys/*.txt 下。
-        private const string SignKeyPath = "Keys/region_sign_key.txt";
+        // 5 个加密 key + 1 个签名 key 都放在 Assets/StreamingAssets/Keys/*.pem 下。
+        private const string SignKeyPath = "Keys/region_sign_key.pem";
 
         /// <summary>
         /// 一个 coroutine,打 dispatch HTTP 接口并返回 DispatchResult。
@@ -42,7 +41,7 @@ namespace LostWoods.Net.Client
         ///   "http://192.168.199.233:8080/query_region_list")。客户端这里不会再追加任何参数 —
         ///   要传参数请直接拼到字符串里。
         /// clientVersion: 在第 2 步原样作为 ?version= 查询参数传出去(例如 "LostWoodsDev3.2.0")。
-        /// keyId: 对应 StreamingAssets/Keys 下的 region_enc_key_{keyId}.txt,通常是 "5"。
+        /// keyId: 对应 StreamingAssets/Keys 下的 region_enc_key_{keyId}.pem,通常是 "5"。
         /// 第 2 步的 URL 取自第 1 步响应里第一个 region 的 DispatchUrl,跟真实原神客户端流程一致。
         /// </summary>
         public static IEnumerator Fetch(string regionListUrl, string clientVersion, string keyId, Action<DispatchResult> onDone)
@@ -118,7 +117,7 @@ namespace LostWoods.Net.Client
             }
 
             // 异步加载跟我们发出去的 key_id 对应的私钥(yield 不能放在 try/catch 里)。
-            string encKeyPath = "Keys/region_enc_key_" + keyId + ".txt";
+            string encKeyPath = "Keys/region_enc_key_" + keyId + ".pem";
             string encPemText = null, encKeyErr = null;
             yield return StreamingAssetsLoader.LoadText(encKeyPath, (t, e) => { encPemText = t; encKeyErr = e; });
             if (encKeyErr != null)

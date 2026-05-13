@@ -18,15 +18,14 @@
 //   * 密码长度服务端限制在 8-20 之间,远低于上限,无需分块。
 //   * 密文 128 字节,base64 编码后写进 JSON。
 using System;
+using LostWoods.Core;
 using System.Collections;
 using System.Security.Cryptography;
 using System.Text;
-using LostWoods;
-using LostWoods.Net.Crypto;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace LostWoods.Net.Client
+namespace LostWoods.Net
 {
     public sealed class AccountLoginResult
     {
@@ -43,7 +42,7 @@ namespace LostWoods.Net.Client
 
     public static class AccountLoginHttp
     {
-        private const string PwdKeyPath     = "Keys/account_password_key.txt";
+        private const string PwdKeyPath     = "Keys/account_password_key.pem";
         private const string ApiLoginPath   = "/hk4e_global/mdk/shield/api/login";
         private const string V2LoginPath    = "/hk4e_global/combo/granter/login/v2/login";
         private const int    AppId          = 4;

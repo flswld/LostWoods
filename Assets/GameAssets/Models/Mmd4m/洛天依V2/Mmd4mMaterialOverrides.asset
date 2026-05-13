@@ -1,0 +1,437 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ea5eac2389c914597f82dc006e7b7b, type: 3}
+  m_Name: Mmd4mMaterialOverrides
+  m_EditorClassIdentifier: 
+  version: 1
+  entries:
+  - materialGuid: cf2c5ee9a2693814ea181863e7ba2aa2
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/0.anzen_.mat"
+    shaderGuid: 0de21faf11b184640b1c180861b10340
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces
+    renderQueue: 2002
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: a0ff8dc5a29498749ad009d0152f8fe4
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/1.koromo_.mat"
+    shaderGuid: ce30c458c6721a7448c5039c3ed34350
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces-Transparent
+    renderQueue: 2003
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 9d7c3549cf1dd8849858524f63affc12
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/10.koshi_kimu.mat"
+    shaderGuid: e9d94c7bf0c5e13498b997e5580ddc18
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-Transparent
+    renderQueue: 2012
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 69aeb13834a72a2468e3cb071897a052
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/11.sekisakikochoutsukuekin_shina.mat"
+    shaderGuid: ce30c458c6721a7448c5039c3ed34350
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces-Transparent
+    renderQueue: 2013
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 10f27fd2a12e45240aff8edf056c0922
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/12._ko.mat"
+    shaderGuid: ce30c458c6721a7448c5039c3ed34350
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces-Transparent
+    renderQueue: 2014
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: d935547452b0192479dad5426757da79
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/13.kinzokuken.mat"
+    shaderGuid: ce30c458c6721a7448c5039c3ed34350
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces-Transparent
+    renderQueue: 2015
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: f48ccb550dc9f3047873723dc099d203
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/14.kinzokuken2.mat"
+    shaderGuid: 3cdde4f571e0bee4bb891e65e840d0c7
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit.shader
+    shaderName: MMD4Mecanim/MMDLit
+    renderQueue: 2016
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 82d5fbb3a5892164fa81ae87013483a6
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/15._.mat"
+    shaderGuid: ce30c458c6721a7448c5039c3ed34350
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces-Transparent
+    renderQueue: 2017
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 85ed647b896ccdd48af534662606bf4c
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/16._.mat"
+    shaderGuid: e9d94c7bf0c5e13498b997e5580ddc18
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-Transparent
+    renderQueue: 2018
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 6dab1f86ff8e09b449a66ab4558deb47
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/17.__.mat"
+    shaderGuid: 0de21faf11b184640b1c180861b10340
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces
+    renderQueue: 2019
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: e8992c5f52c004e4ca42c4ac76fdf2e8
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/18.____.mat"
+    shaderGuid: 0de21faf11b184640b1c180861b10340
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces
+    renderQueue: 2020
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 87c4df83d467fdb49998f680c0a0e048
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/19.uwagi.mat"
+    shaderGuid: 0de21faf11b184640b1c180861b10340
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces
+    renderQueue: 2021
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 7ca937e8d3dc5ac43bdba361756b3ade
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/2.shintai.mat"
+    shaderGuid: 0de21faf11b184640b1c180861b10340
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces
+    renderQueue: 2004
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 9c2e2ac72d7e25a4e8c833d843ba6ba9
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/20.sodekokochou_.mat"
+    shaderGuid: e9d94c7bf0c5e13498b997e5580ddc18
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-Transparent
+    renderQueue: 2022
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 855aefdcd6fa89347a841e0c3db50965
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/21.sodeko.mat"
+    shaderGuid: 3cdde4f571e0bee4bb891e65e840d0c7
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit.shader
+    shaderName: MMD4Mecanim/MMDLit
+    renderQueue: 2023
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 6ea795afbf0ebb648af1e6818179e149
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/22.___.mat"
+    shaderGuid: 3cdde4f571e0bee4bb891e65e840d0c7
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit.shader
+    shaderName: MMD4Mecanim/MMDLit
+    renderQueue: 2024
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: ab826517c8c34c64bb0adbfddbd6b529
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/23.uchi_.mat"
+    shaderGuid: ce30c458c6721a7448c5039c3ed34350
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces-Transparent
+    renderQueue: 2025
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - _TOON
+  - materialGuid: 87705e20fa6dd3042bc3a5235ebf983d
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/24.meshiro.mat"
+    shaderGuid: 0de21faf11b184640b1c180861b10340
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces
+    renderQueue: 2026
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - _TOON
+  - materialGuid: cbe6136800f7bdc408173c46beb3823f
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/25.me.mat"
+    shaderGuid: 0de21faf11b184640b1c180861b10340
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces
+    renderQueue: 2027
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - _TOON
+  - materialGuid: 65ff89834e6a7b643a291d9297738db7
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/26.kiba.mat"
+    shaderGuid: 0de21faf11b184640b1c180861b10340
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces
+    renderQueue: 2028
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - _TOON
+  - materialGuid: ee43dee68a8eee7459115f23fcc48d27
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/27.shita_.mat"
+    shaderGuid: 0de21faf11b184640b1c180861b10340
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces
+    renderQueue: 2029
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - _TOON
+  - materialGuid: 9a55fe88ba58aaa4b9f44a5a829c28ec
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/28.koukou.mat"
+    shaderGuid: 0de21faf11b184640b1c180861b10340
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces
+    renderQueue: 2030
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - _TOON
+  - materialGuid: de61dbf467cb217428e70db8e5b0acb6
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/29.kouhikari.mat"
+    shaderGuid: ce30c458c6721a7448c5039c3ed34350
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces-Transparent
+    renderQueue: 2031
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - _TOON
+  - materialGuid: 394085e3e571b584a8ea7861f029275d
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/3.yubikabuto.mat"
+    shaderGuid: 0de21faf11b184640b1c180861b10340
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces
+    renderQueue: 2005
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: c96e739294c836c4f8bd66b6c0f84ef2
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/30._.mat"
+    shaderGuid: 0de21faf11b184640b1c180861b10340
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces
+    renderQueue: 2032
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 347918cf5e5c1524a8074d6e80dabdba
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/31.matsuge.mat"
+    shaderGuid: ce30c458c6721a7448c5039c3ed34350
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces-Transparent
+    renderQueue: 2033
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - _TOON
+  - materialGuid: 4155cda3ddea71b48875d35d76dd792c
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/32._bukochou_.mat"
+    shaderGuid: e9d94c7bf0c5e13498b997e5580ddc18
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-Transparent
+    renderQueue: 2034
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: f22985fa86333d54b8cd41c6366c8176
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/33._bukochou_1.mat"
+    shaderGuid: e9d94c7bf0c5e13498b997e5580ddc18
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-Transparent
+    renderQueue: 2035
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 71100252859ea9c47b64ef764a0a7f2a
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/34.kisaki_.mat"
+    shaderGuid: ce30c458c6721a7448c5039c3ed34350
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces-Transparent
+    renderQueue: 2036
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: d6c995d7632d16c4f82fdb89e426399c
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/35._umi1.mat"
+    shaderGuid: ce30c458c6721a7448c5039c3ed34350
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces-Transparent
+    renderQueue: 2037
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: a2fb3a84108efb447a2c54f347e8a4ad
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/36.shinkizaishitsu1.mat"
+    shaderGuid: ce30c458c6721a7448c5039c3ed34350
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces-Transparent
+    renderQueue: 2038
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: c737fa7aa713f974cbf2370ba2f49f6d
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/37.shinkizaishitsu2.mat"
+    shaderGuid: ce30c458c6721a7448c5039c3ed34350
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces-Transparent
+    renderQueue: 2039
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 4f4e295fe0c78a64bbbe792075e9e024
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/38.shinkizaishitsu3.mat"
+    shaderGuid: ce30c458c6721a7448c5039c3ed34350
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces-Transparent
+    renderQueue: 2040
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: e23a2c6b7d50d95469911979202997fc
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/39._ko.mat"
+    shaderGuid: ce30c458c6721a7448c5039c3ed34350
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces-Transparent
+    renderQueue: 2041
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: de4edf4a08cc4044ba27e722c8484d1d
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/4.ashi.mat"
+    shaderGuid: 3cdde4f571e0bee4bb891e65e840d0c7
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit.shader
+    shaderName: MMD4Mecanim/MMDLit
+    renderQueue: 2006
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 995916b3227ca6547bf7938937db6fa3
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/40._kanmuri.mat"
+    shaderGuid: ce30c458c6721a7448c5039c3ed34350
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces-Transparent
+    renderQueue: 2042
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 741dfb2753b3bd445a749201c92d76d7
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/41.toumeihyoujou.mat"
+    shaderGuid: ce30c458c6721a7448c5039c3ed34350
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces-Transparent
+    renderQueue: 2043
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - _TOON
+  - materialGuid: c659dfd5fdd03f749a7bfbd9fce0078b
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/42.shinkizaishitsu4.mat"
+    shaderGuid: 0de21faf11b184640b1c180861b10340
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces
+    renderQueue: 2044
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 3f11445fb67e6a246a214fa0529f8f78
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/5.ashijoukochou_.mat"
+    shaderGuid: e9d94c7bf0c5e13498b997e5580ddc18
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-Transparent
+    renderQueue: 2007
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 496d3dd276803394884dedb10c11f671
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/6.ashijoukochou_1.mat"
+    shaderGuid: e9d94c7bf0c5e13498b997e5580ddc18
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-Transparent
+    renderQueue: 2008
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 62c958addfb70324a865577aab68112b
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/7.ashijoukochou_2.mat"
+    shaderGuid: 3cdde4f571e0bee4bb891e65e840d0c7
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit.shader
+    shaderName: MMD4Mecanim/MMDLit
+    renderQueue: 2009
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 1aaab42c0db43e24faa39fc4d2206612
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/8.koshi_.mat"
+    shaderGuid: 3cdde4f571e0bee4bb891e65e840d0c7
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit.shader
+    shaderName: MMD4Mecanim/MMDLit
+    renderQueue: 2010
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON
+  - materialGuid: 7bc49508c813c3f45975b62c39d77997
+    materialPath: "Assets/GameAssets/Models/Mmd4m/\u6D1B\u5929\u4F9DV2/Materials/9.sekisakikochou_.mat"
+    shaderGuid: ce30c458c6721a7448c5039c3ed34350
+    shaderPath: Assets/ExternalLibraries/MMD4Mecanim/Shaders/MMD4Mecanim-MMDLit-BothFaces-Transparent.shader
+    shaderName: MMD4Mecanim/MMDLit-BothFaces-Transparent
+    renderQueue: 2011
+    shaderKeywords:
+    - SELFSHADOW_ON
+    - SPHEREMAP_ADD
+    - _TOON

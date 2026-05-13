@@ -18,11 +18,9 @@
 using System;
 using System.Collections.Generic;
 using Google.Protobuf;
-using LostWoods.Net.Crypto;
-using LostWoods.Net.Transport;
 using UnityEngine;
 
-namespace LostWoods.Net.Client
+namespace LostWoods.Net
 {
     public enum Hk4eClientState
     {
@@ -40,6 +38,18 @@ namespace LostWoods.Net.Client
 
     public sealed class Hk4eClient : IDisposable
     {
+        public readonly struct OwnedAvatarInfo
+        {
+            public readonly uint AvatarId;
+            public readonly ulong Guid;
+
+            public OwnedAvatarInfo(uint avatarId, ulong guid)
+            {
+                AvatarId = avatarId;
+                Guid = guid;
+            }
+        }
+
         private readonly byte[] _dispatchKey; // 4096 字节的 ec2b xor key
         private byte[] _xorKey;               // 当前生效的 xor key
         private KcpClient _kcp;
@@ -62,6 +72,11 @@ namespace LostWoods.Net.Client
         private uint _enterSceneToken;
         private bool _autoDriveSceneEntry;        // 重连路径下置 true — 收到 Rsp 后链式触发 Ready/InitFinish/Done
         private DateTime _postEnterSceneAt;       // PostEnterScene 的计划发送时间(MinValue = 未启用)
+        private readonly List<OwnedAvatarInfo> _ownedAvatars = new List<OwnedAvatarInfo>();
+        private bool _bornDataRequiredThisSession;
+        private bool _supportedAvatarAutoGrantDone;
+        private bool _hasGameTime;
+        private uint _gameTime;
 
         public Hk4eClientState State { get; private set; } = Hk4eClientState.Disconnected;
         public uint Uid { get; private set; }
@@ -82,6 +97,16 @@ namespace LostWoods.Net.Client
         // 服务端在进场和 HostEnterMpWorld 时刷新。单人世界用 PeerId 无法区分(自己永远是 1P),
         // 必须靠这个字段判断"是否多人"。
         public bool IsMultiplayer { get; private set; }
+        // AvatarDataNotify 通常早于 BigWorld 场景 UI 创建,所以由长生命周期的 Hk4eClient 缓存。
+        // 顺序保持服务端 repeated AvatarList 的顺序,角色按钮按这份列表循环。
+        public IReadOnlyList<OwnedAvatarInfo> OwnedAvatars => _ownedAvatars;
+        public uint CurrentAvatarTeamId { get; private set; } = 1;
+        // 新号自动补角色必须等 PostEnterSceneRsp 成功后再发 GM,避免压到进场尾包之前。
+        public bool PostEnterSceneCompleted { get; private set; }
+        public bool ShouldAutoGrantSupportedAvatars => _bornDataRequiredThisSession && PostEnterSceneCompleted && !_supportedAvatarAutoGrantDone;
+        // PlayerGameTimeNotify 是服务端游戏时间的权威源。ChangeGameTimeRsp 只表示请求结果,不拿来改本地时间。
+        public bool HasGameTime => _hasGameTime;
+        public uint GameTime => _gameTime;
 
         public event Action<Hk4eClientState, Hk4eClientState> OnStateChanged;
         public event Action OnBornDataRequired;         // 首次登录账号 — UI 需要弹昵称对话框
@@ -120,6 +145,13 @@ namespace LostWoods.Net.Client
             _sendSeq = 0;
             _autoDriveSceneEntry = false;
             _postEnterSceneAt    = DateTime.MinValue;
+            PostEnterSceneCompleted = false;
+            _bornDataRequiredThisSession = false;
+            _supportedAvatarAutoGrantDone = false;
+            _hasGameTime = false;
+            _gameTime = 0;
+            _ownedAvatars.Clear();
+            CurrentAvatarTeamId = 1;
 
             _kcp = new KcpClient();
             _kcp.OnConnected     += OnKcpConnected;
@@ -288,6 +320,9 @@ namespace LostWoods.Net.Client
                 case Proto.PostEnterSceneRsp   r:        HandlePostEnterSceneRsp(r);   break;
                 case Proto.EnterScenePeerNotify peer:    HandleEnterScenePeer(peer);   break;
                 case Proto.WorldDataNotify worldData:    HandleWorldData(worldData);   break;
+                case Proto.AvatarDataNotify avatarData:  HandleAvatarData(avatarData); break;
+                case Proto.AvatarAddNotify avatarAdd:    HandleAvatarAdd(avatarAdd);   break;
+                case Proto.PlayerGameTimeNotify gameTime: HandlePlayerGameTime(gameTime); break;
                 default:
                     // 登录期间还会收到一堆其它 notify(属性、avatar、世界状态……),
                     // 我们暂时不处理,留给后续移植阶段。
@@ -324,6 +359,7 @@ namespace LostWoods.Net.Client
 
         private void HandleBornDataRequired()
         {
+            _bornDataRequiredThisSession = true;
             Debug.Log("[Hk4eClient] DoSetPlayerBornDataNotify received — UI should prompt for nickname");
             TransitionTo(Hk4eClientState.AwaitingBornData);
             try { OnBornDataRequired?.Invoke(); }
@@ -358,6 +394,7 @@ namespace LostWoods.Net.Client
             // "重新进入"(已在场景中,例如 MP 加入或传送)。
             var prev = State;
             _enterSceneToken = notify.EnterSceneToken;
+            PostEnterSceneCompleted = false;
             HostUid       = notify.TargetUid;   // MP 加入时这是房主 PlayerId,单人世界 == 自己 Uid
             LastEnterType = notify.Type;
             LastSceneId   = notify.SceneId;
@@ -469,6 +506,7 @@ namespace LostWoods.Net.Client
                 return;
             }
             _autoDriveSceneEntry = false;
+            PostEnterSceneCompleted = true;
             Debug.Log("[Hk4eClient] scene-entry handshake complete (token=" + _enterSceneToken + ")");
         }
 
@@ -491,6 +529,53 @@ namespace LostWoods.Net.Client
                 IsMultiplayer = prop.Ival != 0;
                 Debug.Log($"[Hk4eClient] WorldDataNotify — isMultiplayer={IsMultiplayer}");
             }
+        }
+
+        private void HandleAvatarData(Proto.AvatarDataNotify notify)
+        {
+            if (notify.CurAvatarTeamId != 0) CurrentAvatarTeamId = notify.CurAvatarTeamId;
+            _ownedAvatars.Clear();
+            foreach (var avatar in notify.AvatarList)
+            {
+                AddOwnedAvatar(avatar);
+            }
+            Debug.Log($"[Hk4eClient] AvatarDataNotify — ownedAvatars={_ownedAvatars.Count}, curTeamId={CurrentAvatarTeamId}");
+        }
+
+        private void HandleAvatarAdd(Proto.AvatarAddNotify notify)
+        {
+            if (AddOwnedAvatar(notify.Avatar))
+            {
+                Debug.Log($"[Hk4eClient] AvatarAddNotify — avatarId={notify.Avatar.AvatarId}, ownedAvatars={_ownedAvatars.Count}");
+            }
+        }
+
+        private bool AddOwnedAvatar(Proto.AvatarInfo avatar)
+        {
+            if (avatar == null || avatar.AvatarId == 0 || avatar.Guid == 0) return false;
+            for (int i = 0; i < _ownedAvatars.Count; i++)
+            {
+                if (_ownedAvatars[i].Guid == avatar.Guid || _ownedAvatars[i].AvatarId == avatar.AvatarId)
+                    return false;
+            }
+            _ownedAvatars.Add(new OwnedAvatarInfo(avatar.AvatarId, avatar.Guid));
+            return true;
+        }
+
+        private void HandlePlayerGameTime(Proto.PlayerGameTimeNotify notify)
+        {
+            _hasGameTime = true;
+            _gameTime = notify.GameTime;
+            // 客户端把服务端递增的 gameTime 映射为“游戏分钟刻度”,所以当天时间按 1440 取模。
+            uint minuteOfDay = _gameTime % 1440u;
+            uint hour = minuteOfDay / 60u;
+            uint minute = minuteOfDay % 60u;
+            Debug.Log($"[Hk4eClient] PlayerGameTimeNotify — gameTime={_gameTime}, dayTime={hour:00}:{minute:00}, uid={notify.Uid}");
+        }
+
+        public void MarkSupportedAvatarAutoGrantDone()
+        {
+            _supportedAvatarAutoGrantDone = true;
         }
 
         // ---- 辅助方法 --------------------------------------------------------------------

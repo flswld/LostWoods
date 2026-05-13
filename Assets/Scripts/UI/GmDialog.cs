@@ -9,7 +9,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Proto;
-using LostWoods.Net.Client;
+using LostWoods.Net;
 
 namespace LostWoods.UI
 {

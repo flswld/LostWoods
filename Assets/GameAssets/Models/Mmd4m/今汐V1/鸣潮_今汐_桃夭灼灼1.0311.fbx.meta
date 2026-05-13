@@ -1,0 +1,344 @@
+fileFormatVersion: 2
+guid: 4ba657db4c9e29c48b57534e98e80370
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 0.__
+    second: {fileID: 2100000, guid: e78c4ea83c97db34fbd10e9055aea180, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 1.__kinzoku
+    second: {fileID: 2100000, guid: 7d892c8893e51a64cb0f8c28f877bd8d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 10.kisaki_
+    second: {fileID: 2100000, guid: 5eec63ea5106fa84d8a2c12daee10fb3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 11.kisaki_+
+    second: {fileID: 2100000, guid: d08e5e7c2d2174e4e97b445cac176cdd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 12.mae_
+    second: {fileID: 2100000, guid: d0662eff23ce3d04e80d4685e5eea627, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 13.mae_+
+    second: {fileID: 2100000, guid: ecfbbc6a2ce9af94ab71df58910b8307, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 14.koekon
+    second: {fileID: 2100000, guid: 4540be3857fd45e4b86fc3180cab48ce, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 15.koekon-_
+    second: {fileID: 2100000, guid: 7dda605fdc184e94aa5cf31c23754772, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 16.shiro
+    second: {fileID: 2100000, guid: 448b8b4be5d961c40b034f179fa3dd8a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 17.eye
+    second: {fileID: 2100000, guid: e703714da8fdef14bb50d3436718878c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 18.eyehi2
+    second: {fileID: 2100000, guid: 84d0245f597f7344d9fc83b1c447c5d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 19.eyehi1
+    second: {fileID: 2100000, guid: 9937596d80808404685623e82dcd8374, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 2.mimi_
+    second: {fileID: 2100000, guid: d20df47750ae934429021283172f5744, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 20.eye hi
+    second: {fileID: 2100000, guid: 78033b522c31a12498c459733c27edbb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 21.kibalip
+    second: {fileID: 2100000, guid: e1db93ec56e67b443b42136b3514b2ff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 22.shita
+    second: {fileID: 2100000, guid: c344c8b9db117ce4b8c40653f599ad84, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 23.kuchi
+    second: {fileID: 2100000, guid: 7ee05f3323e925a479ac0da72732af37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 24.hana
+    second: {fileID: 2100000, guid: d0de06dba9815124a9e6d920228c8e88, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 25.mayu
+    second: {fileID: 2100000, guid: 94e3ca87cc04bca4884384e1d3ab981c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 26.jie
+    second: {fileID: 2100000, guid: 14b51210477e36f4d856c0da69965724, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 27.bai2
+    second: {fileID: 2100000, guid: 74a820e997ae4f64a8abf50bf1549c77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 28.aza
+    second: {fileID: 2100000, guid: afa8068ec81e3284282d126a04557278, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 29.kisaki
+    second: {fileID: 2100000, guid: f4bcb373c11307843991769da268aa62, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 3.__kinzoku
+    second: {fileID: 2100000, guid: 76c7eaa9e26c6ee4397d59458d7e638a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 30.face
+    second: {fileID: 2100000, guid: bbe9c3c30de26c449906f7e1fe87590b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 31.eye+
+    second: {fileID: 2100000, guid: 6ea2396fb723d8646b80ea1555d3f05d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 32.heart
+    second: {fileID: 2100000, guid: 93b91e0579304ef4cb4670ad50d7ebd8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 33.star
+    second: {fileID: 2100000, guid: 413f8d9125131c94289fab32707bed6f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 34.soto__
+    second: {fileID: 2100000, guid: 2678a65f4cae0324ebe11e3608e52d85, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 35.soto__zensoto
+    second: {fileID: 2100000, guid: c68cd6529cc2bb1458ae5e7d2928a063, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 36.soto__naisato
+    second: {fileID: 2100000, guid: 6f88b58b2f139fd4a8cf1d465ee2aa52, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 37.soto__2
+    second: {fileID: 2100000, guid: da0091c1bbd9af24d83e5c22a27489fa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 38.soto___kura
+    second: {fileID: 2100000, guid: 8ab4e89680ec64447a3dadc3757776e0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 39.soto__nai_
+    second: {fileID: 2100000, guid: a62f82f6f7a36fe4f96709f2299a855f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 4.__hana
+    second: {fileID: 2100000, guid: 373152fe6769041478d944d36f5a5fa2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 40.mae_ko
+    second: {fileID: 2100000, guid: 33ec60d235e1ab846bdcc471741aa35c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 41.kisaki_ko
+    second: {fileID: 2100000, guid: 8fb0f64ce76313c45b0184a4df23607f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 42.mae_ko_jou
+    second: {fileID: 2100000, guid: 41c2d3fcb9b60044ebeaeb82697a0c67, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 43._uchi_
+    second: {fileID: 2100000, guid: 6fef0bb021aa3f24bba613c4473221dc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 44._soto_
+    second: {fileID: 2100000, guid: 68b78721fd845f74186af40610cc75ca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 45.Cheek
+    second: {fileID: 2100000, guid: 975203135304e2c40977f4046cbe4238, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 46.emo3
+    second: {fileID: 2100000, guid: 21b459cedfdc1e34ba4ff62ac3debf67, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 5.sodeko
+    second: {fileID: 2100000, guid: 1216abe4ee2a19f499198334543e31ae, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 6.sodeko2
+    second: {fileID: 2100000, guid: 26c7a0b9850d46242890e26d23ddbaa9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 7.__
+    second: {fileID: 2100000, guid: e6e4695f807bf3c488bf7dfe01b2e281, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 8.kawa_
+    second: {fileID: 2100000, guid: 69a8ad2d0e1367b40b2f9d87d591226a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 9.metal leg
+    second: {fileID: 2100000, guid: 492348981b1801549af2ebe28aab0678, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 0
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 3
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 1
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 3
+  humanoidOversampling: 1
+  avatarSetup: 1
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

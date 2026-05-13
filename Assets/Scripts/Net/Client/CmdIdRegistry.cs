@@ -8,7 +8,7 @@ using System.Reflection;
 using Google.Protobuf;
 using UnityEngine;
 
-namespace LostWoods.Net.Client
+namespace LostWoods.Net
 {
     public static class CmdIdRegistry
     {

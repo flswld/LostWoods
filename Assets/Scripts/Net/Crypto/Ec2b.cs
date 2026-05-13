@@ -3,7 +3,7 @@
 // 通过 keyScramble + MT19937_64 推导出 4096 字节的 dispatch XorKey。
 using System;
 
-namespace LostWoods.Net.Crypto
+namespace LostWoods.Net
 {
     /// <summary>
     /// Dispatch ec2b 密钥。持有原始 16 字节 key、2048 字节 data,以及推导出的 4096 字节 XorKey。

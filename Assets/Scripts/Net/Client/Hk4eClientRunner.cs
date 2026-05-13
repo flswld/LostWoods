@@ -16,7 +16,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using LostWoods.UI;
 
-namespace LostWoods.Net.Client
+namespace LostWoods.Net
 {
     public sealed class Hk4eClientRunner : MonoBehaviour
     {

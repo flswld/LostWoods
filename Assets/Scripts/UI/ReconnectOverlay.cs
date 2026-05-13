@@ -2,7 +2,7 @@
 // 挂到 Hk4eClientRunner(DontDestroyOnLoad)下,所以场景切换不会丢,
 // 不论身处 login 场景还是 BigWorld 场景都能看到。
 using UnityEngine;
-using LostWoods.Net.Client;
+using LostWoods.Net;
 
 namespace LostWoods.UI
 {

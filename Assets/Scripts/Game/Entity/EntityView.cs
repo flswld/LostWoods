@@ -1,13 +1,18 @@
+// 单个 avatar entity 的运行时视图包装。
+//
+// EntityManager 负责"何时生成/销毁",EntityView 负责"这个已生成 GameObject 如何表现":
+//   - 远端 transform 插值,把 10Hz 服务端 snapshot 平滑成每帧过渡。
+//   - 根据 MotionState 驱动远端 Animator,本地角色仍由 PlayerMover 驱动。
+//   - 应用远端隐身状态,并维护小树替身与 normal 模型补光。
 using UnityEngine;
 using Proto;
 
 namespace LostWoods.Game
 {
-    // 已生成的角色 GameObject 的轻量包装。当前仅支持 Avatar 类型。
     public sealed class EntityView
     {
         // 远端隐身时显示的"小树"替身 prefab,跟本地 HiddenToggle 用的同一个。
-        private const string HiddenPrefabPath = "Prefabs/Local_Player_Hidden";
+        private const string HiddenPrefabPath = "Prefabs/Player_Hidden";
 
         public uint EntityId { get; }
         public ProtEntityType EntityType { get; }
@@ -24,6 +29,8 @@ namespace LostWoods.Game
         // 远端角色的 Animator,跟 PlayerMover.anim 是同一个组件;但 PlayerMover.enabled=false
         // 时它不会被驱动,所以这里直接根据服务端下发的 MotionState 设 Speed/Jump 让动画跑起来。
         private readonly Animator _animator;
+        // normal 模型的跟随补光;Mmd4m 分支没有这个组件时保持 null。
+        private readonly NormalAvatarPointLight _normalLight;
         private GameObject _standIn;          // 隐身状态下显示的小树替身,Root 的子物体,自动跟随移动
 
         // ---- 远端角色 transform 插值 ----------------------------------------------
@@ -57,6 +64,7 @@ namespace LostWoods.Game
                 ? root.GetComponentsInChildren<MeshRenderer>(true)
                 : new MeshRenderer[0];
             _animator = root != null ? root.GetComponent<Animator>() : null;
+            _normalLight = root != null ? root.GetComponent<NormalAvatarPointLight>() : null;
         }
 
         public void ApplyMotion(MotionInfo motion)
@@ -156,11 +164,12 @@ namespace LostWoods.Game
             IsVisible = visible;
             foreach (var smr in _skinnedRenderers) if (smr != null) smr.enabled = visible;
             foreach (var mr in _meshRenderers)     if (mr  != null) mr.enabled  = visible;
+            if (_normalLight != null) _normalLight.SetAvatarVisible(visible);
             UpdateStandIn(visible);
         }
 
         // 显身: 隐藏 stand-in;隐身: 懒创建 stand-in(挂到 Root 下,自动跟随移动)。
-        // stand-in 用 Local_Player_Hidden prefab,但它自带 PlayerMover/CC 是为本地玩家
+        // stand-in 用 Player_Hidden prefab,但它自带 PlayerMover/CC 是为本地玩家
         // 准备的,作为远端玩家的视觉替身要禁用所有 MonoBehaviour 和 CC,只保留 Mesh + Transform。
         private void UpdateStandIn(bool isVisible)
         {

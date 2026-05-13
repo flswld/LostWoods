@@ -6,14 +6,14 @@
 //      中间那个 account token 不离开本类。
 //   3) Hk4eClient.Connect 用 accountUid(作为 openId)+ comboToken 连到 dispatch 出来的 gate 地址。
 using System;
+using LostWoods.Core;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using LostWoods.Net.Client;
-using LostWoods.Game;
+using LostWoods.Net;
 
 namespace LostWoods.UI
 {
@@ -30,7 +30,7 @@ namespace LostWoods.UI
         // "/hk4e_global/mdk/shield/api/login" 和 "/hk4e_global/combo/granter/login/v2/login"。
         [SerializeField] private string loginSdkUrl   = "http://192.168.111.222:8080";
         [SerializeField] private string clientVersion = "LostWoodsDev3.2.0";
-        [SerializeField] private string keyId         = "5"; // 对应 StreamingAssets/Keys/region_enc_key_{keyId}.txt
+        [SerializeField] private string keyId         = "5"; // 对应 StreamingAssets/Keys/region_enc_key_{keyId}.pem
         [SerializeField] private int    bigWorldSceneIndex = 1;
     
         [Header("UI")]

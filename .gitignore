@@ -58,6 +58,7 @@ sysinfo.txt
 # Crashlytics generated file
 crashlytics-build.properties
 
-# Claude Code 项目记忆 — 仅作本地工程上下文,不上传 git
+# AI 助手项目记忆 — 仅作本地工程上下文,不上传 git
+AGENTS.md
 CLAUDE.md
 

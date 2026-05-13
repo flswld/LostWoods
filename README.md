@@ -229,7 +229,7 @@ Assets/ExternalLibraries/    第三方依赖 (MMD4Mecanim / unity-chan / Stylize
 | 处理新的服务端通知 | 在 `Net/Client/` 下登录状态机的 `OnMessage` 入口加 cmdId 分支,业务侧通过事件订阅消费 |
 | 接入新的实体类型(怪物 / Gadget) | 在 `EntityManager.SpawnOne` 加 `ProtEntity*` 分支,准备对应 prefab + 在 `AvatarPrefabTable.csv` 注册 |
 | 新增 Animator 参数 | 改 `CharAnimController.controller` + `PlayerMover` 本地驱动 + `EntityView.ApplyMotionStateToAnimator` 远端驱动,**两边联动改** |
-| 自定义角色模型 | 在 `Resources/Prefabs/` 增加 `Local_Player_*` prefab,在 `AvatarPrefabMap.csv` 把 avatar_id 映射到 prefab 后缀 |
+| 自定义角色模型 | 在 `Resources/Prefabs/` 增加 `Player_*` prefab,在 `AvatarPrefabMap.csv` 把 avatar_id 映射到 prefab 后缀 |
 | 移动端新增触摸交互 | 复用 `TouchInputHelper`(支持双指捏合 + 单指拖动 + 摇杆区域过滤) |
 
 **关键契约提醒**:本地角色与远端角色的 Animator 参数契约严格一致(`Speed/Direction/Jump`),改一边必须联动改另一边。

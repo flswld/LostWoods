@@ -1,6 +1,6 @@
 // 移植自 lost-woods-go/pkg/random/hk4e_mt19937.go (MT19937_64)。
 // 对相同的 seed,产生与 Go 源码逐位一致的 Uint64 序列。
-namespace LostWoods.Net.Crypto
+namespace LostWoods.Net
 {
     /// <summary>64 位 Mersenne Twister,用于 ec2b XorKey 和 hk4e KeyBlock 推导。</summary>
     internal sealed class Mt19937_64

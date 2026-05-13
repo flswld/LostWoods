@@ -11,7 +11,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using UnityEngine;
 
-namespace LostWoods.Net.Transport
+namespace LostWoods.Net
 {
     public sealed class KcpClient : IDisposable
     {

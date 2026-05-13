@@ -21,7 +21,7 @@ using System;
 using System.Collections.Generic;
 using Google.Protobuf;
 using UnityEngine;
-using LostWoods.Net.Client;
+using LostWoods.Net;
 using Proto;
 
 namespace LostWoods.Game
@@ -101,8 +101,6 @@ namespace LostWoods.Game
 
         private void OnLocalDespawning(Vector3 lastPos, Quaternion lastRot)
         {
-            // 在角色切换前最后再采一次样,让服务端看到我们的最终 transform,
-            // 然后强制发一次班车。
             GatherMotion();
             RunShuttle();
             _localPlayer = null;

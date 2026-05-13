@@ -14,7 +14,7 @@ using System;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace LostWoods.Net.Crypto
+namespace LostWoods.Net
 {
     public static class RsaPkcs1
     {

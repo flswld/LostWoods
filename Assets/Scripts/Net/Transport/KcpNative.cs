@@ -4,7 +4,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace LostWoods.Net.Transport
+namespace LostWoods.Net
 {
     internal enum KcpEventType : int
     {

@@ -1,4 +1,16 @@
+// BigWorld 主界面的 UI 入口脚本。
+//
+// 职责范围:
+//   - 给场景中手工放置的按钮/Text 节点接线(退出、地图、角色、多人、跳跃、隐身、Ping/FPS/Time)。
+//   - 在 Ui_BigWorld_Canvas 上自动挂载 BigWorld-only 的辅助 UI 组件(MpDialog/GmDialog/CursorLocker 等)。
+//   - 驱动 Ping/FPS/UID/Time 这些轻量 HUD,并把时间点击/快捷键转发给 DayNightCycle + 服务端协议。
+//
+// 非职责:
+//   - 实体生成/销毁交给 EntityManager。
+//   - 本地移动交给 PlayerMover。
+//   - 角色队伍切换协议细节交给 AvatarSwitcher。
 using System;
+using LostWoods.Core;
 using System.Collections;
 using Google.Protobuf;
 using UnityEngine;
@@ -6,7 +18,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Proto;
-using LostWoods.Net.Client;
+using LostWoods.Net;
 using LostWoods.Game;
 
 namespace LostWoods.UI
@@ -20,12 +32,14 @@ namespace LostWoods.UI
     
         // GM 对话框触发: 屏幕左上角 5 连击的窗口大小,以及"左上角"判定的边长(占屏比)
         private const float GmTapWindowSec = 3.0f;
-        private const float GmCornerRatio  = 0.15f;
+        private const float GmCornerRatio  = 0.05f;
         private const int   GmTapTarget    = 5;
+        private const string GameManagerObjectName = "GameManager";
 
         private bool _loggingOut;
         private MpDialog _mpDialog;
         private GmDialog _gmDialog;
+        private AvatarSwitcher _avatarSwitcher;
         private int   _gmTapCount;
         private float _gmTapWindowEnd;
     
@@ -43,6 +57,9 @@ namespace LostWoods.UI
         private Text  _fpsText;
         private int   _fpsFrameCount;
         private float _fpsTimer;
+        private Text _timeText;
+        private DayNightCycle _dayNightCycle;
+        private int _lastDisplayedGameMinute = -1;
     
         private void Start()
         {
@@ -56,6 +73,15 @@ namespace LostWoods.UI
             {
                 var btn = mpBtnT.GetComponent<Button>();
                 if (btn != null) btn.onClick.AddListener(MpButton);
+            }
+
+            _avatarSwitcher = GetComponent<AvatarSwitcher>();
+            if (_avatarSwitcher == null) _avatarSwitcher = gameObject.AddComponent<AvatarSwitcher>();
+            var avatarBtnT = transform.Find("AvatarButton");
+            if (avatarBtnT != null)
+            {
+                var btn = avatarBtnT.GetComponent<Button>();
+                if (btn != null) btn.onClick.AddListener(AvatarButton);
             }
     
             // Ping HUD 接线 — PingText 是 Ui_BigWorld_Canvas(本组件所在 GameObject)下的兄弟节点。
@@ -80,6 +106,19 @@ namespace LostWoods.UI
             // FPS HUD — FpsText 是场景里手工放的 Text 节点(跟 PingText 同级)
             var fpsT = transform.Find("FpsText");
             if (fpsT != null) _fpsText = fpsT.GetComponent<Text>();
+
+            // 游戏内时间 HUD — Notify 可能早于 MainUi 订阅,所以先消费 Hk4eClient 缓存的一份服务端时间。
+            var timeT = transform.Find("TimeText");
+            if (timeT != null)
+            {
+                _timeText = timeT.GetComponent<Text>();
+                BindTimeTextClick(timeT);
+            }
+            var gameManager = GameObject.Find(GameManagerObjectName);
+            if (gameManager != null) _dayNightCycle = gameManager.GetComponent<DayNightCycle>();
+            if (_dayNightCycle != null && _client != null && _client.HasGameTime)
+                ApplyServerGameTime(_client.GameTime);
+            UpdateGameTimeText();
 
             // 右下角 UID 标签 + 一次性设置"多人世界直接加入"。MainUi.Start 跑到这里时
             // _client.State 已经是 EnteredScene(BigWorld 是登录成功后才加载的场景),
@@ -167,19 +206,61 @@ namespace LostWoods.UI
         public void HideButton()
         {
             ClearUiSelection();
-            var toggle = GameObject.Find("GM").GetComponent<HiddenToggle>();
+            var toggle = GameObject.Find(GameManagerObjectName).GetComponent<HiddenToggle>();
             toggle.HideInput();
         }
         public void MapButton()
         {
             ClearUiSelection();
-            var map = GameObject.Find("GM").GetComponent<BigWorldMap>();
+            var map = GameObject.Find(GameManagerObjectName).GetComponent<BigWorldMap>();
             map.SwitchMap();
         }
         public void MpButton()
         {
             ClearUiSelection();    // MpDialog.Show 内部会再 ActivateInputField,顺序无碍
             if (_mpDialog != null) _mpDialog.Show();
+        }
+        public void AvatarButton()
+        {
+            ClearUiSelection();
+            if (_avatarSwitcher != null) _avatarSwitcher.SwitchNextAvatar();
+        }
+
+        public void TimeButton()
+        {
+            ClearUiSelection();
+            if (_dayNightCycle == null) return;
+
+            uint nextGameTime = _dayNightCycle.CalculateNextHourGameTime();
+            if (_client == null || _client.State != Hk4eClientState.EnteredScene)
+            {
+                Debug.LogWarning("[MainUi] ChangeGameTimeReq skipped: client is not in scene");
+                _dayNightCycle.SkipToNextHour();
+                _lastDisplayedGameMinute = -1;
+                UpdateGameTimeText();
+                return;
+            }
+
+            // 真正改时间以随后到达的 PlayerGameTimeNotify 为准；Rsp 只用来检查 retcode。
+            _client.Send(new ChangeGameTimeReq
+            {
+                GameTime = nextGameTime,
+                IsForceSet = true,
+                ExtraDays = _dayNightCycle.CalculateExtraDaysForTarget(nextGameTime),
+            });
+        }
+
+        private void BindTimeTextClick(Transform timeT)
+        {
+            if (_timeText != null) _timeText.raycastTarget = true;
+
+            // TimeText 不是 Button prefab,这里用 EventTrigger 给 HUD 文本补一个轻量点击入口。
+            var trigger = timeT.GetComponent<EventTrigger>();
+            if (trigger == null) trigger = timeT.gameObject.AddComponent<EventTrigger>();
+
+            var entry = new EventTrigger.Entry { eventID = UnityEngine.EventSystems.EventTriggerType.PointerClick };
+            entry.callback.AddListener(_ => TimeButton());
+            trigger.triggers.Add(entry);
         }
 
         // 按钮 onClick 触发后清掉 EventSystem 的 selection —— 否则按 Space/Enter 跳跃时,
@@ -282,6 +363,18 @@ namespace LostWoods.UI
                 else                      _mpDialog.Show();
             }
 
+            // 用 C 快捷切换角色;按钮点击和键盘入口统一走 AvatarButton()。
+            if (!textInput && Input.GetKeyDown(KeyCode.C))
+            {
+                AvatarButton();
+            }
+
+            // T 键和点击 Time HUD 共用同一入口,向服务端请求跳到下一小时整点。
+            if (!textInput && Input.GetKeyDown(KeyCode.T))
+            {
+                TimeButton();
+            }
+
             // GM 对话框: PC 按 ` 键 / Android 左上角 5 连击。InputField 焦点期间不触发,
             // 让 ` 字符正常进入输入框。
             if (!textInput && Input.GetKeyDown(KeyCode.BackQuote) && _gmDialog != null)
@@ -302,6 +395,7 @@ namespace LostWoods.UI
             }
 
             UpdateFps();
+            UpdateGameTimeText();
         }
 
         private void UpdateFps()
@@ -316,6 +410,19 @@ namespace LostWoods.UI
                 _fpsFrameCount = 0;
                 _fpsTimer = 0f;
             }
+        }
+
+        private void UpdateGameTimeText()
+        {
+            if (_timeText == null || _dayNightCycle == null) return;
+
+            int totalMinutes = Mathf.FloorToInt(_dayNightCycle.TimeOfDayHours * 60f) % (24 * 60);
+            if (totalMinutes == _lastDisplayedGameMinute) return;
+
+            _lastDisplayedGameMinute = totalMinutes;
+            int hour = totalMinutes / 60;
+            int minute = totalMinutes % 60;
+            _timeText.text = $"Time: {hour:00}:{minute:00}";
         }
 
     
@@ -346,6 +453,8 @@ namespace LostWoods.UI
                 case PingRsp rsp:                 HandlePingRsp(rsp); break;
                 case ClientReconnectNotify rec:   ForceLogout($"server requested reconnect (reason={rec.Reason})"); break;
                 case PlayerLogoutNotify logout:   ForceLogout($"server-side logout (retcode={logout.Retcode})"); break;
+                case PlayerGameTimeNotify gameTime: HandlePlayerGameTime(gameTime); break;
+                case ChangeGameTimeRsp timeRsp:    HandleChangeGameTimeRsp(timeRsp); break;
                 // 任一信号变化都重刷 UID 标签:
                 //   EnterScenePeerNotify → Hk4eClient.PeerId 更新(我在世界里几号位)
                 //   WorldDataNotify      → Hk4eClient.IsMultiplayer 更新(是否多人世界)
@@ -361,6 +470,26 @@ namespace LostWoods.UI
             long rttMs = (long)(DateTime.Now - _pingSendTime).TotalMilliseconds;
             if (_pingText != null) _pingText.text = "Ping: " + rttMs;
             _pingSeqRecv = rsp.Seq;
+        }
+
+        private void HandlePlayerGameTime(PlayerGameTimeNotify notify)
+        {
+            ApplyServerGameTime(notify.GameTime);
+            UpdateGameTimeText();
+        }
+
+        private void ApplyServerGameTime(uint gameTime)
+        {
+            if (_dayNightCycle == null) return;
+
+            _dayNightCycle.SyncFromServerGameTime(gameTime);
+            _lastDisplayedGameMinute = -1;
+        }
+
+        private static void HandleChangeGameTimeRsp(ChangeGameTimeRsp rsp)
+        {
+            if (rsp.Retcode != 0)
+                Debug.LogWarning($"[MainUi] ChangeGameTimeRsp retcode={rsp.Retcode}");
         }
     }
 }
