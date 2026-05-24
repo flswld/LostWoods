@@ -27,7 +27,7 @@ namespace LostWoods.Game
         private readonly SkinnedMeshRenderer[] _skinnedRenderers;
         private readonly MeshRenderer[]        _meshRenderers;
         // 远端角色的 Animator,跟 PlayerMover.anim 是同一个组件;但 PlayerMover.enabled=false
-        // 时它不会被驱动,所以这里直接根据服务端下发的 MotionState 设 Speed/Jump 让动画跑起来。
+        // 时它不会被驱动,所以这里直接根据服务端下发的 MotionState 设 Speed/Jump/Falling 让动画跑起来。
         private readonly Animator _animator;
         // normal 模型的跟随补光;Mmd4m 分支没有这个组件时保持 null。
         private readonly NormalAvatarPointLight _normalLight;
@@ -130,6 +130,8 @@ namespace LostWoods.Game
         // 客户端 AnimController 也只支持 Idle/Walks/Runs/JUMP01。其余状态走 default 回 Idle 即可。
         private void ApplyMotionStateToAnimator(MotionState state)
         {
+            // 已有的下落状态驱动伸腿动作，上升和地面状态都清除此标记。
+            _animator.SetBool("Falling", state == MotionState.MotionDrop);
             switch (state)
             {
                 case MotionState.MotionRun:

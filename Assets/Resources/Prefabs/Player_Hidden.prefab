@@ -146,11 +146,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   joystick: {fileID: 0}
-  RunSpeed: 3
-  WalkSpeed: 1.5
+  RunSpeed: 5.6
+  WalkSpeed: 1
   TurnSmoothTime: 0.15
-  JumpSpeed: 3
-  JumpTime: 0.5
+  JumpSpeed: 4.8
+  JumpTime: 0.25
   G: 8
 --- !u!1 &6564471823350917461
 GameObject:

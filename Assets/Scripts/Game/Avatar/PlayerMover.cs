@@ -5,8 +5,8 @@
 //
 // 输出契约 — 这里只动两类东西:
 //   1) transform: 通过 CharacterController.Move 走世界空间偏移,不直接 set position
-//   2) Animator: Speed (Float, 0/0.3/0.9) + Direction (Float, ±1) + Jump (Bool)
-//      Speed/Jump 跟 EntityView.ApplyMotionStateToAnimator 共用同一份契约 — 改一边
+//   2) Animator: Speed (Float, 0/0.3/0.9) + Direction (Float, ±1) + Jump/Falling (Bool)
+//      Speed/Jump/Falling 跟 EntityView.ApplyMotionStateToAnimator 共用同一份契约 — 改一边
 //      必须联动改另一边,否则本地动画跟远端同步会不一致。
 //      Direction 只有本地角色驱动:转大弯时 worldDir 跟 transform.forward 的左右偏角
 //      映射到 ±1,让 Locomotion BlendTree 混合 _L/_F/_R 跑动画做"转弯侧倾"。远端角色
@@ -27,20 +27,20 @@ namespace LostWoods.Game
     public class PlayerMover : MonoBehaviour
     {
         public Joystick joystick;
-        // 跑步速度
-        public float RunSpeed = 3.0f;
-        // 行走速度
-        public float WalkSpeed = 1.5f;
+        // 跑步速度；角色 prefab 按 Run 的支撑脚速度和 humanScale 单独标定。
+        public float RunSpeed = 5.6f;
+        // 行走速度；角色 prefab 按 Walk 的支撑脚速度和 humanScale 单独标定。
+        public float WalkSpeed = 1.0f;
         // 转身平滑时间(秒) — Mathf.SmoothDampAngle 大致到目标的时间。
         // 关键:不论 45° 还是 180° 偏角,完成时间都接近这个值(原神 PC 转身手感)。
         // 大角度差自动给高初速度,小角度差自动给低初速度,起步快收尾减速。
         public float TurnSmoothTime = 0.15f;
         private float _yawVelocity;     // SmoothDampAngle 内部状态(critically damped 的"当前角速度")
-        // 跳跃速度
-        public float JumpSpeed = 3.0f;
-        // 跳跃时间
-        public float JumpTime = 0.5f;
-        // 重力
+        // 平均上升速度，与 JumpTime 共同决定跳跃高度。
+        public float JumpSpeed = 4.8f;
+        // 到达最高点的时间。
+        public float JumpTime = 0.25f;
+        // 下落速度上限，沿用原有 G 的速度单位。
         public float G = 8.0f;
         private CharacterController charCtrl;
         private Animator anim;
@@ -49,6 +49,9 @@ namespace LostWoods.Game
         private bool isJump;
         // 跳跃累计时间
         private float jumpTotalTime;
+        private float jumpFallSpeed;
+        // 起跳动作先用两帧蹬伸，再进入实际腾空；与正式 Flight 动画的入口对齐。
+        private const float JumpPreparationDuration = 2f / 60f;
         private bool jumpInput = false;
         // 落地判定 hysteresis — CharacterController.isGrounded 在玩家走斜坡 / 移动中
         // 会高频在 true/false 之间切换,触发 stick force(-2) ↔ gravity(-G) 的 Y 速度
@@ -67,9 +70,14 @@ namespace LostWoods.Game
         {
             isJump        = false;
             jumpTotalTime = 0f;
+            jumpFallSpeed = 0f;
             jumpInput     = false;
             _airFrames    = 0;
-            if (anim != null) anim.SetBool("Jump", false);
+            if (anim != null)
+            {
+                anim.SetBool("Jump", false);
+                anim.SetBool("Falling", false);
+            }
         }
         void Start()
         {
@@ -153,39 +161,56 @@ namespace LostWoods.Game
 
             // ---- 5) 跳跃 + 重力 ----
             // 落地稳定化:走斜坡 / 移动中 isGrounded 会高频闪烁,导致 stick-force ↔ gravity
-            // 切换造成 Y 抖动。这里给"非跳跃中的 not-grounded"加几帧延迟 — 跳跃流程(下面
-            // jumpTotalTime >= JumpTime 后的落地判定)依然直接用 charCtrl.isGrounded,
+            // 切换造成 Y 抖动。这里给"非跳跃中的 not-grounded"加几帧延迟 — 跳跃流程
+            // 依然使用 CharacterController.Move 返回的实际接地状态，
             // 这样真跳跃落地反应不被 hysteresis 影响。
             if (charCtrl.isGrounded) _airFrames = 0;
             else                     _airFrames++;
             bool effectiveGrounded = !isJump && (charCtrl.isGrounded || _airFrames < kStickHysteresisFrames);
 
             Vector3 moveHeightVct = Vector3.zero;
-            if (anim != null) anim.SetBool("Jump", false);
             float jump = textInput ? 0f : Input.GetAxis("Jump");
-            if (jump > 0f || jumpInput)
+            if ((jump > 0f || jumpInput) && !isJump && charCtrl.isGrounded)
             {
                 isJump = true;
-                if (anim != null) anim.SetBool("Jump", true);
-                jumpInput = false;
+                jumpTotalTime = -JumpPreparationDuration;
+                jumpFallSpeed = 0f;
             }
+            // 空中收到的一次性输入直接消费；按住键盘跳跃仍会在落地后再次起跳。
+            jumpInput = false;
+            float riseDuration = Mathf.Max(JumpTime, 0.0001f);
             if (isJump)
             {
-                if (jumpTotalTime < JumpTime)
+                float jumpHeight = Mathf.Max(0f, JumpSpeed * JumpTime);
+                float remainingTime = Time.deltaTime;
+                if (jumpTotalTime < 0f)
                 {
-                    // 上升: 恒定 Y 速度
-                    moveHeightVct = new Vector3(0f, JumpSpeed * Time.deltaTime, 0f);
-                    jumpTotalTime += Time.deltaTime;
+                    float preparationTime = Mathf.Min(remainingTime, -jumpTotalTime);
+                    jumpTotalTime += preparationTime;
+                    remainingTime -= preparationTime;
+                    moveHeightVct.y = -2f * preparationTime;
                 }
-                else
+                if (remainingTime > 0f && jumpTotalTime < riseDuration)
                 {
-                    // 下落: 重力,落地后清状态
-                    moveHeightVct = new Vector3(0f, -G * Time.deltaTime, 0f);
-                    if (charCtrl.isGrounded)
-                    {
-                        jumpTotalTime = 0f;
-                        isJump = false;
-                    }
+                    // 保持原有高度和到顶时间，用解析曲线的差值让上升速度平滑减到零。
+                    float ascentTime = Mathf.Min(remainingTime, riseDuration - jumpTotalTime);
+                    float start = jumpTotalTime / riseDuration;
+                    jumpTotalTime = Mathf.Min(jumpTotalTime + ascentTime, riseDuration);
+                    float end = jumpTotalTime / riseDuration;
+                    moveHeightVct.y = jumpHeight * ((2f * end - end * end) - (2f * start - start * start));
+                    remainingTime -= ascentTime;
+                }
+                if (remainingTime > 0f)
+                {
+                    // 跨过最高点的剩余帧时间用于下落；达到 G 后只积算匀速部分。
+                    float acceleration = 2f * jumpHeight / (riseDuration * riseDuration);
+                    float maxFallSpeed = Mathf.Max(0f, G);
+                    float accelerateTime = acceleration > 0f
+                        ? Mathf.Min(remainingTime, Mathf.Max(0f, maxFallSpeed - jumpFallSpeed) / acceleration)
+                        : 0f;
+                    moveHeightVct.y -= jumpFallSpeed * accelerateTime + 0.5f * acceleration * accelerateTime * accelerateTime;
+                    jumpFallSpeed = Mathf.Min(maxFallSpeed, jumpFallSpeed + acceleration * accelerateTime);
+                    moveHeightVct.y -= jumpFallSpeed * (remainingTime - accelerateTime);
                 }
             }
             else
@@ -200,7 +225,26 @@ namespace LostWoods.Game
                     moveHeightVct = new Vector3(0f, -G * Time.deltaTime, 0f);
                 }
             }
-            charCtrl.Move(moveFwdVct + moveHeightVct);
+            CollisionFlags collisions = charCtrl.Move(moveFwdVct + moveHeightVct);
+            if (isJump && moveHeightVct.y > 0f && (collisions & CollisionFlags.Above) != 0)
+            {
+                // 触顶立即结束上升，下一帧从零速度开始下落。
+                jumpTotalTime = riseDuration;
+                jumpFallSpeed = 0f;
+            }
+            if (isJump && jumpTotalTime > 0f && moveHeightVct.y <= 0f
+                && (collisions & CollisionFlags.Below) != 0)
+            {
+                isJump = false;
+                jumpTotalTime = 0f;
+                jumpFallSpeed = 0f;
+            }
+            // Jump 表示实际跳跃过程，松开按键后仍保持空中动画，直到落地。
+            if (anim != null)
+            {
+                anim.SetBool("Jump", isJump);
+                anim.SetBool("Falling", isJump && jumpTotalTime >= riseDuration);
+            }
 
             // ---- 6) 走/跑切换 ----
             if (!textInput && Input.GetKeyDown(KeyCode.LeftControl))
