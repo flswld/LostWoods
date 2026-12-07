@@ -32,6 +32,19 @@ namespace LostWoods.Game
         // 跟踪本地角色的最后一次 transform,角色切换瞬间相机/隐身组件可以定格在该处。
         private Vector3 _lastLocalPos;
         private Quaternion _lastLocalRot = Quaternion.identity;
+        private PlayerMover _localMover;
+        private HiddenToggle _hiddenToggle;
+
+        internal PlayerMover ControlledMover
+        {
+            get
+            {
+                if (!_localMover) return null;
+                var standIn = _hiddenToggle ? _hiddenToggle.ActiveStandIn : null;
+                var mover = standIn ? standIn : _localMover;
+                return mover.isActiveAndEnabled ? mover : null;
+            }
+        }
 
         /// <summary>本地操控的角色生成时触发(首次登录或角色切换)。</summary>
         public event Action<GameObject> OnLocalAvatarSpawned;
@@ -52,6 +65,7 @@ namespace LostWoods.Game
 
         private void Awake()
         {
+            _hiddenToggle = GetComponent<HiddenToggle>();
             var runner = Hk4eClientRunner.Instance;
             _client = runner.Client;
             _client.OnMessage       += OnMessage;
@@ -88,9 +102,7 @@ namespace LostWoods.Game
                 && _entities.TryGetValue(_activeAvatarEntityId, out var local)
                 && local.IsLocal)
             {
-                CaptureLocalTransform(local);
-                try { OnLocalAvatarDespawning?.Invoke(_lastLocalPos, _lastLocalRot); }
-                catch (Exception e) { Debug.LogException(e); }
+                NotifyLocalDespawning(local);
             }
             foreach (var v in _entities.Values) v.Destroy();
             _entities.Clear();
@@ -304,9 +316,7 @@ namespace LostWoods.Game
             _entities.Remove(entityId);
             if (view.IsLocal)
             {
-                CaptureLocalTransform(view);
-                try { OnLocalAvatarDespawning?.Invoke(_lastLocalPos, _lastLocalRot); }
-                catch (Exception e) { Debug.LogException(e); }
+                NotifyLocalDespawning(view);
                 _activeAvatarEntityId = 0;
             }
             view.Destroy();
@@ -331,7 +341,7 @@ namespace LostWoods.Game
             _lastLocalPos = go.transform.position;
             _lastLocalRot = go.transform.rotation;
 
-            EnableLocalControls(go);
+            _localMover = EnableLocalControls(go);
 
             try { OnLocalAvatarSpawned?.Invoke(go); }
             catch (Exception e) { Debug.LogException(e); }
@@ -339,22 +349,28 @@ namespace LostWoods.Game
 
         private void DemoteLocal(EntityView view)
         {
-            CaptureLocalTransform(view);
-            try { OnLocalAvatarDespawning?.Invoke(_lastLocalPos, _lastLocalRot); }
-            catch (Exception e) { Debug.LogException(e); }
+            NotifyLocalDespawning(view);
             DisableLocalControls(view.Root);
             var demoted = new EntityView(view.EntityId, view.EntityType, view.AvatarId, isLocal: false, root: view.Root);
             _entities[view.EntityId] = demoted;
         }
 
-        private void CaptureLocalTransform(EntityView view)
+        private void NotifyLocalDespawning(EntityView view)
         {
-            if (view.Root == null) return;
-            _lastLocalPos = view.Root.transform.position;
-            _lastLocalRot = view.Root.transform.rotation;
+            var mover = ControlledMover;
+            var pose = mover ? mover.transform : view.Root ? view.Root.transform : null;
+            if (pose)
+            {
+                _lastLocalPos = pose.position;
+                _lastLocalRot = pose.rotation;
+            }
+            // 最后一份运动快照仍要读取旧控制器，通知完成后才解绑。
+            try { OnLocalAvatarDespawning?.Invoke(_lastLocalPos, _lastLocalRot); }
+            catch (Exception e) { Debug.LogException(e); }
+            _localMover = null;
         }
 
-        private static void EnableLocalControls(GameObject go)
+        private static PlayerMover EnableLocalControls(GameObject go)
         {
             var pmc = go.GetComponent<PlayerMover>();
             if (pmc != null)
@@ -365,6 +381,7 @@ namespace LostWoods.Game
             }
             var cc = go.GetComponent<CharacterController>();
             if (cc != null) cc.enabled = true;
+            return pmc;
         }
 
         private static void DisableLocalControls(GameObject go)

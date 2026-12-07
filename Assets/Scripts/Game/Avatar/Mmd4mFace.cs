@@ -64,7 +64,9 @@ namespace LostWoods.Game
             // MMD4Mecanim 没提供按名字查 morph 的索引,只能整张表线性扫一遍。这个 list
             // 长度通常 < 30,且每帧只跑一次,代价可以忽略。
             MMD4MecanimModel mmd4mModel = GetComponent<MMD4MecanimModel>();
-            var faceCtrlList = mmd4mModel.morphList;
+            // 模型在脚本热重载后的第一帧可能仍在重建表情表。
+            var faceCtrlList = mmd4mModel ? mmd4mModel.morphList : null;
+            if (faceCtrlList == null) return;
             for (int i = 0; i < faceCtrlList.Length; i++)
             {
                 var faceCtrlItem = faceCtrlList[i];

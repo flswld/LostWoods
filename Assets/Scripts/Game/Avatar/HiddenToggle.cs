@@ -17,12 +17,13 @@ namespace LostWoods.Game
     public class HiddenToggle : MonoBehaviour
     {
         // 切到隐身(树)时相机距离的倍率 — 树模型比角色大,镜头需要拉远才能看到全貌。
-        // 倒数用作切回真身时的缩回倍率。
         private const float kHiddenCameraZoom = 3f;
 
         private bool isHidden = false;
         private GameObject localPlayer = null;
         private GameObject localPlayerHidden = null;
+        private PlayerMover standInMover;
+        internal PlayerMover ActiveStandIn => isHidden ? standInMover : null;
         private EntityManager _entityManager;
         private CameraFollow _camera;
     
@@ -34,9 +35,10 @@ namespace LostWoods.Game
             {
                 _entityManager.OnLocalAvatarSpawned    += OnLocalSpawned;
                 _entityManager.OnLocalAvatarDespawning += OnLocalDespawning;
+                if (_entityManager.LocalAvatar) OnLocalSpawned(_entityManager.LocalAvatar);
             }
             // 缓存主相机的 CameraFollow,切换替身时调 Zoom 把镜头推远/拉近
-            _camera = FindObjectOfType<CameraFollow>();
+            _camera = FindObjectOfType<CameraFollow>(true);
             var runner = Hk4eClientRunner.Instance;
             if (runner != null && runner.Client != null)
             {
@@ -73,6 +75,7 @@ namespace LostWoods.Game
             if (!isHidden) return;
             isHidden = false;
             if (localPlayerHidden != null) localPlayerHidden.SetActive(false);
+            if (_camera) _camera.Zoom(1f);
         }
     
         private void OnLocalSpawned(GameObject player)
@@ -80,26 +83,20 @@ namespace LostWoods.Game
             localPlayer = player;
             if (localPlayerHidden == null)
             {
-                localPlayerHidden = Instantiate(Resources.Load("Prefabs/Player_Hidden")) as GameObject;
-                var pmc = localPlayerHidden.GetComponent<PlayerMover>();
-                if (pmc != null)
-                {
-                    var joystickGo = GameObject.Find("Variable Joystick");
-                    if (joystickGo != null) pmc.joystick = joystickGo.GetComponent<Joystick>();
-                }
+                localPlayerHidden = Instantiate(Resources.Load<GameObject>("Prefabs/Player_Hidden"));
+                standInMover = localPlayerHidden.GetComponent<PlayerMover>();
             }
+            var mover = player.GetComponent<PlayerMover>();
+            if (standInMover && mover) standInMover.joystick = mover.joystick;
             if (isHidden)
             {
                 // 把之前隐身替身的位姿延续到新角色上。
-                localPlayer.transform.position = localPlayerHidden.transform.position;
-                localPlayer.transform.rotation = localPlayerHidden.transform.rotation;
+                CopyPose(localPlayerHidden, localPlayer);
                 SetRealAvatarVisible(false);
                 localPlayerHidden.SetActive(true);
             }
             else
             {
-                localPlayerHidden.transform.position = localPlayer.transform.position;
-                localPlayerHidden.transform.rotation = localPlayer.transform.rotation;
                 localPlayerHidden.SetActive(false);
             }
         }
@@ -108,8 +105,7 @@ namespace LostWoods.Game
         {
             if (localPlayerHidden != null)
             {
-                localPlayerHidden.transform.position = lastPos;
-                localPlayerHidden.transform.rotation = lastRot;
+                localPlayerHidden.transform.SetPositionAndRotation(lastPos, lastRot);
             }
             localPlayer = null;
         }
@@ -117,17 +113,17 @@ namespace LostWoods.Game
         void Update()
         {
             if (!InputGuard.IsTextInputActive && Input.GetKeyDown(KeyCode.H)) HideInput();
-            if (localPlayer == null || localPlayerHidden == null) return;
-            if (isHidden)
-            {
-                localPlayer.transform.position = localPlayerHidden.transform.position;
-                localPlayer.transform.rotation = localPlayerHidden.transform.rotation;
-            }
-            else
-            {
-                localPlayerHidden.transform.position = localPlayer.transform.position;
-                localPlayerHidden.transform.rotation = localPlayer.transform.rotation;
-            }
+        }
+
+        private void LateUpdate()
+        {
+            // 替身完成本帧移动后再同步真身，让隐藏期间的布料也跟到最新位置。
+            if (isHidden && localPlayer && localPlayerHidden) CopyPose(localPlayerHidden, localPlayer);
+        }
+
+        private static void CopyPose(GameObject source, GameObject target)
+        {
+            target.transform.SetPositionAndRotation(source.transform.position, source.transform.rotation);
         }
     
         public void HideInput()
@@ -139,9 +135,7 @@ namespace LostWoods.Game
                 // 这样 cloth particle 在隐身期间一直跟着 transform 同步,显身瞬间不会被
                 // 物理引擎从 A 点"扯"到 B 点。
                 SetRealAvatarVisible(false);
-                // 激活树前清树的跳跃残留 — 树上次被 SetActive(false) 关掉时如果 mover 还在
-                // 上升期(isJump=true / jumpTotalTime<JumpTime),恢复 active 后 Update 会继续
-                // 跑上升期逻辑 → "弹起来一下"。
+                CopyPose(localPlayer, localPlayerHidden);
                 ResetMoverJumpState(localPlayerHidden);
                 localPlayerHidden.SetActive(true);
                 if (_camera != null) _camera.Zoom(kHiddenCameraZoom);
@@ -149,7 +143,7 @@ namespace LostWoods.Game
             }
             else
             {
-                // 同上,反过来:激活真身前清真身跳跃残留。
+                CopyPose(localPlayerHidden, localPlayer);
                 ResetMoverJumpState(localPlayer);
                 SetRealAvatarVisible(true);
                 localPlayerHidden.SetActive(false);

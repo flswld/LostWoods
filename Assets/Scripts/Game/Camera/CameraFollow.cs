@@ -1,218 +1,238 @@
-// BigWorld 主角第三人称跟随相机 — 持有一个"从角色中心指向相机"的偏移矢量
-// CameOffsetVct,通过保持这个矢量的方向(玩家拖鼠标/触摸改它的水平和俯仰角)+
-// 长度(滚轮缩放改它的模长),每帧把相机重新放到 "角色位置 + 偏移" 的位置。
-//
-// 生命周期: 订阅 EntityManager.OnLocalAvatarSpawned/Despawning,本地角色出现时
-// 把相机摆到角色身后的初始位姿,角色销毁/切换时把 _localPlayer 清空但保留
-// CameOffsetVct(下次新角色出现时无缝接续视角)。
-//
-// 跟 CursorLocker 协作: PC 上玩家按住左 Alt 时 CursorLocker.IsViewLocked=true,
-// RotateView 会直接 return — 视角暂停转动,玩家可以点 UI 按钮。
-//
-// 平台分流: 用 `#if UNITY_ANDROID && !UNITY_EDITOR` 编译期宏 — Editor 不论是否切到
-// Android Build Target 都走鼠标分支(方便桌面调试),只有 Android 真机才走 Touch API。
-//
-// Touch 输入(Android): 双指捏合 → 缩放视角距离;单指拖动 → 转动视角。
-// 状态机和过滤(排除摇杆区域)抽在 TouchInputHelper 里,跟 MapCameraPan 共用同一份实现。
 using UnityEngine;
 
 namespace LostWoods.Game
 {
+    [RequireComponent(typeof(Camera))]
     public class CameraFollow : MonoBehaviour
     {
-        // 滚轮/双指缩放每单位输入对相机距离的影响(单位:米/scroll-unit)
-        public float ScrollSpeed = 1.0f;
-        // 鼠标/触摸每单位"水平"位移对相机绕角色 Y 轴旋转的角度倍率(单位:度/输入单位)
-        public float RotateSpeed = 2.0f;
-        // 鼠标/触摸每单位"垂直"位移对相机俯仰的角度倍率。Mouse Y 跟 Mouse X 默认灵敏度
-        // 相当,但人对水平视角的容忍度远高于俯仰,所以默认值给得比 RotateSpeed 小 —
-        // 1.0 大致是水平的一半,跟之前的 RotateSpeed=2 × 0.5 等效。两个字段独立调,
-        // 不再走"乘倍率"的耦合写法。
-        public float VerticalRotateSpeed = 1.0f;
-        // 角色身高(米) — 用来把相机的"看向目标"从角色脚下(transform.position)抬到胸口,
-        // 视觉上"跟随的是人,不是脚"。CharaHeight=1.0 默认值适合 unity-chan 大小的角色。
-        public float CharaHeight = 1.0f;
-        // Zoom 过渡的 SmoothDamp 时间常数(秒) — HiddenToggle 切换替身时触发 Zoom(mult),
-        // 用大一点的值留出"镜头推远"的视觉感。
-        public float ZoomSmoothTime   = 0.25f;
-        // 滚轮 / 双指捏合的 SmoothDamp 时间常数(秒)— PC 滚轮是离散事件,一次只触发一帧,
-        // 如果直接把"一次 scroll * ScrollSpeed"加到 distance 会看到"咯噔一下"。改成
-        // 累加到 _targetDistance + 每帧 SmoothDamp 当前距离朝它推进,体验就跟双指连续
-        // 输入一致。这个时间常数比 ZoomSmoothTime 小,因为玩家滚轮期望"反应感"而非过渡感。
-        public float ScrollSmoothTime = 0.1f;
-        // 从角色中心(GetPlayerPosition)指向相机的矢量。所有视角变化都在改它的方向+模长,
-        // 然后每帧 transform.position = CameOffsetVct + GetPlayerPosition() 重新放相机。
-        private Vector3 CameOffsetVct;
-        private GameObject _localPlayer;
-        private EntityManager _entityManager;
-        // 首次本地角色出现时,把相机摆到初始姿态。后续切换角色不重置(让视角保持连贯)。
-        private bool _initialized;
-        // 相机距离的"目标值" — 每帧 SmoothDamp 当前距离朝它推进。滚轮 / 双指累加到这里,
-        // Zoom() 直接设这里;不再走"distance 立即变 → 然后 lerp 回 zoom target"那套混合
-        // 逻辑,统一渐进逼近,滚轮/双指/切换三个来源体验一致。
-        private float _targetDistance;
+        [Header("初始构图")]
+        [SerializeField, Min(0.1f)] private float initialBackDistance = 2.77f;
+        [SerializeField, Tooltip("初始镜头相对角色脚下的高度（米）。")] private float initialHeight = 1.67f;
+        [SerializeField, Range(-70f, 70f)] private float initialPitch = 9.5f;
+
+        [Header("角色跟随")]
+        public float CharaHeight = 1f;
+        [Min(0f), Tooltip("角色跟随的阻尼时间常数（秒）。起停的可见时长还取决于角色加减速和当前构图。")]
+        public float FollowSmoothTime = 0.22f;
+        [SerializeField, Range(0.1f, 1f), Tooltip("横移跟随时间相对于纵向跟随时间的比例。")]
+        private float sideFollowTimeScale = 0.32f;
+        [Range(0f, 0.5f), Tooltip("横向偏移上限，占整个画面宽度的比例。")]
+        public float MaxHorizontalScreenOffset = 0.065f;
+        [Range(0f, 0.5f), Tooltip("前后距离偏差上限，占当前缩放下角色基准深度的比例。")]
+        public float MaxRelativeDepthOffset = 0.26f;
+        [SerializeField, Range(0f, 0.5f), Tooltip("下落跟随时，脚底到画面下沿的预留比例。")]
+        private float minimumFootScreenMargin = 0.08f;
+
+        [Header("视角旋转")]
+        public float RotateSpeed = 1.15f;
+        public float VerticalRotateSpeed = 0.25f;
+        [SerializeField, Tooltip("触屏拖动的水平与垂直灵敏度。")]
+        private Vector2 touchRotateSpeed = new Vector2(2f, 1f);
+        [Min(0f), Tooltip("手动转镜的时间常数（秒）。")] public float RotationSmoothTime = 0.062f;
+        private const float StrafeYawResponse = 0.08f;
+        [SerializeField, Min(0f), Tooltip("地面以普通跑速横移时，镜头向跑动侧转过的角度（度/秒）。")]
+        private float groundStrafeYawSpeed = 14f;
+
+        [Header("视角缩放")]
+        public float ScrollSpeed = 1f;
+        [Min(0f)] public float ScrollSmoothTime = 0.1f;
+        [Min(0f)] public float ZoomSmoothTime = 0.25f;
+        [SerializeField] private RectTransform sprintButtonRect;
+
+        private const float MinDistance = 0.9f;
+        private readonly CameraFollowDamping _follow = new CameraFollowDamping();
+        private Camera _camera;
+        private EntityManager _entities;
+        private Transform _player;
+        private PlayerMover _lastAirborneMover;
+        private TouchInputHelper _input;
+
+        private Vector3 _localBoomDirection;
+        private float _yaw;
+        private float _pitch;
+        private Vector2 _pendingLook;
+        private float _strafeYawRate;
+
+        private float _preferredDistance;
+        private float _distance;
         private float _zoomVelocity;
-        // 区分 _targetDistance 最近一次更新的来源:true=滚轮/双指(用 ScrollSmoothTime),
-        // false=Zoom() 切换(用 ZoomSmoothTime)。让"切换镜头要看出来"跟"滚轮要跟手"分开。
-        private bool _scrollDrivenTarget;
-        // "1x"(默认/角色)状态对应的相机距离。Zoom(mult) 调用时按 base × mult 算目标距离,
-        // 所以反复切换"角色 ↔ 树"会回到同一对固定距离 — 不会因频繁打断 zoom 而累积漂移。
-        // 玩家用滚轮调整时,ScrollView 末尾按当前 multiplier 反推回 _baseDistance,保留
-        // 玩家的偏好(在树状态调远 → 切回角色后也按比例近一些)。
-        private float _baseDistance     = 1.0f;
-        private float _currentMultiplier = 1.0f;
-        // Android Touch 状态机 — 摇杆触点(起始位置落在屏幕左下 1/3 宽 × 1/2 高的矩形内)
-        // 不参与视角操作。归属在 fingerId 第一次出现时按起始位置锁定,即使后续滑出/滑入
-        // 摇杆区域也不会重新分类 — 否则"左手按住摇杆然后滑出 → 被误判为视角触点 → 右手单指
-        // 拖动被当成双指捏合"会让视角失灵。
-        private readonly TouchInputHelper _touch = new TouchInputHelper(
-            touchFilter: pos => pos.x >= Screen.width / 3f || pos.y >= Screen.height / 2f);
-        void Start()
+        private float _zoomMultiplier = 1f;
+        private bool _manualZoom;
+        private float TargetDistance => Mathf.Max(MinDistance, _preferredDistance * _zoomMultiplier);
+        private Vector3 TargetCenter => _player.position + Vector3.up * CharaHeight;
+
+        private bool AllowsCameraTouch(Vector2 point) =>
+            (point.x >= Screen.width / 3f || point.y >= Screen.height / 2f) &&
+            !(sprintButtonRect && sprintButtonRect.gameObject.activeInHierarchy &&
+              RectTransformUtility.RectangleContainsScreenPoint(sprintButtonRect, point));
+
+        private void OnEnable()
         {
-            _entityManager = FindObjectOfType<EntityManager>();
-            if (_entityManager != null)
+            _camera = GetComponent<Camera>();
+            if (_input == null) _input = new TouchInputHelper(AllowsCameraTouch);
+            if (!_entities) _entities = FindObjectOfType<EntityManager>();
+            if (_entities)
             {
-                _entityManager.OnLocalAvatarSpawned    += OnLocalSpawned;
-                _entityManager.OnLocalAvatarDespawning += OnLocalDespawning;
-                // 组件挂得比 EntityManager 晚的情况: 直接补一次回调
-                if (_entityManager.LocalAvatar != null) OnLocalSpawned(_entityManager.LocalAvatar);
+                // 地图打开期间也要接收换人通知；重新启用或脚本热重载时恢复订阅。
+                _entities.OnLocalAvatarSpawned -= OnLocalSpawned;
+                _entities.OnLocalAvatarDespawning -= OnLocalDespawning;
+                _entities.OnLocalAvatarSpawned += OnLocalSpawned;
+                _entities.OnLocalAvatarDespawning += OnLocalDespawning;
+                if (_entities.LocalAvatar) OnLocalSpawned(_entities.LocalAvatar);
             }
+            if (_player) _follow.Reset(TargetCenter);
         }
-        void OnDestroy()
+
+        private void OnDisable()
         {
-            if (_entityManager != null)
-            {
-                _entityManager.OnLocalAvatarSpawned    -= OnLocalSpawned;
-                _entityManager.OnLocalAvatarDespawning -= OnLocalDespawning;
-            }
+            _lastAirborneMover = null;
+            _pendingLook = Vector2.zero;
+            _strafeYawRate = 0f;
+            _input?.Reset();
         }
+
+        private void OnDestroy()
+        {
+            if (!_entities) return;
+            _entities.OnLocalAvatarSpawned -= OnLocalSpawned;
+            _entities.OnLocalAvatarDespawning -= OnLocalDespawning;
+        }
+
         private void OnLocalSpawned(GameObject player)
         {
-            _localPlayer = player;
-            if (!_initialized)
-            {
-                // 初始相机姿态: 角色后方 2.2m + 略高于"看向目标"。
-                //   - +y = 2.2 - CharaHeight: 让 CameOffsetVct 的 Y 分量约等于 1.2(2.2 - 1.0),
-                //     从角色胸口(y + CharaHeight)抬头看 → 镜头实际上略高于角色胸口,接近肩膀,
-                //     这就是 MMO 标准的"过肩第三人称"视角
-                //   - -z = -2.2: 角色背后 2.2m,相机距离合适,既能看到角色背影又有足够前景
-                //   - pitch=20°: 镜头略向下,有"俯视小角色"的代入感(完全水平显得太硬)
-                transform.position = GetPlayerPosition() + new Vector3(0.0f, 2.2f - CharaHeight, -2.2f);
-                transform.eulerAngles = new Vector3(20.0f, 0.0f, 0.0f);
-                CameOffsetVct = transform.position - GetPlayerPosition();
-                _baseDistance = CameOffsetVct.magnitude;
-                _initialized = true;
-            }
+            _lastAirborneMover = null;
+            _player = player.transform;
+            _strafeYawRate = 0f;
+            if (_distance > 0f) return;
+            _pitch = initialPitch;
+            Vector3 offset = new Vector3(0f, initialHeight - CharaHeight, -initialBackDistance);
+            Quaternion rotation = Quaternion.Euler(_pitch, _yaw, 0f);
+            _distance = _preferredDistance = offset.magnitude;
+            _localBoomDirection = Quaternion.Inverse(rotation) * offset.normalized;
+            _follow.Reset(TargetCenter);
+            transform.SetPositionAndRotation(TargetCenter + offset, rotation);
         }
-        private void OnLocalDespawning(Vector3 lastPos, Quaternion lastRot)
+
+        private void OnLocalDespawning(Vector3 lastPosition, Quaternion lastRotation)
         {
-            // 角色销毁时只清引用 — CameOffsetVct 保留,下次新角色出现就直接复用,视角无跳变
-            _localPlayer = null;
+            _player = null;
+            _strafeYawRate = 0f;
+            _pendingLook = Vector2.zero;
         }
-        /// <summary>
-        /// 把相机距离平滑推到 _baseDistance × multiplier(绝对目标)。HiddenToggle 切换
-        /// 替身(角色 ↔ 隐身树)时调用 — 角色用 1.0,树用 3.0(更大的模型需要拉远镜头)。
-        /// 用绝对目标而不是"乘当前距离"避免反复打断 zoom 时距离累积漂移:无论按多少次 H,
-        /// 角色状态总回到 base × 1,树状态总回到 base × 3。目标距离 clamp 到 ≥0.9m。
-        /// </summary>
+
+        // 隐身替身使用绝对倍率，切换期间继续保留玩家选的基础距离。
         public void Zoom(float multiplier)
         {
             if (multiplier <= 0f) return;
-            float target = _baseDistance * multiplier;
-            if (target < 0.9f) target = 0.9f;
-            _targetDistance     = target;
-            _currentMultiplier  = multiplier;
-            _zoomVelocity       = 0f;
-            _scrollDrivenTarget = false;  // 切换来源 → 用 ZoomSmoothTime
+            _zoomMultiplier = multiplier;
+            _zoomVelocity = 0f;
+            _manualZoom = false;
         }
-        void LateUpdate()
-        {
-            if (_localPlayer == null) return;
-            // LateUpdate 而不是 Update — 跟随逻辑要在角色已经移动完的本帧末尾跑,
-            // 否则相机会比角色慢一帧,看起来"角色拖着相机走"。
-            ScrollView();
-            RotateView();
-        }
-        void ScrollView()
-        {
-            // 视角缩放: PC 滚轮 / Android 双指捏合
-            float cameScroll;
-#if UNITY_ANDROID && !UNITY_EDITOR
-            cameScroll = _touch.SamplePinch();
-#else
-            cameScroll = Input.GetAxis("Mouse ScrollWheel");
-#endif
-            // 第一次跑 ScrollView(或 Despawn 后重新 Spawn)时 _targetDistance 仍是 0,
-            // 同步成当前距离避免首帧 SmoothDamp 把镜头瞬移到 0。
-            if (_targetDistance <= 0f) _targetDistance = CameOffsetVct.magnitude;
 
-            // 滚轮 / 双指输入累加到 target,而不是直接改 distance — 离散的滚轮事件被
-            // SmoothDamp 分摊到多帧,体验跟双指连续输入一致。
-            if (Mathf.Abs(cameScroll) > 0.0001f)
+        private void LateUpdate()
+        {
+            if (!_player) return;
+            _input.Read(out Vector2 drag, out float scroll);
+            var mover = _entities ? _entities.ControlledMover : null;
+            UpdateView(mover, drag, scroll, CursorLocker.IsViewLocked, Time.deltaTime);
+        }
+
+        private void UpdateView(PlayerMover mover, Vector2 drag, float scroll, bool lockLook, float dt)
+        {
+            bool manualView = drag != Vector2.zero || Mathf.Abs(scroll) > 0.0001f ||
+                _pendingLook.sqrMagnitude > 0.0001f || (_input != null && _input.HasActiveTouch);
+            UpdateStrafeYaw(mover, lockLook || manualView, dt);
+            Quaternion rotation = UpdateOrbit(drag, lockLook, dt);
+            UpdateDistance(scroll, dt);
+            Vector3 localOffset = _localBoomDirection * _distance;
+            Vector3 target = mover ? mover.transform.position + Vector3.up * CharaHeight : TargetCenter;
+            bool grounded = mover && mover.IsGrounded;
+            // 落地帧的位移仍含最后一段下落，从下一帧恢复贴地跟随。
+            bool groundStep = grounded && mover != _lastAirborneMover;
+            _lastAirborneMover = grounded ? null : mover;
+            Vector3 center = FollowTarget(target, rotation, localOffset, dt, groundStep);
+            transform.SetPositionAndRotation(center + rotation * localOffset, rotation);
+        }
+
+        private Vector3 FollowTarget(Vector3 target, Quaternion rotation, Vector3 localOffset, float dt, bool grounded)
+        {
+            // 透视镜头按最近允许深度计算横向余量，斜向跑动也能同时满足两个构图限制。
+            bool orthographic = _camera.orthographic;
+            float depth = Mathf.Max(0f, -localOffset.z);
+            float depthLimit = orthographic ? float.PositiveInfinity : depth * MaxRelativeDepthOffset;
+            float tanHalfFov = orthographic ? 0f : Mathf.Tan(0.5f * _camera.fieldOfView * Mathf.Deg2Rad);
+            float halfHeight = orthographic ? _camera.orthographicSize :
+                (depth - depthLimit) * tanHalfFov;
+            float sideLimit = 2f * halfHeight * _camera.aspect * MaxHorizontalScreenOffset;
+
+            // 沿坡移动和胶囊贴地都可能降低脚底高度。接地时始终使用普通跟随范围。
+            if (grounded)
+                return _follow.Follow(target, rotation, dt, FollowSmoothTime, sideLimit, depthLimit, sideFollowTimeScale);
+
+            // 脚底到下边界的余量取决于俯仰、缩放和前后滞后，近景已经裁脚时不再叠加向下滞后。
+            Vector3 foot = Quaternion.Inverse(rotation) * (Vector3.down * CharaHeight) - localOffset;
+            float lowerExtent = 1f - 2f * minimumFootScreenMargin;
+            float downRoomPerDepth = lowerExtent * tanHalfFov;
+            float downRoom = foot.y + (orthographic ? lowerExtent * halfHeight : downRoomPerDepth * foot.z);
+            return _follow.Follow(target, rotation, dt, FollowSmoothTime, sideLimit, depthLimit,
+                sideFollowTimeScale, downRoom, downRoomPerDepth);
+        }
+
+        private Quaternion UpdateOrbit(Vector2 drag, bool lockLook, float dt)
+        {
+            if (lockLook)
             {
-                _targetDistance    -= cameScroll * ScrollSpeed;
-                _scrollDrivenTarget = true;
+                _pendingLook = Vector2.zero;
             }
-            // 限制目标距离最小 0.9m — 略大于角色胸口到头顶,再近相机会塞进身体里
-            if (_targetDistance < 0.9f) _targetDistance = 0.9f;
-
-            // 当前距离朝 target 平滑推进。两种来源用不同 SmoothTime — 切换镜头要有视觉
-            // 过渡感,滚轮则要"跟手"。
-            float smoothTime = _scrollDrivenTarget ? ScrollSmoothTime : ZoomSmoothTime;
-            float distance = CameOffsetVct.magnitude;
-            distance = Mathf.SmoothDamp(distance, _targetDistance, ref _zoomVelocity, smoothTime);
-
-            // 保持偏移方向不变,只改长度 — 缩放只影响"远近",不影响"角度"
-            CameOffsetVct = CameOffsetVct.normalized * distance;
-            // 根据角色当前位置改变相机的世界坐标
-            transform.position = CameOffsetVct + GetPlayerPosition();
-            // _baseDistance 反推 — _targetDistance 就是 base × multiplier,反过来 base 就是
-            // target / multiplier。这样玩家在任一状态滚轮调远/近,base 会自动同步,切换到
-            // 另一状态时会按 3 倍/1 倍比例保留玩家偏好。
-            if (_currentMultiplier > 0.001f)
+            else
             {
-                _baseDistance = _targetDistance / _currentMultiplier;
+                Vector2 sensitivity = _input != null && _input.HasActiveTouch ? touchRotateSpeed : new Vector2(RotateSpeed, VerticalRotateSpeed);
+                _pendingLook.x += drag.x * sensitivity.x;
+                _pendingLook.y = Mathf.Clamp(_pitch + _pendingLook.y - drag.y * sensitivity.y, -70f, 70f) - _pitch;
+                float fraction = RotationSmoothTime > 0f ? 1f - Mathf.Exp(-dt / RotationSmoothTime) : 1f;
+                Vector2 step = _pendingLook * fraction;
+                _pendingLook -= step;
+                _yaw = Mathf.Repeat(_yaw + step.x, 360f);
+                _pitch += step.y;
             }
+            return Quaternion.Euler(_pitch, _yaw, 0f);
         }
-        void RotateView()
-        {
-            // 按住左 Alt 时(CursorLocker 进入"自由光标"模式)暂停视角旋转,让玩家能点 UI 按钮
-            if (CursorLocker.IsViewLocked) return;
 
-            // 视角旋转: PC 鼠标 / Android 单指拖动
-            float cameMoveX;
-            float cameMoveY;
-#if UNITY_ANDROID && !UNITY_EDITOR
-            Vector2 drag = _touch.SampleDrag();
-            cameMoveX = drag.x;
-            cameMoveY = drag.y;
-#else
-            cameMoveX = Input.GetAxis("Mouse X");
-            cameMoveY = Input.GetAxis("Mouse Y");
-#endif
-            // 绕角色Y轴旋转
-            transform.RotateAround(GetPlayerPosition(), Vector3.up, RotateSpeed * cameMoveX);
-            Vector3 originPosition = transform.position;
-            Quaternion originRotation = transform.rotation;
-            // 绕角色X轴旋转(俯仰)— 上下看;垂直速度跟水平独立,各自可在 Inspector 调
-            transform.RotateAround(GetPlayerPosition(), transform.right, -VerticalRotateSpeed * cameMoveY);
-            // 限制 pitch 范围: eulerAngles.x ∈ [0, 360),正常 pitch 在 [0, 70] 跟 [290, 360] 之间,
-            // (70, 290) 是"俯仰超过 70°/-70°"的死区 — 看得太陡会把相机翻过来,体验崩坏。
-            // 超出范围时回滚到旋转前的 position+rotation,等于"卡死在边界,不再继续转"。
-            if (transform.eulerAngles.x > 70 && transform.eulerAngles.x < 290)
-            {
-                transform.position = originPosition;
-                transform.rotation = originRotation;
-            }
-            // 旋转后重算偏移矢量 — 下一帧 ScrollView/RotateView 用这个新值继续推进
-            CameOffsetVct = transform.position - GetPlayerPosition();
-        }
-        Vector3 GetPlayerPosition()
+        private void UpdateStrafeYaw(PlayerMover mover, bool suppress, float dt)
         {
-            // 获取角色中心位置
-            Vector3 playerPosition = _localPlayer.transform.position;
-            playerPosition.Set(playerPosition.x, playerPosition.y + CharaHeight, playerPosition.z);
-            return playerPosition;
+            if (suppress || !mover || !mover.IsGrounded || mover.RunSpeed <= 0f)
+            {
+                _strafeYawRate = 0f;
+                return;
+            }
+
+            // 跟随实际横移。顶墙、急转和松键时按真实速度收住镜头，前后直跑没有横向分量。
+            Vector3 right = Quaternion.Euler(0f, _yaw, 0f) * Vector3.right;
+            float side = Vector3.Dot(mover.Velocity, right) / mover.RunSpeed;
+            float rate = groundStrafeYawSpeed * Mathf.Clamp(side, -1f, 1f);
+            float blend = 1f - Mathf.Exp(-dt / StrafeYawResponse);
+            float angle = rate * dt + (_strafeYawRate - rate) * StrafeYawResponse * blend;
+            _strafeYawRate = Mathf.Lerp(_strafeYawRate, rate, blend);
+            _yaw = Mathf.Repeat(_yaw + angle, 360f);
+        }
+
+        private void UpdateDistance(float scroll, float dt)
+        {
+            if (Mathf.Abs(scroll) > 0.0001f)
+            {
+                _preferredDistance = Mathf.Max(MinDistance, TargetDistance - scroll * ScrollSpeed) / _zoomMultiplier;
+                _manualZoom = true;
+            }
+            float smoothTime = _manualZoom ? ScrollSmoothTime : ZoomSmoothTime;
+            if (smoothTime <= 0f)
+            {
+                _distance = TargetDistance;
+                _zoomVelocity = 0f;
+            }
+            else if (dt > 0f)
+            {
+                _distance = Mathf.SmoothDamp(_distance, TargetDistance, ref _zoomVelocity, smoothTime, Mathf.Infinity, dt);
+            }
         }
     }
 }

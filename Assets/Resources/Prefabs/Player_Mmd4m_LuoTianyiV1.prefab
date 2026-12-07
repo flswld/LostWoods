@@ -800,6 +800,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2330818664593524334}
   - component: {fileID: 8716493515341544482}
+  - component: {fileID: 7400720796810397369}
   m_Layer: 0
   m_Name: 654.joint_LeftHipD
   m_TagString: Untagged
@@ -839,6 +840,26 @@ MonoBehaviour:
   boneID: 654
   ikEnabled: 0
   ikWeight: 1
+--- !u!1818360609 &7400720796810397369
+RotationConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 257304013819167206}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_RotationAtRest: {x: -0, y: -0, z: -0}
+  m_RotationOffset: {x: 0, y: 0, z: 0}
+  m_AffectRotationX: 1
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 1
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 6149587467952570062}
+    weight: 1
 --- !u!1 &292385065930759887
 GameObject:
   m_ObjectHideFlags: 0
@@ -2510,6 +2531,7 @@ GameObject:
   m_Component:
   - component: {fileID: 410364314901737240}
   - component: {fileID: 7650931155724169477}
+  - component: {fileID: 8476754709240131071}
   m_Layer: 0
   m_Name: 93.joint_LeftHipC
   m_TagString: Untagged
@@ -2548,6 +2570,28 @@ MonoBehaviour:
   boneID: 93
   ikEnabled: 0
   ikWeight: 1
+--- !u!1818360609 &8476754709240131071
+RotationConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 477328269116988370}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_RotationAtRest: {x: -0, y: -0, z: -0}
+  m_RotationOffset: {x: 0, y: 0, z: 0}
+  m_AffectRotationX: 1
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 1
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 6774936041316039773}
+    weight: 0.175
+  - sourceTransform: {fileID: 6149587467952570062}
+    weight: 0.825
 --- !u!1 &486595060183656181
 GameObject:
   m_ObjectHideFlags: 0
@@ -11459,6 +11503,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6032947954732822962}
   - component: {fileID: 6497038027690046765}
+  - component: {fileID: 1018082282829624202}
   m_Layer: 0
   m_Name: 650.joint_RightHipD
   m_TagString: Untagged
@@ -11498,6 +11543,26 @@ MonoBehaviour:
   boneID: 650
   ikEnabled: 0
   ikWeight: 1
+--- !u!1818360609 &1018082282829624202
+RotationConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2235329028538897469}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_RotationAtRest: {x: -0, y: -0, z: -0}
+  m_RotationOffset: {x: 0, y: 0, z: 0}
+  m_AffectRotationX: 1
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 1
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 4622084969069363934}
+    weight: 1
 --- !u!1 &2235403940896467006
 GameObject:
   m_ObjectHideFlags: 0
@@ -12963,7 +13028,7 @@ Animator:
   m_GameObject: {fileID: 2544996810937008270}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 611dbb5a2adccc243a2dfdcef6f9cce3, type: 3}
-  m_Controller: {fileID: 9100000, guid: 52889fd8a4b64ac49806f5d2cb2debfc, type: 2}
+  m_Controller: {fileID: 9100000, guid: 610c8b2505d18de4890e178b40eb2a9e, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -17293,8 +17358,8 @@ MonoBehaviour:
   joystick: {fileID: 0}
   RunSpeed: 5.785831
   WalkSpeed: 1.0296817
-  TurnSmoothTime: 0.15
-  JumpSpeed: 4.8
+  TurnSmoothTime: 0.07
+  JumpSpeed: 3
   JumpTime: 0.25
   G: 8
 --- !u!114 &-7090902591998323387
@@ -19296,6 +19361,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8652509057510190723}
   - component: {fileID: 1263145058377966859}
+  - component: {fileID: 7093442733177609588}
   m_Layer: 0
   m_Name: 100.joint_RightHipC
   m_TagString: Untagged
@@ -19334,6 +19400,28 @@ MonoBehaviour:
   boneID: 100
   ikEnabled: 0
   ikWeight: 1
+--- !u!1818360609 &7093442733177609588
+RotationConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3046121303887556129}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_RotationAtRest: {x: -0, y: -0, z: -0}
+  m_RotationOffset: {x: 0, y: 0, z: 0}
+  m_AffectRotationX: 1
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 1
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 3711545622169057486}
+    weight: 0.175
+  - sourceTransform: {fileID: 4622084969069363934}
+    weight: 0.825
 --- !u!1 &3055234689186372817
 GameObject:
   m_ObjectHideFlags: 0
@@ -28709,6 +28797,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1042471552277972132}
   - component: {fileID: 1806758600165367116}
+  - component: {fileID: 5871657944834784684}
   m_Layer: 0
   m_Name: 651.joint_RightKneeD
   m_TagString: Untagged
@@ -28748,6 +28837,26 @@ MonoBehaviour:
   boneID: 651
   ikEnabled: 0
   ikWeight: 1
+--- !u!1818360609 &5871657944834784684
+RotationConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5600975202624870433}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_RotationAtRest: {x: -0, y: -0, z: -0}
+  m_RotationOffset: {x: 0, y: 0, z: 0}
+  m_AffectRotationX: 1
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 1
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 6676736425425244818}
+    weight: 1
 --- !u!1 &5614034170134798465
 GameObject:
   m_ObjectHideFlags: 0
@@ -30469,6 +30578,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4833019351321058246}
   - component: {fileID: 3559049110211458138}
+  - component: {fileID: 4323340289960382942}
   m_Layer: 0
   m_Name: 656.joint_LeftFootD
   m_TagString: Untagged
@@ -30508,6 +30618,26 @@ MonoBehaviour:
   boneID: 656
   ikEnabled: 0
   ikWeight: 1
+--- !u!1818360609 &4323340289960382942
+RotationConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6068377635867503924}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_RotationAtRest: {x: -0, y: -0, z: -0}
+  m_RotationOffset: {x: 0, y: 0, z: 0}
+  m_AffectRotationX: 1
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 1
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 5455229228048626175}
+    weight: 1
 --- !u!1 &6080544363598141890
 GameObject:
   m_ObjectHideFlags: 0
@@ -38086,6 +38216,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5667035199961096999}
   - component: {fileID: 866239020452407189}
+  - component: {fileID: 8154944369316231741}
   m_Layer: 0
   m_Name: 655.joint_LeftKneeD
   m_TagString: Untagged
@@ -38125,6 +38256,26 @@ MonoBehaviour:
   boneID: 655
   ikEnabled: 0
   ikWeight: 1
+--- !u!1818360609 &8154944369316231741
+RotationConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8181172405687182684}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_RotationAtRest: {x: -0, y: -0, z: -0}
+  m_RotationOffset: {x: 0, y: 0, z: 0}
+  m_AffectRotationX: 1
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 1
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 7069682964912323558}
+    weight: 1
 --- !u!1 &8186254921740040829
 GameObject:
   m_ObjectHideFlags: 0
@@ -42315,6 +42466,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2600475944676528555}
   - component: {fileID: 3006671579146839449}
+  - component: {fileID: 1544964668971844073}
   m_Layer: 0
   m_Name: 652.joint_RightFootD
   m_TagString: Untagged
@@ -42354,6 +42506,26 @@ MonoBehaviour:
   boneID: 652
   ikEnabled: 0
   ikWeight: 1
+--- !u!1818360609 &1544964668971844073
+RotationConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9199424584114282270}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_RotationAtRest: {x: -0, y: -0, z: -0}
+  m_RotationOffset: {x: 0, y: 0, z: 0}
+  m_AffectRotationX: 1
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 1
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 5184531328018308107}
+    weight: 1
 --- !u!1 &9206327800474644674
 GameObject:
   m_ObjectHideFlags: 0

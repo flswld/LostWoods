@@ -148,8 +148,8 @@ MonoBehaviour:
   joystick: {fileID: 0}
   RunSpeed: 5.6
   WalkSpeed: 1
-  TurnSmoothTime: 0.15
-  JumpSpeed: 4.8
+  TurnSmoothTime: 0.07
+  JumpSpeed: 3
   JumpTime: 0.25
   G: 8
 --- !u!1 &6564471823350917461

@@ -15,8 +15,7 @@
 // 协议层参考: lost-woods-go gate/net/proto_endecode.go:156-209 按 cmd_list 条目内嵌的 message_id
 // 递归解码 UnionCmdNotify。
 //
-// MotionState 推断基于速度(是否在地面 + 水平速度区间)。落地切换的那一帧恰好发出一次
-// MotionFallOnGround;其他瞬时状态(攀爬 / 游泳 / 飞行)在 v1 不处理。
+// 从当前受控角色（含隐身替身）读取接地状态与整帧速度，首次采样到落地时发送 MotionFallOnGround。
 using System;
 using System.Collections.Generic;
 using Google.Protobuf;
@@ -34,10 +33,10 @@ namespace LostWoods.Game
         public float ShuttleHz = 10.0f;
 
         [Tooltip("水平速度(m/s)高于此值时上报 MotionWalk。")]
-        public float WalkThreshold = 0.1f;
+        public float WalkThreshold = MotionConverter.DefaultWalkThreshold;
 
         [Tooltip("水平速度(m/s)高于此值时上报 MotionRun。")]
-        public float RunThreshold = 2.0f;
+        public float RunThreshold = MotionConverter.DefaultRunThreshold;
 
         private EntityManager _entityManager;
         private Hk4eClient _client;
@@ -128,9 +127,11 @@ namespace LostWoods.Game
             uint entityId = _entityManager != null ? _entityManager.ActiveAvatarEntityId : 0u;
             if (entityId == 0) return;
 
-            var t = _localPlayer.transform;
-            var velocity = _cc != null ? _cc.velocity : Vector3.zero;
-            var state = InferMotionState(velocity);
+            var mover = _entityManager.ControlledMover;
+            var t = mover ? mover.transform : _localPlayer.transform;
+            var velocity = mover ? mover.Velocity : _cc ? _cc.velocity : Vector3.zero;
+            bool grounded = mover ? mover.IsGrounded : _cc && _cc.isGrounded;
+            var state = InferMotionState(velocity, grounded, mover);
             bool stateChanged = state != _lastState;
             _lastState = state;
 
@@ -187,9 +188,8 @@ namespace LostWoods.Game
             catch (Exception e) { Debug.LogException(e); }
         }
 
-        private MotionState InferMotionState(Vector3 velocity)
+        private MotionState InferMotionState(Vector3 velocity, bool grounded, PlayerMover mover)
         {
-            bool grounded = _cc != null && _cc.isGrounded;
             // 落地一次性信号: 只在"地面→空中→地面"这次切换的那一帧
             // 恰好触发一次。
             if (grounded && !_wasGrounded)
@@ -201,13 +201,11 @@ namespace LostWoods.Game
 
             if (!grounded)
             {
+                if (mover) return mover.AirMotion;
                 return velocity.y > 0.1f ? MotionState.MotionJump : MotionState.MotionDrop;
             }
-            Vector3 flat = new Vector3(velocity.x, 0f, velocity.z);
-            float speed = flat.magnitude;
-            if (speed < WalkThreshold) return MotionState.MotionStandby;
-            if (speed < RunThreshold)  return MotionState.MotionWalk;
-            return MotionState.MotionRun;
+            // 起跑和收步期间按输入同步跑步或停步动作，实际位移仍通过 Speed 发送。
+            return mover?.GroundRunTransition ?? MotionConverter.GroundGait(velocity, mover, WalkThreshold, RunThreshold);
         }
     }
 }

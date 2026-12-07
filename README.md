@@ -66,6 +66,9 @@
 - **大地图**: M 键切换,鼠标拖拽 / 滚轮缩放
 - **隐身**: H 键切换替身(物理引擎不中断,衣服头发不会被甩飞)
 - **跨平台输入**: PC 用键鼠 / Android 用摇杆 + 触屏 + UI 按钮
+- 点按左 Shift 或跳跃右侧的“冲刺”按钮会完成一次短突进。移动中长按可进入持续冲刺，松开冲刺键仍会向前跑，松开方向才收步。
+- 按一次空格或点一次跳跃按钮起跳。普通跳跃保持起跳方向，冲刺起跳滞空稍长。从高处离地后再次按跳跃可展开滑翔，平地连点跳跃不会在最高点误开翼。
+- 滑翔中用 WASD、方向键或摇杆转向，松开方向会减速至原地缓降。再按跳跃收翼，水平余速迅速衰减后垂直下落；空中可以重新开翼，落地自动收起。
 
 ### 美术 & 场景
 - **紫夜森林**风格 (BOXOPHOBIC Skybox Cubemap Extended + StylizedNature)
@@ -215,7 +218,6 @@ Assets/ExternalLibraries/    第三方依赖 (MMD4Mecanim / unity-chan / Stylize
 图例:🟢 完成 / 🟡 部分完成或受限 / 🔴 未实现
 
 **未来计划**:
-- [ ] 替换角色动画(接入更精致的动画资源)
 - [ ] 接入更多运动状态(游泳 / 攀爬 / 跌落等)
 - [ ] 简单的战斗框架(普攻 + 技能)
 
@@ -228,11 +230,17 @@ Assets/ExternalLibraries/    第三方依赖 (MMD4Mecanim / unity-chan / Stylize
 | 加新的客户端 UI 按钮 | 在 `Assets/Scripts/UI/MainUi.cs` 增加按钮入口,场景里把按钮对象挂到 `Ui_BigWorld_Canvas` |
 | 处理新的服务端通知 | 在 `Net/Client/` 下登录状态机的 `OnMessage` 入口加 cmdId 分支,业务侧通过事件订阅消费 |
 | 接入新的实体类型(怪物 / Gadget) | 在 `EntityManager.SpawnOne` 加 `ProtEntity*` 分支,准备对应 prefab + 在 `AvatarPrefabTable.csv` 注册 |
-| 新增 Animator 参数 | 改 `CharAnimController.controller` + `PlayerMover` 本地驱动 + `EntityView.ApplyMotionStateToAnimator` 远端驱动,**两边联动改** |
+| 接入角色动作 | 在 `AvatarAnimationState` 登记控制器里的状态和过渡，在 `AvatarAnimationDriver` 将运动意图接到目标状态。本地输入和远端快照共用这条路径 |
 | 自定义角色模型 | 在 `Resources/Prefabs/` 增加 `Player_*` prefab,在 `AvatarPrefabMap.csv` 把 avatar_id 映射到 prefab 后缀 |
 | 移动端新增触摸交互 | 复用 `TouchInputHelper`(支持双指捏合 + 单指拖动 + 摇杆区域过滤) |
 
-**关键契约提醒**:本地角色与远端角色的 Animator 参数契约严格一致(`Speed/Direction/Jump`),改一边必须联动改另一边。
+### 角色动画
+
+所有可玩角色的 Mmd4m 和 Normal 预制体共用神里绫华的 Animator Controller（`Assets/GameAssets/Animations/Controllers/Avatar_Girl_Sword_Ayaka.controller`），各自保留模型的 Humanoid Avatar。
+
+角色动作以绫华控制器的状态路径、混合树和绑定片段为准。接入新动作时，先检查控制器是否有对应的进入、循环和退出状态。Animator 执行控制器已有的退出边。收步、变速、起跳等需要运行时衔接的动作按实际播放进度接到目标循环。新的移动意图可以中断过渡，重复的网络快照沿用当前播放进度。角色位移和接地仍由 CharacterController 决定。
+
+步态混合树沿用控制器的 `@状态名` 参数。项目将这些参数的默认值校准为左脚在前时对应的分支，每次进入状态时按模型当时的脚位选一次。替换步态片段后，在 Project 窗口选中对应控制器，执行 `Assets/Lost Woods/校准步态镜像` 更新默认值。
 
 ## 相关项目
 

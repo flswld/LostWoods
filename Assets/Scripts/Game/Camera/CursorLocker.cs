@@ -2,7 +2,7 @@
 //   默认状态: 光标隐藏 + 锁在窗口中心 + 视角随鼠标转(MMO 沉浸视角)
 //   按住左 Alt: 光标显示 + 可移出窗口 + 视角不转(可以点 UI 按钮)
 //
-// CameraFollow.RotateView 在转动前会检查 IsViewLocked,实现"按住 Alt 暂停转视角"。
+// CameraFollow 在读取视角输入时会检查 IsViewLocked,实现"按住 Alt 暂停转视角"。
 // 跟随 MainUi 生命周期(MainUi.Start 自动 AddComponent),所以只在 BigWorld 场景生效;
 // 切回 Login 场景后随 MainUi 一起销毁,OnDisable 会把光标恢复成可见。
 //

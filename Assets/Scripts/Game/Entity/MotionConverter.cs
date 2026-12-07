@@ -10,6 +10,18 @@ namespace LostWoods.Game
 {
     public static class MotionConverter
     {
+        internal const float DefaultWalkThreshold = 0.1f;
+        internal const float DefaultRunThreshold = 2f;
+
+        internal static MotionState GroundGait(Vector3 velocity, PlayerMover mover, float walkThreshold = DefaultWalkThreshold,
+            float runThreshold = DefaultRunThreshold)
+        {
+            float speed = new Vector2(velocity.x, velocity.z).magnitude;
+            if (speed < walkThreshold) return MotionState.MotionStandby;
+            if (speed < runThreshold) return MotionState.MotionWalk;
+            return mover && speed >= mover.SprintThreshold ? MotionState.MotionDash : MotionState.MotionRun;
+        }
+
         public static Vector3 ToUnityVector3(Proto.Vector v)
         {
             if (v == null) return Vector3.zero;

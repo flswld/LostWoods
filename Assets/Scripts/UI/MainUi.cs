@@ -40,6 +40,8 @@ namespace LostWoods.UI
         private MpDialog _mpDialog;
         private GmDialog _gmDialog;
         private AvatarSwitcher _avatarSwitcher;
+        private EntityManager _entities;
+        private HiddenToggle _hiddenToggle;
         private int   _gmTapCount;
         private float _gmTapWindowEnd;
     
@@ -115,7 +117,12 @@ namespace LostWoods.UI
                 BindTimeTextClick(timeT);
             }
             var gameManager = GameObject.Find(GameManagerObjectName);
-            if (gameManager != null) _dayNightCycle = gameManager.GetComponent<DayNightCycle>();
+            if (gameManager != null)
+            {
+                _dayNightCycle = gameManager.GetComponent<DayNightCycle>();
+                _entities = gameManager.GetComponent<EntityManager>();
+                _hiddenToggle = gameManager.GetComponent<HiddenToggle>();
+            }
             if (_dayNightCycle != null && _client != null && _client.HasGameTime)
                 ApplyServerGameTime(_client.GameTime);
             UpdateGameTimeText();
@@ -194,20 +201,13 @@ namespace LostWoods.UI
         public void JumpButton()
         {
             ClearUiSelection();
-            // FindGameObjectWithTag 只返回第一个匹配 — 隐身时真实角色仍带 Player tag 但
-            // PlayerMover.enabled=false (HiddenToggle.SetRealAvatarVisible(false) 关的),
-            // 它的 Update 不跑,JumpInput 设的标志永远没被读到 → Jump 按钮无效。
-            // 遍历所有 PlayerMover,只对当前 active+enabled 的(玩家正在控制的那个)触发。
-            foreach (var mover in GameObject.FindObjectsOfType<PlayerMover>())
-            {
-                if (mover.isActiveAndEnabled) mover.JumpInput();
-            }
+            var mover = _entities ? _entities.ControlledMover : null;
+            if (mover) mover.JumpInput();
         }
         public void HideButton()
         {
             ClearUiSelection();
-            var toggle = GameObject.Find(GameManagerObjectName).GetComponent<HiddenToggle>();
-            toggle.HideInput();
+            if (_hiddenToggle) _hiddenToggle.HideInput();
         }
         public void MapButton()
         {

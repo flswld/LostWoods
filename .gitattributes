@@ -1,0 +1,3 @@
+Assets/GameAssets/Animations/Motions/**/*.anim text eol=lf
+Assets/GameAssets/Animations/Motions/**/*.anim.meta text eol=lf
+Assets/GameAssets/Animations/Motions/**/*.fbx -text

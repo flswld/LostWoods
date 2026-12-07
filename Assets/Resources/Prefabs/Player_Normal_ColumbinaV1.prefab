@@ -20152,7 +20152,7 @@ Animator:
   m_GameObject: {fileID: 7292874202885378917}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 4b565d3114453804aacb30310b24abe0, type: 3}
-  m_Controller: {fileID: 9100000, guid: 52889fd8a4b64ac49806f5d2cb2debfc, type: 2}
+  m_Controller: {fileID: 9100000, guid: 610c8b2505d18de4890e178b40eb2a9e, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -20204,8 +20204,8 @@ MonoBehaviour:
   joystick: {fileID: 0}
   RunSpeed: 5.61687
   WalkSpeed: 0.9996124
-  TurnSmoothTime: 0.15
-  JumpSpeed: 4.8
+  TurnSmoothTime: 0.07
+  JumpSpeed: 3
   JumpTime: 0.25
   G: 8
 --- !u!1 &7294608924914823461
